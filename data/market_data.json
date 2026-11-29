@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-30T02:35:20+08:00",
-  "updatedAtTaipei": "2026/11/30 02:35 台北時間",
+  "updatedAt": "2026-11-30T02:37:26+08:00",
+  "updatedAtTaipei": "2026/11/30 02:37 台北時間",
   "sourceStatus": {
     "yahoo": "ok (30/30)",
     "twse": "ok",
@@ -14,7 +14,7 @@
     "USD_TWD_pct": 0.19,
     "HKD_TWD": 4.218,
     "HKD_TWD_pct": 0.41,
-    "USD_JPY": 159.48
+    "USD_JPY": 159.52
   },
   "indices": [
     {
@@ -304,11 +304,11 @@
   ],
   "news": [
     {
-      "title": "台股單周狂飆3274點！24檔台股ETF股民數「同步登頂」 0050霸榜、6檔破百萬",
+      "title": "不是外資！台積電尾盤爆破萬張買單急拉20元 分析師揭真相",
       "source": "Yahoo股市",
-      "published": "11/29 10:15",
+      "published": "11/27 05:55",
       "tag": "台股",
-      "link": "https://news.google.com/rss/articles/CBMihwNBVV95cUxNbVI5WVZlZ3kzT20ta3V1MjlrWjJMVkpOeGRudHY2dVNnVUN1NTd2QlZwWWFra1RlN29QYWVwUHhIZXBDWmNHMEUtWVR0dENxNWoyT3NRdGJnVTRxWXhVdnNmRUlHdEpPM19qS3RwRUZDMmx4Ui1sTUg1VDZhWDZBVTNCS0k1RWx6WVdFUmsybERYQ3BrNHNyZjJwXzlwY09ZVjBkNTVqc2l2SDJpR2R3bTM3WklhTEJEVTVIRTJlOUkyZ1pZaFdNamZ3TkdyV016TWtPMVM2ODVNS291SldBMkNnVVotODZzdXpTQVJ2ZHlPMXgwUlFQcWdldEl0T2kyaFlpaFFwS1hUNTJqNmFmak9LY2RnZ3NlZFFXYmJoaHJESXFyOERzcEd6NVJhSGhYU2RVRUo5QzdtWkthLXczdExDc18xa09SSHNXZTBJTTZyUnQ1ZVZMUFZaNjUtT2d1SHJZM2NNYjhvM1RWT1dHaklDOHJkQXVJUUVKZURUVEVKUlBWei1v?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMiiwNBVV95cUxOT2F5UXJReEVMSTNUa3hZU1FqZThNQ2JLWlJleUc1N3BRM2hVOENXNUxUX1g2WHRBSGV4TGVKX0hJOVZpeDhKdFFLSkM1Rzc5X2xTaEdFSmZWTVlSYktwYnJoVTBDVGRBdjdONG5ZOXY2azFIMmNnVUF4aVl6U3J4WERFRkljOHNwTW9QbjFnZWdGYXFzR2lUdGVfdGU3d3pYb3VBWE9oeUJaRjhpWXVXTkp5WGd5RUhWLUhzcy16Vy1XZXpzXzBrOGVTMlRxODVqU3dSWlk3dWtncjMxS1JYWUR0X2RsbHZCWHRRUW5XYUxoWWhOSDFSeDExNFJsUWJlWHMwaGVwR2VORkZiMmRQNUlHaFgxdDNjT19RNk43SmE5Z1BadmNkS1BoZGdGUFc1dFJNeHhtdmFTdjlWdjMzTzdrT181bjl0bVgzdGhUd3M3ck1iZmxibFo2eC1nVXVmcE1NT29ESUJsSVU0U3NaVElZSENZUGdPeUpGeFhic0wzTzZpYlY0V2tjcw?oc=5"
     },
     {
       "title": "「黃」者歸來好戲只演1天！專家示警輝達烏雲未散 再揭聯發科、臻鼎反彈緊盯「這條線」",
@@ -2127,7 +2127,7 @@
       "categoryLabel": "單日劇烈波動",
       "title": "3800.HK 協鑫科技 單日急漲 +12.36%（現 0.5）",
       "detail": "目前建議：留待抵稅賣出。切勿單獨亂賣浪費稅務額度！留待大額實現海外獲利同一年度配對出清。",
-      "time": "11/30 02:35",
+      "time": "11/30 02:37",
       "symbol": "3800.HK"
     },
     {
@@ -2137,7 +2137,7 @@
       "categoryLabel": "單日劇烈波動",
       "title": "DRAM Roundhill 記憶體 ETF 單日急漲 +7.87%（現 37.57）",
       "detail": "目前建議：觀望不殺低。暫不殺低，緊盯 12/17 美光財報催化劑；反彈回到 $45 以上再評估調節。",
-      "time": "11/30 02:35",
+      "time": "11/30 02:37",
       "symbol": "DRAM"
     },
     {
@@ -2147,7 +2147,7 @@
       "categoryLabel": "強烈訊號＋急漲窗口",
       "title": "MUU 美光 2 倍做多 ETF 處於「強烈建議賣出」（10.82｜日 +14.74%）",
       "detail": "嚴禁攤平！趁單日大彈（如漲逾 +10% 或反彈觸及 $11.5–$14）果斷分批賣出降槓桿止血。",
-      "time": "11/30 02:35",
+      "time": "11/30 02:37",
       "symbol": "MUU"
     },
     {
@@ -2157,7 +2157,7 @@
       "categoryLabel": "強烈訊號＋急漲窗口",
       "title": "LITX LITE 2 倍做多 ETF 處於「強烈建議賣出」（6.88｜日 +15.82%）",
       "detail": "絕不攤平、絕不長抱！趁大幅反彈（$7.4 以上或急漲紅盤）立刻果斷出清降倉。",
-      "time": "11/30 02:35",
+      "time": "11/30 02:37",
       "symbol": "LITX"
     },
     {
@@ -2167,7 +2167,7 @@
       "categoryLabel": "個股重大消息",
       "title": "「黃」者歸來好戲只演1天！專家示警輝達烏雲未散 再揭聯發科、臻鼎反彈緊盯「這條線」",
       "detail": "工商時報 ・ 11/29 00:49（關鍵詞：輝達、聯發科）",
-      "time": "11/30 02:35",
+      "time": "11/30 02:37",
       "symbol": "2454.TW",
       "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBzUElWek05RHJfSGc4Q0FuOHlIYXd0cGxMQUVlRmRLU1IxZkFTaW5zczNIRUpURkM0ellwanNKMFVBcEsyZ0tURjJvOHVieDZERDJJdk4tZnpkdTFXNnBV?oc=5"
     },
@@ -2178,7 +2178,7 @@
       "categoryLabel": "總經重大消息",
       "title": "台股暴漲暴跌 主動式ETF經理人兩難",
       "detail": "UDN ・ 11/29 16:00（關鍵詞：暴跌、暴漲）",
-      "time": "11/30 02:35",
+      "time": "11/30 02:37",
       "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBOa0pLTnl2SC1iY202eVN0VVVHZHZZU21ISV9qa2NySUxCZTREZ2FqYkdPY1hfa245SGJKVS11WG1KeWRQUEdBTldfRXo1MEEy0gFWQVVfeXFMTXdrSWF1cmxWZnk0a01rZkpqbXdQSklZZjFkRFJHTHoyZm0wdEg1SDMzczRnbFZjbk04Rk56WWZDVkU5UDlMRE1CZ1g1LVllQ1RjT21nTGc?oc=5"
     },
     {
@@ -2188,7 +2188,7 @@
       "categoryLabel": "總經重大消息",
       "title": "Blackwell 晶片現蹤中國，輝達面臨參議院調查與評等審查",
       "detail": "BigGo 財經 ・ 11/29 12:55（關鍵詞：Blackwell、輝達）",
-      "time": "11/30 02:35",
+      "time": "11/30 02:37",
       "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFA3am4wMlhubWMwRGtKMno0d3czc2xEWmhrRHhYNkxra0N2VS1lcUN5M1J3aUg2TGZySTBpLW92SjhnUXJPVTFNS3lCTlkyT1dKMDRYT01rcU80dGd3OGduN2pTWXh5RzNwZVFTSEUzbllaUGl0UzFFNW93?oc=5"
     },
     {
@@ -2198,7 +2198,7 @@
       "categoryLabel": "個股重大消息",
       "title": "最新布局曝光！主動式ETF 00991A砍光國巨*等「這3檔」 改押AI伺服器、連接器",
       "detail": "Yahoo股市 ・ 11/28 07:13（關鍵詞：國巨）",
-      "time": "11/30 02:35",
+      "time": "11/30 02:37",
       "symbol": "2327.TW",
       "link": "https://news.google.com/rss/articles/CBMirgJBVV95cUxPekZ3N25yS0NaMWZ3N3ZmQ3VWdXJZZE5DT21qZFlhUlpnQndNLWRrRjVIaWZJeVZSejVHczEyTjIzVTN1Rk1qSXhXejZxU1I3ZTNuamRtTUVMbmRLcGxFSkJNSEpaNVhNU1BQVVJIT0tRSERLX2NYOWdOcmhSYkdJcTVManFfaTlQY2RscF9xWGxaNkdUYkdVcEd2ZXN2VDN1OXl2dDB1UjFPajBVRmpTYnZSVzNGMHFFMEZFV1RleGVPR01pdnBBTjJwa1Fia0FqekN4b19OR0hva21WLXdtU3YzdGdCcmhWNXlQTmlZV0U1Q1pNWU9PNTVEUFJhVXhHc0RfSUZwMWc4LThESXZiaDU3OFJ6d1d1aVZiaHN6dWhJNVo4SDloTkxveVY1Zw?oc=5"
     },
@@ -2209,7 +2209,7 @@
       "categoryLabel": "本週大事・D-3",
       "title": "【美股・AI】NVIDIA GTC 華府大會 ＆ 黃仁勳國會聽證會",
       "detail": "11/30–12/03 12/1 閉門訪談・12/3 23:00 聽證｜聚焦 AI 晶片出口管制與資料中心 CapEx 敘事，牽動費半、台積電、聯發科與 AI 伺服器供應鏈短線情緒。",
-      "time": "11/30 02:35"
+      "time": "11/30 02:37"
     },
     {
       "id": "2026-11-30:event_soon:2026-12-04",
@@ -2218,7 +2218,7 @@
       "categoryLabel": "本週大事・D-4",
       "title": "【美股・總經】美國 11 月非農就業報告（NFP）",
       "detail": "12/04 (五) 21:30 台北時間｜12 月 FOMC 前最關鍵就業數據（10 月前值新增 16.5 萬、失業率 4.1%），直接影響聯準會升息路徑與美債殖利率。",
-      "time": "11/30 02:35"
+      "time": "11/30 02:37"
     }
   ]
 }
