@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-30T00:01:37+08:00",
-  "updatedAtTaipei": "2026/11/30 00:01 台北時間",
+  "updatedAt": "2026-11-30T00:22:46+08:00",
+  "updatedAtTaipei": "2026/11/30 00:22 台北時間",
   "sourceStatus": {
     "yahoo": "ok (30/30)",
     "twse": "ok",
@@ -325,11 +325,11 @@
       "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBfTDkyR1Z3R051ZVpQcEEwUWh4SmU3VkJoOXVZOFhKcHh3ZFFubUhqbmxHMWZyNnJsSVJKSGJ0bVQ4YnBreDhXYTdoYnpXdWdOR1dwR3VyVWcxdVpuVlE?oc=5"
     },
     {
-      "title": "台股大怒神後進入築底期 緊盯MSCI、非農、外資動向三大關鍵",
-      "source": "鉅亨網",
-      "published": "11/29 03:59",
+      "title": "台股暴漲暴跌 主動式ETF經理人兩難",
+      "source": "UDN",
+      "published": "11/29 16:00",
       "tag": "台股",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5fMzJ4dGNHbTEzVEdlMEtyYlVwSjRSSnV0YlNzV3JsUXF5UGRXWnBhd1JhZ0JQS0VST2R2M000RlQzejBZNWpTUldVZkVscjg?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBOa0pLTnl2SC1iY202eVN0VVVHZHZZU21ISV9qa2NySUxCZTREZ2FqYkdPY1hfa245SGJKVS11WG1KeWRQUEdBTldfRXo1MEEy0gFWQVVfeXFMTXdrSWF1cmxWZnk0a01rZkpqbXdQSklZZjFkRFJHTHoyZm0wdEg1SDMzczRnbFZjbk04Rk56WWZDVkU5UDlMRE1CZ1g1LVllQ1RjT21nTGc?oc=5"
     },
     {
       "title": "台股反彈行情延續 法人點名輝達、矽光子、資安三大概念股 | 市場焦點 | 證券",
@@ -353,11 +353,11 @@
       "link": "https://news.google.com/rss/articles/CBMi8AJBVV95cUxON1BTTXFhQkl3TTRCUFM3TGpST0pfRDhkMXBPTmJjOUZ0dnY1R3VoQ3VGN1lFUXhjdi1DcjRCWFVNaHB4M3N5UHQyYkJUUUhJZXU1SkNWeDVyc2tEbTJNUWdkcDV6SU05X3JCTzk1Mjh6VkpVTmZSRUdXSFp4RzJVb0NhNTl2ZGoxdHhNaGZtbWdvUVlXTUpCRFM4WXRjNFBEVEoySUVfTGdjN2R3Q2QxU0VzUUE4dFZWMjNqTURPMlhpemJoREt6OE5uTHhYTnNReFVGUVBOM0x5d1NtcklaTHdJTFJ2ZzBBaHVIYm9sc2N6LVFMa3hONFpXM3RSRDZaWDRmNFd5NnkzeUNnNl9ab0kya0RDSXo1eFppV2d0U3lvb1NsQ3AxczF1RkV6cExvTG85UWhpcUpucTJPcnlfeXA4NUxCa1BQNW11M1BBVldYbVNDc3NmN0NfSXBaMkw4dHB2Nk9fSkVmSm0yX0wwVw?oc=5"
     },
     {
-      "title": "Blackwell 晶片現蹤中國，輝達面臨參議院調查與評等審查",
-      "source": "BigGo 財經",
-      "published": "11/29 12:55",
+      "title": "輝達風波落幕 AI投資告別單押、聚焦分散與長期價值",
+      "source": "自由財經",
+      "published": "11/29 03:30",
       "tag": "美股",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFA3am4wMlhubWMwRGtKMno0d3czc2xEWmhrRHhYNkxra0N2VS1lcUN5M1J3aUg2TGZySTBpLW92SjhnUXJPVTFNS3lCTlkyT1dKMDRYT01rcU80dGd3OGduN2pTWXh5RzNwZVFTSEUzbllaUGl0UzFFNW93?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE50SWZBcExIR0VwbEJ4S0kzUWgzcFJnQmFFZ1dZSjNtMGgxN1VnUld5UU1YdVFPWXJHMG9MUFkwU01xd3JPWWlicm4tS19ISDBpQzdpWHRTS0hCcVVCUjFn0gFkQVVfeXFMT1JUcGlMdnBMSThWRUZLZlNna3A2YTEzVG9ObTlHT0w5LW1WT1Vpb0RLNG5QTVc1bnlycHpjakR3QXAzUWQ0Uy10STRFMmo1Rm1QbVIxLVBzWDJETGJkRkM3VnczUg?oc=5"
     }
   ],
   "stocks": [
