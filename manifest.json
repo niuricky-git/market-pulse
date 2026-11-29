@@ -1,0 +1,19 @@
+{
+  "name": "Market Pulse 股市戰情室",
+  "short_name": "Market Pulse",
+  "description": "每日自動更新國際大盤、台股籌碼技術與加密持股追蹤戰情室",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d1117",
+  "theme_color": "#0d1117",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

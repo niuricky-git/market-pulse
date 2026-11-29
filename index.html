@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark" data-color-mode="tw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Market Pulse｜國際大盤・台股籌碼技術・個人持股戰情室</title>
+  <meta name="description" content="每日自動更新國際股市大盤、美債殖利率、台股三大法人籌碼、技術均線與端對端加密個人持股追蹤。" />
+  <meta name="theme-color" content="#0b0f14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Market Pulse" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <img src="icon.svg" alt="" class="brand-icon" width="28" height="28" />
+          <div class="brand-text">
+            <h1 class="brand-title">Market Pulse</h1>
+            <p class="brand-meta" id="last-updated">載入最新行情中...</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" id="btn-color-mode" title="切換漲跌紅綠配色">紅漲</button>
+          <button type="button" class="icon-btn" id="btn-theme" title="切換深淺色主題" aria-label="切換深淺色主題">☀</button>
+          <button type="button" class="vault-btn" id="btn-vault-toggle">
+            <span id="vault-btn-icon">🔒</span>
+            <span id="vault-btn-label">解鎖持股</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav" aria-label="主要導覽">
+        <button type="button" class="nav-tab active" data-view="holdings">個股追蹤</button>
+        <button type="button" class="nav-tab" data-view="taiwan">台股籌碼＆技術</button>
+        <button type="button" class="nav-tab" data-view="global">國際大盤＆新聞</button>
+        <button type="button" class="nav-tab" data-view="vault">個人帳本＆記帳</button>
+      </nav>
+    </header>
+
+    <!-- Live Market Ticker Ribbon -->
+    <section class="ticker-strip" aria-label="全球主要指數與匯率">
+      <div class="ticker-track" id="ticker-track"></div>
+    </section>
+
+    <!-- Main Views -->
+    <main class="main-content">
+      <!-- VIEW 1: HOLDINGS / WATCHLIST -->
+      <section class="view active" id="view-holdings">
+        <!-- Public Mode Banner (Visible when Locked) -->
+        <div class="status-banner" id="public-banner">
+          <div class="status-banner-copy">
+            <strong>公開市場模式</strong>
+            <span>僅顯示即時報價、技術位階與公開評等，不含任何個人張數與金額，可直接分享連結。</span>
+          </div>
+          <button type="button" class="btn-accent-sm" id="btn-banner-unlock">輸入 PIN 解鎖持股</button>
+        </div>
+
+        <!-- Unlocked Portfolio Summary HUD (Visible when Unlocked) -->
+        <div class="portfolio-hud hidden" id="portfolio-hud">
+          <div class="hud-header">
+            <div>
+              <div class="hud-kicker">個人持股即時重估（瀏覽器端 AES-256 解密）</div>
+              <div class="hud-total-row">
+                <span class="hud-total-val mono" id="hud-stock-mv">--</span>
+                <span class="hud-badge mono" id="hud-today-pnl">--</span>
+              </div>
+            </div>
+            <label class="gsu-toggle">
+              <input type="checkbox" id="chk-include-gsu" />
+              <span>含未歸屬 GSU</span>
+            </label>
+          </div>
+
+          <div class="hud-metrics">
+            <div class="hud-metric">
+              <span class="hud-metric-label">未實現損益（計成本部位）</span>
+              <strong class="mono" id="hud-unrealized">--</strong>
+            </div>
+            <div class="hud-metric">
+              <span class="hud-metric-label">金融資產合計（股+債+現）</span>
+              <strong class="mono" id="hud-fin-total">--</strong>
+            </div>
+            <div class="hud-metric">
+              <span class="hud-metric-label">即時淨資產（扣負債）</span>
+              <strong class="mono" id="hud-net-worth">--</strong>
+            </div>
+            <div class="hud-metric">
+              <span class="hud-metric-label">美元債年免稅票息</span>
+              <strong class="mono" id="hud-bond-income">--</strong>
+            </div>
+          </div>
+
+          <div class="alloc-bar-wrap">
+            <div class="alloc-bar" id="hud-alloc-bar"></div>
+            <div class="alloc-legend" id="hud-alloc-legend"></div>
+          </div>
+        </div>
+
+        <!-- Controls: Rating Filter + Market Filter + Sort -->
+        <div class="controls-bar">
+          <div class="pill-group" id="rating-filters" role="group" aria-label="評等篩選">
+            <button type="button" class="pill active" data-rating="all">全部</button>
+            <button type="button" class="pill" data-rating="core">核心</button>
+            <button type="button" class="pill" data-rating="watch">留意</button>
+            <button type="button" class="pill" data-rating="trim">警戒</button>
+          </div>
+          <div class="select-group">
+            <select id="market-filter" class="select-input" aria-label="市場篩選">
+              <option value="all">全市場</option>
+              <option value="TW">台股 / ETF</option>
+              <option value="US">美股</option>
+              <option value="HK">港股</option>
+            </select>
+            <select id="sort-select" class="select-input" aria-label="排序方式">
+              <option value="default">預設排序</option>
+              <option value="dayDesc">今日漲幅高→低</option>
+              <option value="dayAsc">今日跌幅深→淺</option>
+              <option value="momAsc">近月跌幅深→淺</option>
+              <option value="mvDesc" id="opt-sort-mv" disabled>市值高→低（需解鎖）</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Stocks Cards Grid -->
+        <div class="stocks-grid" id="stocks-grid"></div>
+      </section>
+
+      <!-- VIEW 2: TAIWAN CHIPS & TECHNICALS -->
+      <section class="view" id="view-taiwan">
+        <div class="two-col-grid">
+          <article class="panel">
+            <div class="panel-head">
+              <h2>台灣加權指數技術位階</h2>
+              <span class="tag mono" id="tw-date-badge">--</span>
+            </div>
+            <div class="tw-hero" id="tw-hero"></div>
+            <div class="gauge-wrap" id="tw-gauge"></div>
+            <div class="ma-grid" id="tw-ma-grid"></div>
+            <p class="panel-note" id="tw-tech-summary"></p>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <h2>三大法人籌碼＆期貨動向</h2>
+              <span class="tag" id="tw-inst-tag">籌碼追蹤</span>
+            </div>
+            <div class="chips-list" id="tw-chips-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- VIEW 3: GLOBAL MACRO & NEWS -->
+      <section class="view" id="view-global">
+        <div class="two-col-grid">
+          <article class="panel">
+            <div class="panel-head">
+              <h2>國際主要指數與匯率</h2>
+              <span class="tag mono" id="fx-rate-tag">USD/TWD --</span>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>指數 / 匯率</th>
+                    <th class="num">最新報價</th>
+                    <th class="num">單日</th>
+                    <th class="num">近 5 日</th>
+                    <th class="num">RSI(14)</th>
+                  </tr>
+                </thead>
+                <tbody id="global-table-body"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <h2>核心總經脈絡</h2>
+              <span class="tag">Macro</span>
+            </div>
+            <div class="briefs-list" id="macro-briefs"></div>
+          </article>
+        </div>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>最新台美股財經快訊</h2>
+            <span class="tag" id="news-source-tag">每日自動更新</span>
+          </div>
+          <div class="news-list" id="news-list"></div>
+        </article>
+      </section>
+
+      <!-- VIEW 4: PRIVATE VAULT, PLAYBOOK & TRADE RECORDER -->
+      <section class="view" id="view-vault">
+        <!-- Locked State -->
+        <div class="vault-locked-card" id="vault-locked-panel">
+          <div class="vault-lock-symbol">🔒</div>
+          <h2>加密個人帳本＆操作紀律</h2>
+          <p>
+            此區包含你的真實持股明細、美元公司債、現金／房產／房貸結構、個人操作策略與即時買賣記帳工具。所有資料以 <strong>AES-256-GCM</strong> 加密存放，僅在輸入 PIN 後於本機瀏覽器記憶體中解密。
+          </p>
+          <button type="button" class="btn-primary" id="btn-vault-panel-unlock">輸入 6 位數 PIN 解鎖</button>
+        </div>
+
+        <!-- Unlocked State -->
+        <div class="vault-unlocked-wrap hidden" id="vault-unlocked-panel">
+          <div class="vault-toolbar">
+            <div>
+              <h2 class="vault-section-title">個人資產全景＆動態交易記帳</h2>
+              <p class="vault-section-sub" id="vault-sync-status">雲端加密版已載入</p>
+            </div>
+            <div class="vault-toolbar-btns">
+              <button type="button" class="btn-secondary" id="btn-copy-trades">📋 複製異動貼回 AI</button>
+              <button type="button" class="btn-secondary" id="btn-export-vault">⬇️ 匯出加密檔</button>
+              <button type="button" class="btn-secondary" id="btn-change-pin">🔑 改 PIN</button>
+              <button type="button" class="btn-ghost hidden" id="btn-reset-local">↺ 還原雲端版</button>
+            </div>
+          </div>
+
+          <!-- Personal Strategy Playbook -->
+          <article class="panel">
+            <div class="panel-head">
+              <h2>個人持倉 4 大實戰操作紀律</h2>
+              <span class="tag">Private Playbook</span>
+            </div>
+            <div class="playbook-grid" id="personal-playbook"></div>
+          </article>
+
+          <!-- Dynamic Trade Recorder -->
+          <article class="panel">
+            <div class="panel-head">
+              <h2>快速記錄買進／賣出／借券異動</h2>
+              <span class="tag">自動重算均價與損益</span>
+            </div>
+            <form id="trade-form" class="trade-form">
+              <div class="form-grid">
+                <label class="field">
+                  <span>標的</span>
+                  <select id="tr-symbol" required></select>
+                </label>
+                <label class="field">
+                  <span>異動類型</span>
+                  <select id="tr-action" required>
+                    <option value="買進">買進（重算加權均價）</option>
+                    <option value="賣出">賣出（計算已實現損益）</option>
+                    <option value="出借">股票出借（增加借券數）</option>
+                    <option value="還券">股票還券（減少借券數）</option>
+                    <option value="配息">領息／配息紀錄</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>股數（1張 = 1000股）</span>
+                  <input type="number" id="tr-shares" step="any" min="0" placeholder="例如 1000" required />
+                </label>
+                <label class="field">
+                  <span>成交單價（原幣）</span>
+                  <input type="number" id="tr-price" step="any" min="0" placeholder="例如 13.50" required />
+                </label>
+                <label class="field">
+                  <span>日期</span>
+                  <input type="date" id="tr-date" required />
+                </label>
+                <label class="field">
+                  <span>備註</span>
+                  <input type="text" id="tr-note" placeholder="例如：每月定期定額加碼" />
+                </label>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn-primary">確認寫入並加密暫存</button>
+                <span class="form-hint">會以相同 PIN 重新加密存入本機瀏覽器，並可一鍵複製貼回 AI 對話同步。</span>
+              </div>
+            </form>
+          </article>
+
+          <!-- Balance Sheet & Bonds -->
+          <div class="two-col-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <h2>美元公司債（複委託＋海外配置）</h2>
+                <span class="tag mono" id="bonds-total-tag">--</span>
+              </div>
+              <div class="ledger-list" id="vault-bonds-list"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h2>現金・不動產・銀行負債明細</h2>
+                <span class="tag mono" id="debt-pmt-tag">--</span>
+              </div>
+              <div class="ledger-list" id="vault-balance-list"></div>
+            </article>
+          </div>
+
+          <!-- Trade Journal -->
+          <article class="panel">
+            <div class="panel-head">
+              <h2>部位異動日誌</h2>
+              <span class="tag mono" id="journal-count-tag">0 筆</span>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>日期</th>
+                    <th>標的</th>
+                    <th>動作</th>
+                    <th class="num">股數</th>
+                    <th class="num">單價</th>
+                    <th>備註</th>
+                  </tr>
+                </thead>
+                <tbody id="trade-journal-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span id="footer-sources">資料來源：Yahoo Finance・TWSE・TAIFEX・Google News</span>
+      <span>每日台股 14:40 &amp; 美股 06:30 自動排程更新｜僅供個人研究參考</span>
+    </footer>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="行動版導覽">
+    <button type="button" class="mnav-btn active" data-view="holdings">
+      <span class="mnav-ico">◈</span><span>個股</span>
+    </button>
+    <button type="button" class="mnav-btn" data-view="taiwan">
+      <span class="mnav-ico">◫</span><span>台股籌碼</span>
+    </button>
+    <button type="button" class="mnav-btn" data-view="global">
+      <span class="mnav-ico">◎</span><span>國際新聞</span>
+    </button>
+    <button type="button" class="mnav-btn" data-view="vault">
+      <span class="mnav-ico" id="mnav-vault-ico">🔒</span><span>個人帳本</span>
+    </button>
+  </nav>
+
+  <!-- PIN Unlock Modal -->
+  <div class="modal-backdrop hidden" id="pin-modal" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="pin-modal-title">解鎖加密持股帳本</h3>
+        <button type="button" class="modal-close" id="btn-close-modal" aria-label="關閉">✕</button>
+      </div>
+      <p class="modal-desc">
+        請輸入你的 6 位數個人 PIN 碼。解密運算完全在你的手機瀏覽器中執行，不會傳送至任何伺服器。
+      </p>
+      <form id="pin-form" class="pin-form">
+        <input
+          type="password"
+          id="pin-input"
+          inputmode="numeric"
+          autocomplete="off"
+          maxlength="24"
+          placeholder="輸入 PIN 碼"
+          class="pin-input mono"
+          required
+        />
+        <p class="pin-error hidden" id="pin-error">PIN 碼不正確或解密失敗，請再試一次。</p>
+        <button type="submit" class="btn-primary full-width" id="btn-pin-submit">解鎖檢視</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

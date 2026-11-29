@@ -1,0 +1,9 @@
+# Never commit plaintext personal portfolio data or secrets!
+*.plain.json
+vault.plain.json
+.env
+.env.*
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
