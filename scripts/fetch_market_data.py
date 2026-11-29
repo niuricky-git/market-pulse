@@ -347,6 +347,130 @@ def fetch_google_news() -> list[dict[str, str]]:
     return items
 
 
+def build_daily_signals(data: dict[str, Any]) -> dict[str, Any]:
+    idx_map = {i.get("symbol"): i for i in data.get("indices", [])}
+    twii = idx_map.get("^TWII") or {}
+    sox = idx_map.get("^SOX") or {}
+    ixic = idx_map.get("^IXIC") or {}
+    spx = idx_map.get("^GSPC") or {}
+    tnx = idx_map.get("^TNX") or {}
+    fx = data.get("fx") or {}
+    tw = data.get("taiwan") or {}
+    chips = tw.get("chips") or {}
+
+    tw_p = float(twii.get("price") or 0)
+    tw_ma5 = float(twii.get("ma5") or 0)
+    tw_ma20 = float(twii.get("ma20") or 0)
+    tw_ma60 = float(twii.get("ma60") or 0)
+    tw_ma240 = float(twii.get("ma240") or 0)
+    tw_rsi = twii.get("rsi14")
+
+    # 1. Market regime & technical verdict
+    if tw_p and tw_ma20 and tw_ma60 and tw_p >= tw_ma20 and tw_p >= tw_ma60:
+        mkt_badge = "站穩月季線・偏多格局"
+        mkt_tone = "core"
+        mkt_stance = "台股重回月季線之上，多頭動能延續；維持核心持股並依紀律分批配置，留意短線乖離過大標的。"
+    elif tw_p and tw_ma240 and tw_p >= tw_ma240 * 0.985 and (not tw_ma20 or tw_p < tw_ma20):
+        mkt_badge = "年線築底反彈・尚未翻多"
+        mkt_tone = "watch"
+        mkt_stance = "指數於年線附近築底、距月線仍有反壓；以「核心分批＋逢彈汰弱減碼」為主，切忌追高或重壓槓桿。"
+    elif tw_p and tw_ma240 and tw_p < tw_ma240 * 0.985:
+        mkt_badge = "跌破年線・防禦優先"
+        mkt_tone = "trim"
+        mkt_stance = "加權指數失守年線，短線波動偏高；優先保留現金與降槓桿，僅對優質核心指數分批低接。"
+    else:
+        mkt_badge = "區間震盪整理"
+        mkt_tone = "watch"
+        mkt_stance = "指數進入均線糾結震盪區，留意量能與外資動向，維持核心配置並控管高波動部位。"
+
+    tw_gap_20 = ((tw_p - tw_ma20) / tw_ma20 * 100.0) if (tw_p and tw_ma20) else 0.0
+    tw_gap_240 = ((tw_p - tw_ma240) / tw_ma240 * 100.0) if (tw_p and tw_ma240) else 0.0
+    tw_line = (
+        f"加權收 {tw_p:,.0f}（日 {float(twii.get('changePct') or 0):+.2f}%、週 {float(twii.get('weekPct') or 0):+.2f}%），"
+        f"{'站上' if tw_p >= tw_ma5 else '跌破'} 5MA({tw_ma5:,.0f})、距月線 {tw_gap_20:+.1f}%、距年線 {tw_gap_240:+.1f}%，"
+        f"RSI(14)={tw_rsi if tw_rsi is not None else '--'}。"
+    )
+
+    sox_chg = float(sox.get("changePct") or 0)
+    ixic_chg = float(ixic.get("changePct") or 0)
+    spx_chg = float(spx.get("changePct") or 0)
+    us_mood = "費半領漲強彈" if sox_chg >= 2.0 else ("科技股偏強" if ixic_chg >= 0.5 else ("美股承壓回檔" if spx_chg <= -0.8 else "美股高檔震盪"))
+    us_line = (
+        f"{us_mood}：費半 {sox_chg:+.2f}%、那指 {ixic_chg:+.2f}%、標普 {spx_chg:+.2f}%；"
+        f"{'半導體估值修復有助台股開盤支撐，但仍須觀察續航力。' if sox_chg > 0 else '留意美科技股回檔對台股權值股的連動壓力。'}"
+    )
+
+    # 2. Institutional chips verdict
+    f_spot = float(chips.get("foreignSpotBillion") or 0)
+    t_spot = float(chips.get("trustSpotBillion") or 0)
+    d_spot = float(chips.get("dealerSpotBillion") or 0)
+    f_fut = int(chips.get("foreignFuturesNet") or 0)
+    m_chg = float(chips.get("marginChangeBillion") or 0)
+
+    if f_spot < 0 and f_fut <= -50000:
+        chips_badge = "外資現期偏空・內資護盤" if t_spot > 0 else "外資現期雙空警戒"
+        chips_tone = "trim" if t_spot <= 0 else "watch"
+    elif f_spot > 50 and f_fut > -30000:
+        chips_badge = "外資回補・籌碼轉佳"
+        chips_tone = "core"
+    else:
+        chips_badge = "土洋對作・籌碼換手"
+        chips_tone = "watch"
+
+    chips_summary = (
+        f"外資現貨 {f_spot:+.1f} 億、台指期未平倉淨額 {f_fut:+,d} 口；"
+        f"投信 {t_spot:+.1f} 億、自營 {d_spot:+.1f} 億；上市融資 {m_chg:+.1f} 億。"
+        + (
+            "外資期貨空單仍處高檔，未明顯回補前反彈宜逢高調節弱勢股，跟隨投信聚焦權值核心。"
+            if f_fut <= -40000
+            else "外資空單壓力相對可控，留意現貨量能是否配合突破均線。"
+        )
+    )
+
+    # 3. Macro verdict
+    tnx_p = float(tnx.get("price") or 0)
+    usd_twd = float(fx.get("USD_TWD") or 0)
+    usd_jpy = float(fx.get("USD_JPY") or 0)
+    if tnx_p >= 4.7:
+        macro_badge = "高利率壓抑・緊盯央行"
+        macro_tone = "warning"
+    elif tnx_p >= 4.2:
+        macro_badge = "利率中性偏高・留意通膨"
+        macro_tone = "watch"
+    else:
+        macro_badge = "殖利率回落・有利風險資產"
+        macro_tone = "core"
+
+    macro_summary = (
+        f"美債 10Y 殖利率 {tnx_p:.2f}%、USD/TWD {usd_twd:.2f}、USD/JPY {usd_jpy:.1f}。"
+        + (
+            "高殖利率持續壓抑長債與壽險／高槓桿營建估值，12 月密集迎來 Fed、台灣央行與日銀利率會議，資金配置宜重質不重槓桿。"
+            if tnx_p >= 4.5
+            else "債息壓力趨緩有利成長股估值修復，仍須留意匯率與央行政策節奏。"
+        )
+    )
+
+    return {
+        "market": {
+            "badge": mkt_badge,
+            "tone": mkt_tone,
+            "stance": mkt_stance,
+            "twLine": tw_line,
+            "usLine": us_line,
+        },
+        "chips": {
+            "badge": chips_badge,
+            "tone": chips_tone,
+            "summary": chips_summary,
+        },
+        "macro": {
+            "badge": macro_badge,
+            "tone": macro_tone,
+            "summary": macro_summary,
+        },
+    }
+
+
 def main() -> None:
     if not DATA_PATH.exists():
         raise FileNotFoundError(f"Seed file missing: {DATA_PATH}")
@@ -439,6 +563,9 @@ def main() -> None:
     news_items = fetch_google_news()
     if news_items:
         data["news"] = news_items
+
+    # 7. Auto-synthesize live market / chips / macro signals for Command Brief
+    data["dailySignals"] = build_daily_signals(data)
 
     # Update status metadata only when at least one upstream source succeeded
     any_live = (yahoo_ok > 0) or bool(twse_res) or (tx_net is not None) or bool(news_items)

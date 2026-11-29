@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Market Pulse｜國際大盤・台股籌碼技術・個人持股戰情室</title>
-  <meta name="description" content="每日自動更新國際股市大盤、美債殖利率、台股三大法人籌碼、技術均線與端對端加密個人持股追蹤。" />
+  <title>Market Pulse｜今日操作建議・大盤籌碼總經・個人持股戰情室</title>
+  <meta name="description" content="每日自動更新國際股市大盤、總經利率、美台重要事件提醒、台股三大法人籌碼技術與端對端加密個人持股操作建議。" />
   <meta name="theme-color" content="#0b0f14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -42,9 +42,9 @@
 
       <!-- Desktop Navigation -->
       <nav class="desktop-nav" aria-label="主要導覽">
-        <button type="button" class="nav-tab active" data-view="holdings">個股追蹤</button>
-        <button type="button" class="nav-tab" data-view="taiwan">台股籌碼＆技術</button>
-        <button type="button" class="nav-tab" data-view="global">國際大盤＆新聞</button>
+        <button type="button" class="nav-tab active" data-view="brief">今日總覽</button>
+        <button type="button" class="nav-tab" data-view="holdings">個股操作</button>
+        <button type="button" class="nav-tab" data-view="market">大盤籌碼＆總經</button>
         <button type="button" class="nav-tab" data-view="vault">個人帳本＆記帳</button>
       </nav>
     </header>
@@ -56,13 +56,111 @@
 
     <!-- Main Views -->
     <main class="main-content">
-      <!-- VIEW 1: HOLDINGS / WATCHLIST -->
-      <section class="view active" id="view-holdings">
+      <!-- VIEW 1: COMMAND BRIEF (DEFAULT HOME) -->
+      <section class="view active" id="view-brief">
+        <!-- Unlocked Compact Portfolio Pulse (Visible only when Unlocked) -->
+        <div class="pulse-strip hidden" id="brief-portfolio-strip">
+          <div class="pulse-metrics" id="brief-pulse-metrics"></div>
+          <button type="button" class="link-btn" data-jump="vault">完整帳本＆記帳 →</button>
+        </div>
+
+        <!-- 1. TODAY'S ADVICE & IMMEDIATE ACTIONS (TOP PRIORITY) -->
+        <article class="panel hero-panel" id="brief-action-panel">
+          <div class="panel-head wrap-head">
+            <div class="head-title-group">
+              <h2 id="brief-action-title">建議現在的操作</h2>
+              <span class="verdict-pill" id="brief-market-badge">--</span>
+            </div>
+            <button type="button" class="btn-accent-sm" id="btn-brief-unlock">解鎖我的專屬建議 →</button>
+          </div>
+          <div class="stance-callout" id="brief-stance-line">載入最新盤勢判讀中...</div>
+          <div class="action-priority-list" id="brief-actions-list"></div>
+        </article>
+
+        <!-- 2. UPCOMING US & TAIWAN KEY EVENTS RADAR -->
+        <article class="panel" id="brief-events-panel">
+          <div class="panel-head wrap-head">
+            <div class="head-title-group">
+              <h2>美股＆台股重要事件提醒</h2>
+              <span class="tag" id="events-upcoming-tag">即將登場</span>
+            </div>
+            <div class="pill-group compact-pills" id="event-filters" role="group" aria-label="事件市場篩選">
+              <button type="button" class="pill active" data-event-market="all">全部</button>
+              <button type="button" class="pill" data-event-market="US">美股</button>
+              <button type="button" class="pill" data-event-market="TW">台股</button>
+              <button type="button" class="pill" data-event-market="GLOBAL">亞歐央行</button>
+            </div>
+          </div>
+          <div class="events-grid" id="brief-events-list"></div>
+        </article>
+
+        <!-- 3. MARKET ANALYSIS + CHIPS ANALYSIS (SIDE BY SIDE ON DESKTOP) -->
+        <div class="two-col-grid">
+          <article class="panel" id="brief-market-card">
+            <div class="panel-head">
+              <h2>大盤分析（台股＋美股）</h2>
+              <span class="verdict-pill" id="brief-mkt-pill">--</span>
+            </div>
+            <div id="brief-market-body" class="brief-section-body"></div>
+            <div class="panel-foot-link">
+              <button type="button" class="link-btn" data-jump="market">查看完整技術位階圖表 →</button>
+            </div>
+          </article>
+
+          <article class="panel" id="brief-chips-card">
+            <div class="panel-head">
+              <h2>籌碼分析（法人・期貨・融資）</h2>
+              <span class="verdict-pill" id="brief-chips-pill">--</span>
+            </div>
+            <div id="brief-chips-body" class="brief-section-body"></div>
+            <div class="panel-foot-link">
+              <button type="button" class="link-btn" data-jump="market">查看三大法人詳細明細 →</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- 4. MACRO ANALYSIS -->
+        <article class="panel" id="brief-macro-card">
+          <div class="panel-head wrap-head">
+            <div class="head-title-group">
+              <h2>總經分析（利率・匯率・核心脈絡）</h2>
+              <span class="verdict-pill" id="brief-macro-pill">--</span>
+            </div>
+            <button type="button" class="link-btn" data-jump="market">國際指數與最新新聞 →</button>
+          </div>
+          <div class="macro-strip" id="brief-macro-meters"></div>
+          <p class="panel-lead" id="brief-macro-summary"></p>
+          <div class="macro-three-col" id="brief-macro-cards"></div>
+        </article>
+
+        <!-- 5. INDIVIDUAL STOCK ACTION MATRIX -->
+        <article class="panel" id="brief-stocks-panel">
+          <div class="panel-head wrap-head">
+            <div class="head-title-group">
+              <h2 id="brief-stocks-title">建議個股操作速覽</h2>
+              <span class="tag" id="brief-stocks-mode-tag">公開觀察模式</span>
+            </div>
+            <button type="button" class="link-btn" data-jump="holdings">查看完整個股卡片 →</button>
+          </div>
+
+          <div class="pill-group" id="brief-stock-filters" role="group" aria-label="個股操作分類篩選">
+            <button type="button" class="pill active" data-action-group="all">全部（按優先度）</button>
+            <button type="button" class="pill" data-action-group="act">優先處理 / 減碼 <span class="pill-count mono" id="cnt-grp-act">0</span></button>
+            <button type="button" class="pill" data-action-group="core">核心加碼 / 續抱 <span class="pill-count mono" id="cnt-grp-core">0</span></button>
+            <button type="button" class="pill" data-action-group="watch">不殺低 / 觀察等彈 <span class="pill-count mono" id="cnt-grp-watch">0</span></button>
+          </div>
+
+          <div class="action-matrix" id="brief-stocks-list"></div>
+        </article>
+      </section>
+
+      <!-- VIEW 2: HOLDINGS / INDIVIDUAL STOCK ACTIONS -->
+      <section class="view" id="view-holdings">
         <!-- Public Mode Banner (Visible when Locked) -->
         <div class="status-banner" id="public-banner">
           <div class="status-banner-copy">
             <strong>公開市場模式</strong>
-            <span>僅顯示即時報價、技術位階與公開評等，不含任何個人張數與金額，可直接分享連結。</span>
+            <span>目前顯示即時報價、技術位階與公開操作建議；輸入 PIN 解鎖後即可查看個人張數、成本、損益與專屬操作紀律。</span>
           </div>
           <button type="button" class="btn-accent-sm" id="btn-banner-unlock">輸入 PIN 解鎖持股</button>
         </div>
@@ -112,9 +210,9 @@
         <div class="controls-bar">
           <div class="pill-group" id="rating-filters" role="group" aria-label="評等篩選">
             <button type="button" class="pill active" data-rating="all">全部</button>
+            <button type="button" class="pill" data-rating="trim">優先處理 / 警戒</button>
             <button type="button" class="pill" data-rating="core">核心</button>
-            <button type="button" class="pill" data-rating="watch">留意</button>
-            <button type="button" class="pill" data-rating="trim">警戒</button>
+            <button type="button" class="pill" data-rating="watch">留意 / 觀察</button>
           </div>
           <div class="select-group">
             <select id="market-filter" class="select-input" aria-label="市場篩選">
@@ -125,6 +223,7 @@
             </select>
             <select id="sort-select" class="select-input" aria-label="排序方式">
               <option value="default">預設排序</option>
+              <option value="priority">操作優先度排序</option>
               <option value="dayDesc">今日漲幅高→低</option>
               <option value="dayAsc">今日跌幅深→淺</option>
               <option value="momAsc">近月跌幅深→淺</option>
@@ -137,8 +236,8 @@
         <div class="stocks-grid" id="stocks-grid"></div>
       </section>
 
-      <!-- VIEW 2: TAIWAN CHIPS & TECHNICALS -->
-      <section class="view" id="view-taiwan">
+      <!-- VIEW 3: MARKET DEEP DIVE (TAIWAN CHIPS + TECHNICALS + GLOBAL + MACRO + NEWS) -->
+      <section class="view" id="view-market">
         <div class="two-col-grid">
           <article class="panel">
             <div class="panel-head">
@@ -159,10 +258,7 @@
             <div class="chips-list" id="tw-chips-list"></div>
           </article>
         </div>
-      </section>
 
-      <!-- VIEW 3: GLOBAL MACRO & NEWS -->
-      <section class="view" id="view-global">
         <div class="two-col-grid">
           <article class="panel">
             <div class="panel-head">
@@ -233,7 +329,7 @@
           <!-- Personal Strategy Playbook -->
           <article class="panel">
             <div class="panel-head">
-              <h2>個人持倉 4 大實戰操作紀律</h2>
+              <h2 id="vault-playbook-title">個人持倉實戰操作紀律</h2>
               <span class="tag">Private Playbook</span>
             </div>
             <div class="playbook-grid" id="personal-playbook"></div>
@@ -338,14 +434,14 @@
 
   <!-- Mobile Bottom Navigation -->
   <nav class="mobile-bottom-nav" aria-label="行動版導覽">
-    <button type="button" class="mnav-btn active" data-view="holdings">
-      <span class="mnav-ico">◈</span><span>個股</span>
+    <button type="button" class="mnav-btn active" data-view="brief">
+      <span class="mnav-ico">◈</span><span>今日總覽</span>
     </button>
-    <button type="button" class="mnav-btn" data-view="taiwan">
-      <span class="mnav-ico">◫</span><span>台股籌碼</span>
+    <button type="button" class="mnav-btn" data-view="holdings">
+      <span class="mnav-ico">⊞</span><span>個股操作</span>
     </button>
-    <button type="button" class="mnav-btn" data-view="global">
-      <span class="mnav-ico">◎</span><span>國際新聞</span>
+    <button type="button" class="mnav-btn" data-view="market">
+      <span class="mnav-ico">◎</span><span>大盤總經</span>
     </button>
     <button type="button" class="mnav-btn" data-view="vault">
       <span class="mnav-ico" id="mnav-vault-ico">🔒</span><span>個人帳本</span>

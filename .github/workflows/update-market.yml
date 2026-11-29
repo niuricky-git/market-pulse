@@ -50,13 +50,10 @@ jobs:
             echo "No market data changes to commit."
           fi
 
-  deploy-pages:
+  build-pages:
     needs: [update-data]
     if: always() && (needs.update-data.result == 'success' || needs.update-data.result == 'skipped')
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout latest main
         uses: actions/checkout@v4
@@ -77,6 +74,13 @@ jobs:
         with:
           path: '_site'
 
+  deploy-pages:
+    needs: [build-pages]
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

@@ -13,11 +13,13 @@
   let usingLocalOverride = false;
 
   const uiState = {
-    view: 'holdings',
+    view: 'brief',
     ratingFilter: 'all',
     marketFilter: 'all',
     sortBy: 'default',
     includeGsu: false,
+    eventMarketFilter: 'all',
+    briefStockGroup: 'all',
   };
 
   /* -------------------- Utilities -------------------- */
@@ -28,6 +30,10 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  function safeCardId(symbol) {
+    return 'stock-card-' + String(symbol || '').replace(/[^a-zA-Z0-9_-]/g, '_');
   }
 
   function fmtNum(n, digits = 2) {
@@ -74,6 +80,21 @@
     if (v > 0) return 'up';
     if (v < 0) return 'down';
     return 'muted';
+  }
+
+  function getTaipeiTodayIso() {
+    try {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date());
+    } catch (_) {
+      return new Date().toISOString().slice(0, 10);
+    }
+  }
+
+  function diffDaysIso(targetIso, baseIso) {
+    const t = Date.parse(targetIso + 'T00:00:00Z');
+    const b = Date.parse(baseIso + 'T00:00:00Z');
+    if (Number.isNaN(t) || Number.isNaN(b)) return null;
+    return Math.round((t - b) / 86400000);
   }
 
   function showToast(msg) {
@@ -164,6 +185,68 @@
         <circle cx="${lastPt[0]}" cy="${lastPt[1]}" r="2.2" fill="${stroke}" />
       </svg>
     `;
+  }
+
+  /* -------------------- Signals & Action Classification -------------------- */
+  function getDailySignals() {
+    if (market?.dailySignals) return market.dailySignals;
+    const twii = (market?.indices || []).find((i) => i.symbol === '^TWII') || {};
+    const tnx = (market?.indices || []).find((i) => i.symbol === '^TNX') || {};
+    const chips = market?.taiwan?.chips || {};
+    return {
+      market: {
+        badge: '盤勢追蹤中',
+        tone: 'watch',
+        stance: chips.techSummary || '依最新收盤均線與籌碼動態評估操作節奏。',
+        twLine: `加權收 ${fmtNum(twii.price, 0)}（日 ${fmtPct(twii.changePct)}）`,
+        usLine: '請參考上方即時美股指數與費半強弱。',
+      },
+      chips: {
+        badge: '籌碼追蹤',
+        tone: 'watch',
+        summary: chips.futuresNote || chips.foreignStreakNote || '',
+      },
+      macro: {
+        badge: tnx.price >= 4.5 ? '高利率環境' : '利率中性',
+        tone: tnx.price >= 4.5 ? 'warning' : 'watch',
+        summary: `美債 10Y 殖利率 ${fmtNum(tnx.price, 2)}%，關注後續央行利率決策與匯率變化。`,
+      },
+    };
+  }
+
+  function getStockActionMeta(stk, h, unlocked) {
+    if (unlocked && h && h.personalAction) {
+      const txt = String(h.personalAction);
+      if (txt.includes('高度警戒') || txt.includes('優先出清')) {
+        return { group: 'act', badge: '優先處理', tone: 'trim', priority: 1 };
+      }
+      if (txt.includes('虧損額度') || txt.includes('抵稅') || txt.includes('清算港股')) {
+        return { group: 'act', badge: '留待抵稅', tone: 'watch', priority: 3 };
+      }
+      if (txt.includes('出清') || txt.includes('重複曝險') || txt.includes('打包') || txt.includes('汰弱')) {
+        return { group: 'act', badge: '逢彈清理', tone: 'trim', priority: 2 };
+      }
+      if (txt.includes('定期') || txt.includes('複利核心') || txt.includes('最優質') || txt.includes('累積')) {
+        return { group: 'core', badge: '核心加碼', tone: 'core', priority: 4 };
+      }
+      if (txt.includes('續抱')) {
+        return { group: 'core', badge: '核心續抱', tone: 'core', priority: 5 };
+      }
+      if (txt.includes('不砍') || txt.includes('錯殺') || txt.includes('腰斬') || txt.includes('等')) {
+        return { group: 'watch', badge: '不殺低等彈', tone: 'watch', priority: 6 };
+      }
+      if (txt.includes('防禦') || txt.includes('無須急賣')) {
+        return { group: 'watch', badge: '防禦續抱', tone: 'watch', priority: 7 };
+      }
+    }
+
+    if (stk.rating === 'trim') {
+      return { group: 'act', badge: stk.ratingLabel || '弱勢警戒', tone: 'trim', priority: 2 };
+    }
+    if (stk.rating === 'core') {
+      return { group: 'core', badge: unlocked ? '核心持有' : (stk.ratingLabel || '核心觀察'), tone: 'core', priority: 4 };
+    }
+    return { group: 'watch', badge: stk.ratingLabel || '觀察留意', tone: 'watch', priority: 6 };
   }
 
   /* -------------------- Valuation Engine -------------------- */
@@ -300,6 +383,395 @@
     track.innerHTML = cards.join('');
   }
 
+  /* -------------------- VIEW 1: COMMAND BRIEF -------------------- */
+  function renderBriefView() {
+    const unlocked = Boolean(vault);
+    const signals = getDailySignals();
+
+    // 1. Unlocked compact portfolio pulse strip
+    const pulseStrip = document.getElementById('brief-portfolio-strip');
+    if (unlocked) {
+      const t = computePortfolioTotals();
+      pulseStrip.classList.remove('hidden');
+      document.getElementById('brief-pulse-metrics').innerHTML = `
+        <div class="pulse-kv">
+          <span class="pulse-k">持股現值</span>
+          <span class="pulse-v mono">${fmtWan(t.stocksTotalTwd, 1)}</span>
+        </div>
+        <div class="pulse-kv">
+          <span class="pulse-k">今日損益</span>
+          <span class="pulse-v mono ${dirClass(t.todayPnlTwd)}">${fmtSignedTwd(t.todayPnlTwd)} (${fmtPct(t.todayPct)})</span>
+        </div>
+        <div class="pulse-kv">
+          <span class="pulse-k">未實現損益</span>
+          <span class="pulse-v mono ${dirClass(t.totalUnrealizedTwd)}">${fmtSignedWan(t.totalUnrealizedTwd, 1)} (${fmtPct(t.unrealizedPct)})</span>
+        </div>
+        <div class="pulse-kv">
+          <span class="pulse-k">即時淨資產</span>
+          <span class="pulse-v mono">${fmtWan(t.netWorthTwd, 0)}</span>
+        </div>
+      `;
+    } else {
+      pulseStrip.classList.add('hidden');
+    }
+
+    // 2. Hero: Immediate Recommendations & Actions
+    const actionTitle = document.getElementById('brief-action-title');
+    const unlockBtn = document.getElementById('btn-brief-unlock');
+    const mktBadge = document.getElementById('brief-market-badge');
+    const stanceEl = document.getElementById('brief-stance-line');
+
+    actionTitle.textContent = unlocked
+      ? `給你的核心建議 ＆ 現在的操作（共 ${(vault.personalPlaybook || []).length} 項）`
+      : '建議現在的操作（公開市場框架）';
+    unlockBtn.classList.toggle('hidden', unlocked);
+
+    mktBadge.textContent = signals.market.badge;
+    mktBadge.className = `verdict-pill ${escHtml(signals.market.tone || 'watch')}`;
+    stanceEl.textContent = `今日盤勢定調：${signals.market.stance}`;
+
+    const actionsContainer = document.getElementById('brief-actions-list');
+    if (unlocked) {
+      const items = vault.personalPlaybook || [];
+      const toneLabel = {
+        danger: '立即優先',
+        positive: '核心紀律',
+        warning: '耐心觀察',
+        accent: '稅務規劃',
+      };
+      actionsContainer.innerHTML = items
+        .map((p, idx) => {
+          const tone = p.tone || 'accent';
+          const spanCls = items.length % 2 === 1 && idx === 0 ? ' featured-span' : '';
+          return `
+            <div class="action-priority-item ${escHtml(tone)}${spanCls}">
+              <div class="action-priority-head">
+                <span class="priority-badge ${escHtml(tone)} mono">P${idx + 1}・${toneLabel[tone] || '重點'}</span>
+                <span class="action-priority-title">${escHtml(p.title)}</span>
+              </div>
+              <p class="action-priority-body">${escHtml(p.body)}</p>
+            </div>
+          `;
+        })
+        .join('');
+    } else {
+      const pubItems = market.publicActions || [];
+      actionsContainer.innerHTML = pubItems
+        .map((a, idx) => {
+          const tone = a.tone || 'accent';
+          const spanCls = pubItems.length % 2 === 1 && idx === 0 ? ' featured-span' : '';
+          return `
+            <div class="action-priority-item ${escHtml(tone)}${spanCls}">
+              <div class="action-priority-head">
+                <span class="priority-badge ${escHtml(tone)} mono">${escHtml(a.priority || `P${idx + 1}`)}・${escHtml(a.tag || '建議')}</span>
+                <span class="action-priority-title">${escHtml(a.title)}</span>
+              </div>
+              <p class="action-priority-body">${escHtml(a.body)}</p>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    // 3. Upcoming US & Taiwan Key Events Radar
+    renderBriefEvents();
+
+    // 4. Market Analysis (Taiwan + US)
+    const twii = (market.indices || []).find((i) => i.symbol === '^TWII');
+    const tw = market.taiwan || {};
+    const lv = tw.keyLevels || { panicLow: 35442, annualMa: 39648, resistance: 40000, monthMa: 40861 };
+    const mktPill = document.getElementById('brief-mkt-pill');
+    mktPill.textContent = signals.market.badge;
+    mktPill.className = `verdict-pill ${escHtml(signals.market.tone || 'watch')}`;
+
+    let levelBarHtml = '';
+    if (twii) {
+      const minV = Math.min(lv.panicLow, twii.price) * 0.995;
+      const maxV = Math.max(lv.monthMa, lv.resistance, twii.price) * 1.005;
+      const pct = Math.max(4, Math.min(96, ((twii.price - minV) / (maxV - minV || 1)) * 100));
+      levelBarHtml = `
+        <div class="mini-level-bar">
+          <div class="mini-level-top">
+            <span><strong>加權指數</strong> <span class="mono">${fmtNum(twii.price, 0)}</span></span>
+            <span class="mono ${dirClass(twii.changePct)}" style="font-weight:700">${fmtPct(twii.changePct)} ・ 量 ${fmtNum(tw.volumeBillion, 0)} 億</span>
+          </div>
+          <div class="mini-level-track">
+            <div class="mini-level-fill" style="width:${pct.toFixed(1)}%"></div>
+            <div class="mini-level-dot" style="left:${pct.toFixed(1)}%"></div>
+          </div>
+          <div class="mini-level-labels mono">
+            <span>前低 ${fmtNum(lv.panicLow, 0)}</span>
+            <span>年線 ${fmtNum(lv.annualMa, 0)}</span>
+            <span>壓力 ${fmtNum(lv.resistance, 0)}</span>
+            <span>月線 ${fmtNum(lv.monthMa, 0)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    document.getElementById('brief-market-body').innerHTML = `
+      ${levelBarHtml}
+      <div class="analysis-points">
+        <div><strong>台股結構：</strong>${escHtml(signals.market.twLine)}</div>
+        <div><strong>美股連動：</strong>${escHtml(signals.market.usLine)}</div>
+        <div><strong>關鍵觀察：</strong>${escHtml(tw.chips?.techSummary || '')}</div>
+      </div>
+    `;
+
+    // 5. Chips Analysis
+    const chips = tw.chips || {};
+    const chipsPill = document.getElementById('brief-chips-pill');
+    chipsPill.textContent = signals.chips.badge;
+    chipsPill.className = `verdict-pill ${escHtml(signals.chips.tone || 'watch')}`;
+
+    const fSpot = Number(chips.foreignSpotBillion || 0);
+    const tSpot = Number(chips.trustSpotBillion || 0);
+    const fFut = Number(chips.foreignFuturesNet || 0);
+    const mBal = chips.marginBalanceBillion;
+    const mChg = Number(chips.marginChangeBillion || 0);
+
+    document.getElementById('brief-chips-body').innerHTML = `
+      <div class="kpi-quad">
+        <div class="kpi-tile">
+          <span class="kpi-tile-label">外資現貨 (${escHtml(tw.date || '--')})</span>
+          <span class="kpi-tile-val mono ${dirClass(fSpot)}">${fSpot >= 0 ? '+' : ''}${fmtNum(fSpot, 1)} 億</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-tile-label">投信現貨</span>
+          <span class="kpi-tile-val mono ${dirClass(tSpot)}">${tSpot >= 0 ? '+' : ''}${fmtNum(tSpot, 1)} 億</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-tile-label">外資台指期未平倉</span>
+          <span class="kpi-tile-val mono ${dirClass(fFut)}">${fFut >= 0 ? '+' : ''}${fmtNum(fFut, 0)} 口</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-tile-label">上市融資餘額</span>
+          <span class="kpi-tile-val mono">${fmtNum(mBal, 0)} 億 <small class="muted">(${mChg >= 0 ? '+' : ''}${fmtNum(mChg, 1)})</small></span>
+        </div>
+      </div>
+      <div class="analysis-points">
+        <div><strong>籌碼判讀：</strong>${escHtml(signals.chips.summary)}</div>
+      </div>
+    `;
+
+    // 6. Macro Analysis
+    const fx = market.fx || {};
+    const tnx = (market.indices || []).find((i) => i.symbol === '^TNX');
+    const macroPill = document.getElementById('brief-macro-pill');
+    macroPill.textContent = signals.macro.badge;
+    macroPill.className = `verdict-pill ${escHtml(signals.macro.tone || 'warning')}`;
+
+    document.getElementById('brief-macro-meters').innerHTML = `
+      <span class="macro-chip">
+        <span class="muted">美債 10Y</span>
+        <strong class="mono">${tnx ? fmtNum(tnx.price, 2) + '%' : '--'}</strong>
+      </span>
+      <span class="macro-chip">
+        <span class="muted">USD/TWD</span>
+        <strong class="mono">${fmtNum(fx.USD_TWD, 2)}</strong>
+      </span>
+      <span class="macro-chip">
+        <span class="muted">USD/JPY</span>
+        <strong class="mono">${fmtNum(fx.USD_JPY, 1)}</strong>
+      </span>
+    `;
+    document.getElementById('brief-macro-summary').textContent = signals.macro.summary;
+    document.getElementById('brief-macro-cards').innerHTML = (market.macroBriefs || [])
+      .map(
+        (b) => `
+          <div class="brief-card">
+            <span class="brief-tag">${escHtml(b.tag)}</span>
+            <div class="brief-title">${escHtml(b.title)}</div>
+            <p class="brief-body">${escHtml(b.body)}</p>
+          </div>
+        `
+      )
+      .join('');
+
+    // 7. Individual Stock Action Matrix
+    renderBriefStockMatrix();
+  }
+
+  function renderBriefEvents() {
+    const todayIso = getTaipeiTodayIso();
+    const filter = uiState.eventMarketFilter;
+    const allEvents = (market.events || []).map((ev) => {
+      const diff = diffDaysIso(ev.date, todayIso);
+      return { ...ev, diff };
+    });
+
+    const filtered = allEvents.filter((ev) => {
+      if (filter === 'all') return true;
+      if (filter === 'US') return ev.market === 'US' || String(ev.marketLabel || '').includes('美');
+      if (filter === 'TW') return ev.market === 'TW' || String(ev.marketLabel || '').includes('台');
+      if (filter === 'GLOBAL') return ev.market === 'GLOBAL' || String(ev.title || '').includes('央行') || String(ev.title || '').includes('FOMC');
+      return true;
+    });
+
+    const upcomingCount = allEvents.filter((e) => e.diff === null || e.diff >= 0).length;
+    document.getElementById('events-upcoming-tag').textContent = `近期 ${upcomingCount} 件關鍵大事`;
+
+    const container = document.getElementById('brief-events-list');
+    if (!filtered.length) {
+      container.innerHTML = `<p class="panel-note">此分類目前無排定事件。</p>`;
+      return;
+    }
+
+    // Sort upcoming first, past last
+    filtered.sort((a, b) => {
+      const aPast = a.diff !== null && a.diff < 0 ? 1 : 0;
+      const bPast = b.diff !== null && b.diff < 0 ? 1 : 0;
+      if (aPast !== bPast) return aPast - bPast;
+      return String(a.date).localeCompare(String(b.date));
+    });
+
+    container.innerHTML = filtered
+      .map((ev, idx) => {
+        const isPast = ev.diff !== null && ev.diff < 0;
+        const spanCls = filtered.length % 2 === 1 && idx === filtered.length - 1 ? ' featured-span' : '';
+        let cdText = ev.dateLabel || ev.date;
+        let cdCls = '';
+        if (ev.diff !== null) {
+          if (ev.diff < 0) {
+            cdText = '已過';
+          } else if (ev.diff === 0) {
+            cdText = '今天';
+            cdCls = 'soon';
+          } else if (ev.diff === 1) {
+            cdText = '明天';
+            cdCls = 'soon';
+          } else if (ev.diff <= 5) {
+            cdText = `D-${ev.diff}`;
+            cdCls = 'soon';
+          } else {
+            cdText = `D-${ev.diff}`;
+            cdCls = 'upcoming';
+          }
+        }
+        const mktCls = ev.market === 'US' ? 'us' : ev.market === 'TW' ? 'tw' : 'global';
+        const impLabel = ev.impact === 'high' ? '高影響' : '中影響';
+        return `
+          <div class="event-card ${isPast ? 'past' : ''}${spanCls}">
+            <div class="event-countdown ${cdCls}">
+              <span class="ev-days mono">${escHtml(cdText)}</span>
+              <span class="ev-date-short mono">${escHtml((ev.dateLabel || ev.date).slice(0, 11))}</span>
+            </div>
+            <div class="event-main">
+              <div class="event-meta-row">
+                <span class="ev-mkt-tag ${mktCls}">${escHtml(ev.marketLabel || ev.market)}</span>
+                <span class="ev-impact ${escHtml(ev.impact || 'medium')}">${impLabel}</span>
+                <span class="muted">${escHtml(ev.timeTaipei || '')}</span>
+              </div>
+              <div class="event-title">${escHtml(ev.title)}</div>
+              <p class="event-summary">${escHtml(ev.summary)}</p>
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
+  function renderBriefStockMatrix() {
+    const unlocked = Boolean(vault);
+    const holdingMap = new Map((vault?.holdings || []).map((h) => [h.symbol, h]));
+
+    document.getElementById('brief-stocks-title').textContent = unlocked
+      ? '給你的個股操作建議（點標的看明細）'
+      : '建議個股操作速覽（公開模式）';
+    document.getElementById('brief-stocks-mode-tag').textContent = unlocked
+      ? '已解鎖・個人專屬操作指令'
+      : '公開觀察・解鎖看個人指令';
+
+    const items = (market.stocks || []).map((stk) => {
+      const h = holdingMap.get(stk.symbol) || null;
+      const metrics = h ? computePositionMetrics(stk, h) : null;
+      const meta = getStockActionMeta(stk, h, unlocked);
+      return { stk, h, metrics, meta };
+    });
+
+    const groups = {
+      act: items.filter((x) => x.meta.group === 'act'),
+      core: items.filter((x) => x.meta.group === 'core'),
+      watch: items.filter((x) => x.meta.group === 'watch'),
+    };
+
+    // Sort within each group by priority asc, then market value desc (if unlocked)
+    Object.values(groups).forEach((arr) => {
+      arr.sort((a, b) => {
+        if (a.meta.priority !== b.meta.priority) return a.meta.priority - b.meta.priority;
+        return (b.metrics?.mvTwd || 0) - (a.metrics?.mvTwd || 0);
+      });
+    });
+
+    document.getElementById('cnt-grp-act').textContent = groups.act.length;
+    document.getElementById('cnt-grp-core').textContent = groups.core.length;
+    document.getElementById('cnt-grp-watch').textContent = groups.watch.length;
+
+    const groupDefs = [
+      {
+        key: 'act',
+        title: unlocked ? '優先處理 / 逢反彈減碼・節稅清算' : '高風險警戒 / 弱勢觀察名單',
+        sub: unlocked ? '降低槓桿耗損與重複曝險' : '波動較大或相對弱勢標的',
+      },
+      {
+        key: 'core',
+        title: unlocked ? '核心續抱 / 紀律分批加碼' : '核心長期觀察名單',
+        sub: unlocked ? '長線複利與主力護城河部位' : '具結構性優勢之核心標的',
+      },
+      {
+        key: 'watch',
+        title: unlocked ? '暫不殺低 / 觀察等反彈' : '超跌留意 / 防禦觀察名單',
+        sub: unlocked ? '原型錯殺或高殖利率防禦部位' : '等待籌碼與技術面轉強訊號',
+      },
+    ];
+
+    const selected = uiState.briefStockGroup;
+    const activeDefs = selected === 'all' ? groupDefs : groupDefs.filter((g) => g.key === selected);
+
+    document.getElementById('brief-stocks-list').innerHTML = activeDefs
+      .map((def) => {
+        const list = groups[def.key];
+        if (!list.length) return '';
+        const rowsHtml = list
+          .map(({ stk, h, metrics, meta }) => {
+            const advice = unlocked && h ? h.personalAction : stk.publicNote;
+            const mvBit = unlocked && metrics
+              ? `<span class="mono muted">${fmtWan(metrics.mvTwd, 1)}</span>`
+              : '';
+            return `
+              <button type="button" class="action-row ${escHtml(meta.tone)}" data-jump-symbol="${escHtml(stk.symbol)}">
+                <div class="action-row-top">
+                  <div class="action-row-id">
+                    <span class="stock-code mono">${escHtml(stk.displayCode)}</span>
+                    <span class="stock-name">${escHtml(stk.name)}</span>
+                    <span class="rating-badge rating-${escHtml(meta.tone)}">${escHtml(meta.badge)}</span>
+                  </div>
+                  <div class="action-row-right">
+                    ${mvBit}
+                    <span class="mono"><strong>${fmtPrice(stk.price, stk.currency)}</strong></span>
+                    <span class="mono ${dirClass(stk.changePct)}" style="font-weight:700">${fmtPct(stk.changePct)}</span>
+                  </div>
+                </div>
+                <div class="action-row-advice"><strong>建議：</strong>${escHtml(advice)}</div>
+              </button>
+            `;
+          })
+          .join('');
+
+        return `
+          <div class="matrix-group">
+            <div class="matrix-group-head ${def.key}">
+              <span>${def.title}（${list.length}）</span>
+              <span class="muted" style="font-weight:500">${def.sub}</span>
+            </div>
+            <div class="matrix-rows">${rowsHtml}</div>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
+  /* -------------------- VIEW 2: HOLDINGS / INDIVIDUAL STOCKS -------------------- */
   function renderPortfolioHud() {
     const banner = document.getElementById('public-banner');
     const hud = document.getElementById('portfolio-hud');
@@ -349,11 +821,13 @@
   }
 
   function renderHoldingsGrid() {
+    const unlocked = Boolean(vault);
     const holdingMap = new Map((vault?.holdings || []).map((h) => [h.symbol, h]));
     let list = (market.stocks || []).map((stk) => {
       const h = holdingMap.get(stk.symbol) || null;
       const metrics = h ? computePositionMetrics(stk, h) : null;
-      return { stk, h, metrics };
+      const meta = getStockActionMeta(stk, h, unlocked);
+      return { stk, h, metrics, meta };
     });
 
     // Rating filter
@@ -372,10 +846,17 @@
     }
 
     // Sorting
-    if (uiState.sortBy === 'dayDesc') list.sort((a, b) => (b.stk.changePct || 0) - (a.stk.changePct || 0));
-    else if (uiState.sortBy === 'dayAsc') list.sort((a, b) => (a.stk.changePct || 0) - (b.stk.changePct || 0));
-    else if (uiState.sortBy === 'momAsc') list.sort((a, b) => (a.stk.momPct || 0) - (b.stk.momPct || 0));
-    else if (uiState.sortBy === 'mvDesc' && vault) list.sort((a, b) => (b.metrics?.mvTwd || 0) - (a.metrics?.mvTwd || 0));
+    if (uiState.sortBy === 'priority') {
+      list.sort((a, b) => a.meta.priority - b.meta.priority || (b.metrics?.mvTwd || 0) - (a.metrics?.mvTwd || 0));
+    } else if (uiState.sortBy === 'dayDesc') {
+      list.sort((a, b) => (b.stk.changePct || 0) - (a.stk.changePct || 0));
+    } else if (uiState.sortBy === 'dayAsc') {
+      list.sort((a, b) => (a.stk.changePct || 0) - (b.stk.changePct || 0));
+    } else if (uiState.sortBy === 'momAsc') {
+      list.sort((a, b) => (a.stk.momPct || 0) - (b.stk.momPct || 0));
+    } else if (uiState.sortBy === 'mvDesc' && vault) {
+      list.sort((a, b) => (b.metrics?.mvTwd || 0) - (a.metrics?.mvTwd || 0));
+    }
 
     const grid = document.getElementById('stocks-grid');
     if (!list.length) {
@@ -384,14 +865,14 @@
     }
 
     grid.innerHTML = list
-      .map(({ stk, h, metrics }) => {
+      .map(({ stk, h, metrics, meta }) => {
         const dayCls = dirClass(stk.changePct);
         const momCls = dirClass(stk.momPct);
         const rsiText = stk.rsi14 !== null && stk.rsi14 !== undefined ? fmtNum(stk.rsi14, 1) : '--';
         const ma20Gap = stk.ma20 ? ((stk.price - stk.ma20) / stk.ma20) * 100 : null;
 
         let privateHtml = '';
-        if (vault && h && metrics) {
+        if (unlocked && h && metrics) {
           const shareLabel =
             stk.currency === 'TWD'
               ? `${fmtNum(h.shares / 1000, h.shares % 1000 === 0 ? 0 : 3)} 張`
@@ -429,18 +910,18 @@
           `;
         }
 
-        const actionTitle = vault && h ? '🎯 個人操作紀律' : '📌 公開市場觀察';
-        const actionText = vault && h ? h.personalAction : stk.publicNote;
+        const actionTitle = unlocked && h ? `🎯 建議操作・${meta.badge}` : `📌 公開建議・${meta.badge}`;
+        const actionText = unlocked && h ? h.personalAction : stk.publicNote;
 
         return `
-          <article class="stock-card">
+          <article class="stock-card" id="${safeCardId(stk.symbol)}">
             <div class="stock-top">
               <div class="stock-id-row">
                 <span class="stock-code mono">${escHtml(stk.displayCode)}</span>
                 <span class="stock-name">${escHtml(stk.name)}</span>
                 <span class="mkt-tag">${escHtml(stk.market)}</span>
               </div>
-              <span class="rating-badge rating-${escHtml(stk.rating)}">${escHtml(stk.ratingLabel)}</span>
+              <span class="rating-badge rating-${escHtml(meta.tone)}">${escHtml(meta.badge)}</span>
             </div>
 
             <div class="stock-price-row">
@@ -452,6 +933,13 @@
                 </div>
               </div>
               ${buildSparkline(stk.sparkline, 96, 32)}
+            </div>
+
+            ${privateHtml}
+
+            <div class="action-strip ${escHtml(meta.tone)}">
+              <div class="action-strip-title">${escHtml(actionTitle)}</div>
+              <div>${escHtml(actionText)}</div>
             </div>
 
             <div class="tech-mini-row">
@@ -469,16 +957,9 @@
               </div>
             </div>
 
-            ${privateHtml}
-
             <div class="stock-notes">
               <div><strong>技術位階：</strong>${escHtml(stk.techNote)}</div>
               <div><strong>籌碼基本面：</strong>${escHtml(stk.chipsNote)}</div>
-            </div>
-
-            <div class="action-strip ${escHtml(stk.rating)}">
-              <div class="action-strip-title">${actionTitle}</div>
-              <div>${escHtml(actionText)}</div>
             </div>
           </article>
         `;
@@ -486,7 +967,8 @@
       .join('');
   }
 
-  function renderTaiwanView() {
+  /* -------------------- VIEW 3: MARKET DEEP DIVE -------------------- */
+  function renderMarketView() {
     const twii = (market.indices || []).find((i) => i.symbol === '^TWII');
     const tw = market.taiwan || {};
     const chips = tw.chips || {};
@@ -617,9 +1099,8 @@
         `
       )
       .join('');
-  }
 
-  function renderGlobalView() {
+    // Global table + Macro + News
     const fx = market.fx || {};
     document.getElementById('fx-rate-tag').textContent = `USD/TWD ${fmtNum(fx.USD_TWD, 3)}`;
 
@@ -694,6 +1175,7 @@
       .join('');
   }
 
+  /* -------------------- VIEW 4: VAULT -------------------- */
   function renderVaultView() {
     const lockedPanel = document.getElementById('vault-locked-panel');
     const unlockedPanel = document.getElementById('vault-unlocked-panel');
@@ -712,8 +1194,11 @@
       : `已解密雲端加密帳本（最後建檔：${vault.updatedAt || '--'}）`;
     document.getElementById('btn-reset-local').classList.toggle('hidden', !usingLocalOverride);
 
-    // Personal Playbook
-    document.getElementById('personal-playbook').innerHTML = (vault.personalPlaybook || [])
+    const pbItems = vault.personalPlaybook || [];
+    const pbTitleEl = document.getElementById('vault-playbook-title');
+    if (pbTitleEl) pbTitleEl.textContent = `個人持倉 ${pbItems.length} 大實戰操作紀律`;
+
+    document.getElementById('personal-playbook').innerHTML = pbItems
       .map(
         (p) => `
           <div class="playbook-card ${escHtml(p.tone || '')}">
@@ -819,21 +1304,42 @@
     if (!market) return;
     renderHeader();
     renderTickerStrip();
+    renderBriefView();
     renderPortfolioHud();
     renderHoldingsGrid();
-    renderTaiwanView();
-    renderGlobalView();
+    renderMarketView();
     renderVaultView();
   }
 
-  /* -------------------- View Switching & Theme -------------------- */
-  function switchView(viewId) {
+  /* -------------------- View Switching & Jump Navigation -------------------- */
+  function switchView(viewId, skipScroll = false) {
     uiState.view = viewId;
     document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + viewId));
     document.querySelectorAll('.nav-tab, .mnav-btn').forEach((b) => {
       b.classList.toggle('active', b.dataset.view === viewId);
     });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!skipScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function jumpToStockCard(symbol) {
+    // Reset holdings filters so target card is guaranteed visible
+    uiState.ratingFilter = 'all';
+    uiState.marketFilter = 'all';
+    document.querySelectorAll('#rating-filters .pill').forEach((p) => {
+      p.classList.toggle('active', p.dataset.rating === 'all');
+    });
+    document.getElementById('market-filter').value = 'all';
+    renderHoldingsGrid();
+    switchView('holdings', true);
+
+    requestAnimationFrame(() => {
+      const card = document.getElementById(safeCardId(symbol));
+      if (!card) return;
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.classList.remove('highlight-pulse');
+      void card.offsetWidth;
+      card.classList.add('highlight-pulse');
+    });
   }
 
   function applyPreferences() {
@@ -874,7 +1380,6 @@
     submitBtn.textContent = '驗證解密中...';
 
     try {
-      // Try locally saved encrypted vault first (if user recorded mobile trades)
       const localRaw = localStorage.getItem(LOCAL_VAULT_KEY);
       if (localRaw) {
         try {
@@ -884,7 +1389,7 @@
           usingLocalOverride = true;
           closePinModal();
           renderAll();
-          showToast('已解鎖本機最新加密帳本');
+          showToast('已解鎖本機最新加密帳本與專屬建議');
           return;
         } catch (_) {
           // Fall through to cloud vault
@@ -906,7 +1411,7 @@
       usingLocalOverride = false;
       closePinModal();
       renderAll();
-      showToast('已成功解鎖個人即時持股戰情室');
+      showToast('已解鎖專屬操作建議與個人持股戰情室');
     } catch (_) {
       errEl.classList.remove('hidden');
     } finally {
@@ -998,6 +1503,10 @@
       btn.addEventListener('click', () => switchView(btn.dataset.view));
     });
 
+    document.querySelectorAll('[data-jump]').forEach((btn) => {
+      btn.addEventListener('click', () => switchView(btn.dataset.jump));
+    });
+
     document.getElementById('btn-theme').addEventListener('click', () => {
       const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
       localStorage.setItem(PREF_THEME_KEY, next);
@@ -1015,6 +1524,7 @@
       if (vault) lockVault();
       else openPinModal();
     });
+    document.getElementById('btn-brief-unlock').addEventListener('click', openPinModal);
     document.getElementById('btn-banner-unlock').addEventListener('click', openPinModal);
     document.getElementById('btn-vault-panel-unlock').addEventListener('click', openPinModal);
     document.getElementById('btn-close-modal').addEventListener('click', closePinModal);
@@ -1028,9 +1538,34 @@
       if (pin) tryUnlock(pin);
     });
 
+    // Brief view filters
+    document.getElementById('event-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.pill');
+      if (!btn) return;
+      uiState.eventMarketFilter = btn.dataset.eventMarket;
+      document.querySelectorAll('#event-filters .pill').forEach((p) => p.classList.toggle('active', p === btn));
+      renderBriefEvents();
+    });
+
+    document.getElementById('brief-stock-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.pill');
+      if (!btn) return;
+      uiState.briefStockGroup = btn.dataset.actionGroup;
+      document.querySelectorAll('#brief-stock-filters .pill').forEach((p) => p.classList.toggle('active', p === btn));
+      renderBriefStockMatrix();
+    });
+
+    document.getElementById('brief-stocks-list').addEventListener('click', (e) => {
+      const row = e.target.closest('[data-jump-symbol]');
+      if (!row) return;
+      jumpToStockCard(row.dataset.jumpSymbol);
+    });
+
+    // Holdings view filters
     document.getElementById('chk-include-gsu').addEventListener('change', (e) => {
       uiState.includeGsu = e.target.checked;
       renderPortfolioHud();
+      renderBriefView();
     });
 
     document.getElementById('rating-filters').addEventListener('click', (e) => {
@@ -1051,6 +1586,7 @@
       renderHoldingsGrid();
     });
 
+    // Vault operations
     document.getElementById('trade-form').addEventListener('submit', handleTradeSubmit);
 
     document.getElementById('btn-copy-trades').addEventListener('click', async () => {
