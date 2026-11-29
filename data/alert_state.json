@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "lastRunAt": "2026-11-30T02:32:44+08:00",
+  "lastMarketSignal": "hold_wait",
+  "lastForeignFuturesNet": -107503,
+  "lastStockSignals": {
+    "GOOG": "hold_bull",
+    "2454.TW": "hold_bull",
+    "009816.TW": "buy",
+    "6274.TWO": "hold_wait",
+    "2327.TW": "hold_wait",
+    "6592.TW": "hold_wait",
+    "2442.TW": "trim_bounce",
+    "9945.TW": "sell",
+    "2509.TW": "sell",
+    "3800.HK": "tax_sell",
+    "0451.HK": "tax_sell",
+    "1316.TW": "sell",
+    "9906.TW": "sell",
+    "2002.TW": "sell",
+    "CSPX.L": "buy",
+    "QQQM": "buy",
+    "DRAM": "hold_wait",
+    "IBKR": "hold_wait",
+    "MUU": "strong_sell",
+    "LITX": "strong_sell",
+    "NOK": "sell"
+  },
+  "sentKeys": [
+    "2026-11-30:sharp_move:3800.HK:up",
+    "2026-11-30:extreme_sig:MUU:strong_sell",
+    "2026-11-30:extreme_sig:LITX:strong_sell"
+  ]
+}

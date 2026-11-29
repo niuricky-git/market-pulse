@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-30T00:22:46+08:00",
-  "updatedAtTaipei": "2026/11/30 00:22 台北時間",
+  "updatedAt": "2026-11-30T02:27:21+08:00",
+  "updatedAtTaipei": "2026/11/30 02:27 台北時間",
   "sourceStatus": {
     "yahoo": "ok (30/30)",
     "twse": "ok",
@@ -318,13 +318,6 @@
       "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBzUElWek05RHJfSGc4Q0FuOHlIYXd0cGxMQUVlRmRLU1IxZkFTaW5zczNIRUpURkM0ellwanNKMFVBcEsyZ0tURjJvOHVieDZERDJJdk4tZnpkdTFXNnBV?oc=5"
     },
     {
-      "title": "台股選後動向投顧：聚焦黃仁勳聽證會、美利率決策| 證券",
-      "source": "中央社 CNA",
-      "published": "11/29 13:35",
-      "tag": "台股",
-      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBfTDkyR1Z3R051ZVpQcEEwUWh4SmU3VkJoOXVZOFhKcHh3ZFFubUhqbmxHMWZyNnJsSVJKSGJ0bVQ4YnBreDhXYTdoYnpXdWdOR1dwR3VyVWcxdVpuVlE?oc=5"
-    },
-    {
       "title": "台股暴漲暴跌 主動式ETF經理人兩難",
       "source": "UDN",
       "published": "11/29 16:00",
@@ -332,11 +325,18 @@
       "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBOa0pLTnl2SC1iY202eVN0VVVHZHZZU21ISV9qa2NySUxCZTREZ2FqYkdPY1hfa245SGJKVS11WG1KeWRQUEdBTldfRXo1MEEy0gFWQVVfeXFMTXdrSWF1cmxWZnk0a01rZkpqbXdQSklZZjFkRFJHTHoyZm0wdEg1SDMzczRnbFZjbk04Rk56WWZDVkU5UDlMRE1CZ1g1LVllQ1RjT21nTGc?oc=5"
     },
     {
-      "title": "台股反彈行情延續 法人點名輝達、矽光子、資安三大概念股 | 市場焦點 | 證券",
-      "source": "經濟日報",
-      "published": "11/29 12:22",
+      "title": "台股大怒神後進入築底期 緊盯MSCI、非農、外資動向三大關鍵",
+      "source": "鉅亨網",
+      "published": "11/29 03:59",
+      "tag": "台股",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5fMzJ4dGNHbTEzVEdlMEtyYlVwSjRSSnV0YlNzV3JsUXF5UGRXWnBhd1JhZ0JQS0VST2R2M000RlQzejBZNWpTUldVZkVscjg?oc=5"
+    },
+    {
+      "title": "彭博追查輝達GB300流入中國 技嘉急發重訊",
+      "source": "Yahoo新聞",
+      "published": "11/29 15:48",
       "tag": "美股",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5vU3JmcFl0RzlpZWREVlZtWWRvZVVnbW1SVHl1ZXBSNElnb0cwNmx0aThQS2p3clZfWFhVUVZMWEpJMmpoVWoyUURZMnhEb2RqMTl1OUhCRS1mdw?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMimwJBVV95cUxPOFF3enlWc1Q4eUY1NktNbjNHbXZ0VkF4clhHRlJlUmVuZDJGNzlKNm1aZTdXdzctTy1TbGtVT2NieTN1V1Y0eHNVc3p5VGpwb0h1NmNaVWw3ZTZEaEVyRExvVWduYnF2V1NoeUhfSGdGbDI0NUpWeERla3FjMHNvY3NJUjN0NVh0STRFT2pqUVh2VHBUbHFZd00wamV1RDFVc0x6a0JiZXpCeWd5ZFJQT0lSb0dXaS1rVFI2WVBaNnB5R1dzYjBuUmF0VXlZZ2NZTTVqR0dQWU9abFpTbEEwVUl1dzlBQUttWHRoajJIZE1uZHlIdzRLV3dxR0o0TEZyX0h3UzF1RDFTZVpuM2tWWDlwM1RrN3RTUjdF?oc=5"
     },
     {
       "title": "輝達GTC、黃仁勳赴國會AI敘事本周迎新一輪大考驗- 國際",
@@ -346,11 +346,11 @@
       "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5tZXktNC1HNVppZ2FLVVBJVXRDQW1Pdzk0TXF4bGFtcV9GWXVMYnRsOWY5NVNGVFpyVlhUMDZkbHFzM3NZYkxKV25xVDhJajNDRTZoVlliQU9nYTJWN0FZ?oc=5"
     },
     {
-      "title": "中國瘋搶輝達B300伺服器！黑市喊價300萬美元 比美國貴逾4倍",
-      "source": "Yahoo股市",
-      "published": "11/29 08:00",
+      "title": "台股反彈行情延續 法人點名輝達、矽光子、資安三大概念股 | 市場焦點 | 證券",
+      "source": "經濟日報",
+      "published": "11/29 12:22",
       "tag": "美股",
-      "link": "https://news.google.com/rss/articles/CBMi8AJBVV95cUxON1BTTXFhQkl3TTRCUFM3TGpST0pfRDhkMXBPTmJjOUZ0dnY1R3VoQ3VGN1lFUXhjdi1DcjRCWFVNaHB4M3N5UHQyYkJUUUhJZXU1SkNWeDVyc2tEbTJNUWdkcDV6SU05X3JCTzk1Mjh6VkpVTmZSRUdXSFp4RzJVb0NhNTl2ZGoxdHhNaGZtbWdvUVlXTUpCRFM4WXRjNFBEVEoySUVfTGdjN2R3Q2QxU0VzUUE4dFZWMjNqTURPMlhpemJoREt6OE5uTHhYTnNReFVGUVBOM0x5d1NtcklaTHdJTFJ2ZzBBaHVIYm9sc2N6LVFMa3hONFpXM3RSRDZaWDRmNFd5NnkzeUNnNl9ab0kya0RDSXo1eFppV2d0U3lvb1NsQ3AxczF1RkV6cExvTG85UWhpcUpucTJPcnlfeXA4NUxCa1BQNW11M1BBVldYbVNDc3NmN0NfSXBaMkw4dHB2Nk9fSkVmSm0yX0wwVw?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5vU3JmcFl0RzlpZWREVlZtWWRvZVVnbW1SVHl1ZXBSNElnb0cwNmx0aThQS2p3clZfWFhVUVZMWEpJMmpoVWoyUURZMnhEb2RqMTl1OUhCRS1mdw?oc=5"
     },
     {
       "title": "輝達風波落幕 AI投資告別單押、聚焦分散與長期價值",
@@ -404,7 +404,38 @@
       ],
       "techNote": "回測 52 週低檔區間，$260 具強支撐，上檔反壓先看 $290～$310。",
       "chipsNote": "Q3 Cloud 營收年增 +102.7%（營益率 36.2%），華爾街共識目標價約 $352；短線估值受 AI 資本支出壓力壓抑。",
-      "publicNote": "雲端與 AI 商業化增速強勁，估值已修正至區間下緣，具備中線修復價值。"
+      "publicNote": "雲端與 AI 商業化增速強勁，估值已修正至區間下緣，具備中線修復價值。",
+      "strategy": {
+        "baseSignal": "hold_bull",
+        "conviction": 4,
+        "shortReason": "雲端年增 +102.7% 且股價已在 52 週低檔下緣，切忌殺在低點",
+        "nextStep": "目前區間抱牢不低賣，耐心等 AI 估值修復回到 $310 以上再評估調節換指數。",
+        "flipRule": "若回測 $260 強支撐 → 升級「分批買進」；若反彈站上 $310 → 轉「逢彈減碼/換股」窗口。",
+        "levels": {
+          "support": 260,
+          "supportLabel": "52週強支撐",
+          "actionZone": "$265–$305",
+          "actionLabel": "安心續抱帶",
+          "target": 310,
+          "targetLabel": "反彈調節/換股"
+        },
+        "alertTriggers": {
+          "below": 260,
+          "belowMsg": "回測 $260 關鍵支撐下緣，估值極具吸引力！",
+          "above": 310,
+          "aboveMsg": "反彈站上 $310 目標區，開啟分批換股／調節窗口！"
+        },
+        "newsKeywords": [
+          "Alphabet",
+          "Google",
+          "GOOG",
+          "GOOGL"
+        ],
+        "signalKey": "hold_bull",
+        "signalScore": 1,
+        "signalLabel": "偏多續抱",
+        "signalTone": "hold-bull"
+      }
     },
     {
       "symbol": "2454.TW",
@@ -449,7 +480,37 @@
       ],
       "techNote": "相對大盤抗跌，短線守穩 3,595 元支撐，有效突破 4,050 元方正式轉強。",
       "chipsNote": "外資賣壓明顯收斂，投信與官股行庫逆勢逢低承接；Q4 AI ASIC 營收目標維持高成長軌跡。",
-      "publicNote": "AI ASIC 與旗艦晶片雙引擎明確，為大盤止穩時法人優先回補標的。"
+      "publicNote": "AI ASIC 與旗艦晶片雙引擎明確，為大盤止穩時法人優先回補標的。",
+      "strategy": {
+        "baseSignal": "hold_bull",
+        "conviction": 4,
+        "shortReason": "AI ASIC 成長明確、投信與官股逆勢護盤，相對大盤明顯抗跌",
+        "nextStep": "先安心續抱、不隨外資短線波動殺低；站上 4,050 元可確認主升轉強。",
+        "flipRule": "若回測 3,500 以下 → 升級「分批買進」；若帶量站上 4,050 → 轉強突破提醒。",
+        "levels": {
+          "support": 3595,
+          "supportLabel": "短線強支撐",
+          "actionZone": "3,600–4,000",
+          "actionLabel": "核心續抱帶",
+          "target": 4050,
+          "targetLabel": "突破轉強點"
+        },
+        "alertTriggers": {
+          "below": 3500,
+          "belowMsg": "回測 3,500 整數大支撐，進入分批買進區！",
+          "above": 4050,
+          "aboveMsg": "有效站上 4,050 頸線，確認波段轉強突破！"
+        },
+        "newsKeywords": [
+          "聯發科",
+          "2454",
+          "ASIC"
+        ],
+        "signalKey": "hold_bull",
+        "signalScore": 1,
+        "signalLabel": "偏多續抱",
+        "signalTone": "hold-bull"
+      }
     },
     {
       "symbol": "009816.TW",
@@ -494,7 +555,36 @@
       ],
       "techNote": "淨值 13.68（微幅折價 -0.07%），隨加權年線止穩築底。",
       "chipsNote": "採不配息複利再投資機制（具稅務效率優勢），逢回檔仍見大量市場淨申購（11/27 +2.8 萬張）。",
-      "publicNote": "市值龍頭集中配置，回檔折價區間適合紀律分批累積長期部位。"
+      "publicNote": "市值龍頭集中配置，回檔折價區間適合紀律分批累積長期部位。",
+      "strategy": {
+        "baseSignal": "buy",
+        "conviction": 5,
+        "shortReason": "不配息複利核心＋回檔微幅折價，市場逢低持續大額淨申購",
+        "nextStep": "維持紀律定期分批加碼，13.8 以下屬舒適累積區，長抱不短進短出。",
+        "flipRule": "若回測 12.60 以下 → 升級「強烈買進」加碼；若急漲站上 15.0 且 RSI≥68 → 轉「偏多續抱」暫緩追高。",
+        "levels": {
+          "support": 12.6,
+          "supportLabel": "強支撐/加倍撿",
+          "actionZone": "12.8–13.8",
+          "actionLabel": "分批買進帶",
+          "target": 15.0,
+          "targetLabel": "反壓觀察"
+        },
+        "alertTriggers": {
+          "below": 12.6,
+          "belowMsg": "回測 12.60 強力支撐區，觸發「強烈買進」機會！",
+          "above": 15.0,
+          "aboveMsg": "站上 15.0 強勢修復，留意是否轉為續抱不追價"
+        },
+        "newsKeywords": [
+          "009816",
+          "凱基台灣TOP50"
+        ],
+        "signalKey": "buy",
+        "signalScore": 2,
+        "signalLabel": "分批買進",
+        "signalTone": "buy"
+      }
     },
     {
       "symbol": "6274.TWO",
@@ -539,7 +629,37 @@
       ],
       "techNote": "自高點大幅修正，RSI 跌入超賣區，短線觀察 750 元整數支撐力道。",
       "chipsNote": "10 月營收年增 +127% 創歷史新高（AI 高速 CCL 動能強），但籌碼遭主動型 ETF 清倉與停損賣壓錯殺。",
-      "publicNote": "基本面與籌碼極度背離，短線處情緒超賣階段，宜靜待止跌量縮訊號。"
+      "publicNote": "基本面與籌碼極度背離，短線處情緒超賣階段，宜靜待止跌量縮訊號。",
+      "strategy": {
+        "baseSignal": "hold_wait",
+        "conviction": 3,
+        "shortReason": "10 月營收 +127% 創高但遭主動 ETF 清倉錯殺，基本面與籌碼極度背離",
+        "nextStep": "絕不在 RSI 35 恐慌超賣區殺低；守穩 720–750 靜待量縮止跌與反彈修復。",
+        "flipRule": "若反彈重返 900（月線之上）→ 轉「逢彈減碼」降波動；若量縮守穩 720 並翻紅 → 持續觀察修復。",
+        "levels": {
+          "support": 720,
+          "supportLabel": "關鍵防守價",
+          "actionZone": "720–880",
+          "actionLabel": "錯殺築底觀察",
+          "target": 900,
+          "targetLabel": "反彈減碼觀察"
+        },
+        "alertTriggers": {
+          "below": 680,
+          "belowMsg": "跌破 680 短線支撐，檢視籌碼停損是否出清",
+          "above": 900,
+          "aboveMsg": "反彈站回 900 月線之上，進入分批降波動窗口！"
+        },
+        "newsKeywords": [
+          "台燿",
+          "6274",
+          "CCL"
+        ],
+        "signalKey": "hold_wait",
+        "signalScore": 0,
+        "signalLabel": "觀望不殺低",
+        "signalTone": "wait"
+      }
     },
     {
       "symbol": "2327.TW",
@@ -584,7 +704,37 @@
       ],
       "techNote": "高 Beta（約 2.16）劇烈波動，11/27 收紅初現止跌反彈契機，上檔先看月線 410～450。",
       "chipsNote": "遭主動型 ETF 清倉引發踩踏，近期隨低軌衛星與被動元件族群回神；近一年營收仍維持年增。",
-      "publicNote": "最恐慌籌碼已大幅換手，跌深反彈空間浮現，但高波動屬性須嚴控倉位比例。"
+      "publicNote": "最恐慌籌碼已大幅換手，跌深反彈空間浮現，但高波動屬性須嚴控倉位比例。",
+      "strategy": {
+        "baseSignal": "hold_wait",
+        "conviction": 3,
+        "shortReason": "遭主動 ETF 踩踏後首見收紅止跌，高 Beta 族群恐慌籌碼已大幅換手",
+        "nextStep": "不砍在 344 低檔，靜待費半與衛星／被動元件反攻拉回 400–450 再評估降波動。",
+        "flipRule": "若反彈達 410 以上 → 轉「逢彈減碼」；若跌破 300 前低 → 觸發防守警示。",
+        "levels": {
+          "support": 305,
+          "supportLabel": "恐慌前低",
+          "actionZone": "310–380",
+          "actionLabel": "止跌觀望區",
+          "target": 410,
+          "targetLabel": "月線反彈減碼"
+        },
+        "alertTriggers": {
+          "below": 300,
+          "belowMsg": "跌破 300 恐慌前低，啟動風險檢視",
+          "above": 410,
+          "aboveMsg": "反彈站上 410 修復月線，開啟分批減碼降波動窗口！"
+        },
+        "newsKeywords": [
+          "國巨",
+          "2327",
+          "被動元件"
+        ],
+        "signalKey": "hold_wait",
+        "signalScore": 0,
+        "signalLabel": "觀望不殺低",
+        "signalTone": "wait"
+      }
     },
     {
       "symbol": "6592.TW",
@@ -629,7 +779,36 @@
       ],
       "techNote": "大盤重挫期間僅小幅修正，穩守 54 元支撐區，防禦特質明顯。",
       "chipsNote": "本益比約 11.4 倍、現金殖利率逾 6%，近期獲外資逆勢連續買超。",
-      "publicNote": "低估值高殖利率防禦股，適合作為震盪盤面下的穩健收息配置。"
+      "publicNote": "低估值高殖利率防禦股，適合作為震盪盤面下的穩健收息配置。",
+      "strategy": {
+        "baseSignal": "hold_wait",
+        "conviction": 3,
+        "shortReason": "低本益比＋現金殖利率逾 6%，近期獲外資逆勢連買、抗跌性佳",
+        "nextStep": "無須急賣，留作大盤震盪期的收息防禦配置，跌破前低再檢視即可。",
+        "flipRule": "若反彈觸及 60 → 評估逢高換核心；若跌破 52（52W 低點）→ 觸發防禦檢視。",
+        "levels": {
+          "support": 52.5,
+          "supportLabel": "52週防守",
+          "actionZone": "53–57",
+          "actionLabel": "穩健收息區",
+          "target": 60.0,
+          "targetLabel": "波段壓力"
+        },
+        "alertTriggers": {
+          "below": 52.0,
+          "belowMsg": "跌破 52 元 52 週低點，檢視基本面變化",
+          "above": 60.0,
+          "aboveMsg": "站上 60 元壓力區，可評估逢高轉換核心部位"
+        },
+        "newsKeywords": [
+          "和潤",
+          "6592"
+        ],
+        "signalKey": "hold_wait",
+        "signalScore": 0,
+        "signalLabel": "觀望不殺低",
+        "signalTone": "wait"
+      }
     },
     {
       "symbol": "2442.TW",
@@ -674,7 +853,37 @@
       ],
       "techNote": "量縮橫盤整理，短線防守 11 元整數關卡。",
       "chipsNote": "10 月營收受大型建案交屋入帳衝上 15.69 億（YoY +6,975%），PE 約 2.4 倍、PB 0.56。",
-      "publicNote": "交屋高峰獲利亮眼但屬一次性入帳，需留意營建類股利多出盡與政策管制風險。"
+      "publicNote": "交屋高峰獲利亮眼但屬一次性入帳，需留意營建類股利多出盡與政策管制風險。",
+      "strategy": {
+        "baseSignal": "trim_bounce",
+        "conviction": 3,
+        "shortReason": "大型建案交屋高峰推升獲利但屬一次性入帳，須防房市管制與利多出盡",
+        "nextStep": "不追高，趁反彈站上 12 元或交屋配息題材拉高時分批逢高調節。",
+        "flipRule": "若反彈上 12.2 → 升級「建議賣出」分批落袋；若跌破 10.2 → 觸發前低警示。",
+        "levels": {
+          "support": 10.5,
+          "supportLabel": "短線防守",
+          "actionZone": "12.0–13.5",
+          "actionLabel": "逢彈減碼帶",
+          "target": 12.5,
+          "targetLabel": "題材獲利點"
+        },
+        "alertTriggers": {
+          "below": 10.2,
+          "belowMsg": "回測 10.2 前低支撐，留意營建族群賣壓",
+          "above": 12.2,
+          "aboveMsg": "反彈突破 12.2 月線上緣，進入分批減碼落袋區！"
+        },
+        "newsKeywords": [
+          "新美齊",
+          "2442",
+          "營建"
+        ],
+        "signalKey": "trim_bounce",
+        "signalScore": -1,
+        "signalLabel": "逢彈減碼",
+        "signalTone": "trim"
+      }
     },
     {
       "symbol": "9945.TW",
@@ -719,7 +928,37 @@
       ],
       "techNote": "長空緩跌型態，均線呈空頭排列且反彈無量，28～30 元反壓沉重。",
       "chipsNote": "雖 PB 僅 0.40、殖利率逾 4%，但同時受美債殖利率高企壓抑轉投資壽險淨值與央行房市管制夾擊。",
-      "publicNote": "雙重總經逆風尚未解除，資金青睞度低，宜視反彈強度評估汰弱留強。"
+      "publicNote": "雙重總經逆風尚未解除，資金青睞度低，宜視反彈強度評估汰弱留強。",
+      "strategy": {
+        "baseSignal": "sell",
+        "conviction": 4,
+        "shortReason": "美債近 5% 壓抑壽險淨值＋房市管制雙重逆風，均線呈空頭緩跌排列",
+        "nextStep": "缺乏主流資金青睞，利用反彈至 26.5–28.5 區間分批賣出換入核心指數。",
+        "flipRule": "若反彈上 27.0 → 升級「強烈建議賣出」減碼窗口；若破 24.0 → 破底升級強烈賣出。",
+        "levels": {
+          "support": 24.5,
+          "supportLabel": "警戒支撐",
+          "actionZone": "26.5–28.5",
+          "actionLabel": "反彈賣出帶",
+          "target": 27.5,
+          "targetLabel": "反壓出清點"
+        },
+        "alertTriggers": {
+          "below": 24.0,
+          "belowMsg": "跌破 24.0 破底升級強烈賣出警示！",
+          "above": 27.0,
+          "aboveMsg": "反彈站回 27.0 月線反壓，優先執行減碼換股！"
+        },
+        "newsKeywords": [
+          "潤泰新",
+          "9945",
+          "南山人壽"
+        ],
+        "signalKey": "sell",
+        "signalScore": -2,
+        "signalLabel": "建議賣出",
+        "signalTone": "sell"
+      }
     },
     {
       "symbol": "2509.TW",
@@ -764,7 +1003,36 @@
       ],
       "techNote": "短線跌深反彈至 12.30，中長期仍處弱勢區間，13～14 元具解套壓力。",
       "chipsNote": "Q3 轉盈（EPS 0.80），惟近 5 年未配息且主要大案入帳時程偏遠。",
-      "publicNote": "缺乏穩定配息支撐與短期營收催化劑，資金效率偏低。"
+      "publicNote": "缺乏穩定配息支撐與短期營收催化劑，資金效率偏低。",
+      "strategy": {
+        "baseSignal": "sell",
+        "conviction": 4,
+        "shortReason": "近 5 年零配息且主要大案入帳遙遠，資金長期卡關效率低",
+        "nextStep": "短線反彈至 12.5 以上即優先分批出清，收回資金轉進核心複利標的。",
+        "flipRule": "若反彈站上 12.8 → 升級「強烈建議賣出」出清窗口；若破 11.5 → 破底提醒。",
+        "levels": {
+          "support": 11.6,
+          "supportLabel": "52週低檔",
+          "actionZone": "12.5–13.8",
+          "actionLabel": "反彈賣出帶",
+          "target": 12.8,
+          "targetLabel": "出清觸發價"
+        },
+        "alertTriggers": {
+          "below": 11.5,
+          "belowMsg": "跌破 11.5 創 52 週新低，弱勢格局未改",
+          "above": 12.8,
+          "aboveMsg": "反彈觸及 12.8 月線上緣，執行優先出清！"
+        },
+        "newsKeywords": [
+          "全坤建",
+          "2509"
+        ],
+        "signalKey": "sell",
+        "signalScore": -2,
+        "signalLabel": "建議賣出",
+        "signalTone": "sell"
+      }
     },
     {
       "symbol": "3800.HK",
@@ -809,7 +1077,37 @@
       ],
       "techNote": "自 0.445 港幣反彈至 0.50，但中長期仍困於底部整理區。",
       "chipsNote": "中國多晶矽太陽能產能過剩仍處去庫存期，雖公司近期回購護盤但盈利拐點未明。",
-      "publicNote": "產業基本面尚未反轉，僅適合作為虧損倉位清理或稅務規劃觀察。"
+      "publicNote": "產業基本面尚未反轉，僅適合作為虧損倉位清理或稅務規劃觀察。",
+      "strategy": {
+        "baseSignal": "tax_sell",
+        "conviction": 4,
+        "shortReason": "中國多晶矽過剩未解，但具高虧損額度可作為海外獲利抵稅工具",
+        "nextStep": "切勿單獨亂賣浪費稅務額度！留待大額實現海外獲利同一年度配對出清。",
+        "flipRule": "平日維持「留待抵稅賣出」；若急彈逾 HK$0.62 可先檢視是否提前配對節稅。",
+        "levels": {
+          "support": 0.44,
+          "supportLabel": "52週低點",
+          "actionZone": "配對獲利同期賣",
+          "actionLabel": "節稅執行條件",
+          "target": 0.62,
+          "targetLabel": "反彈檢視價"
+        },
+        "alertTriggers": {
+          "below": 0.42,
+          "belowMsg": "跌破 HK$0.42 創低，維持留待抵稅策略勿慌賣",
+          "above": 0.62,
+          "aboveMsg": "反彈突破 HK$0.62，可檢視是否配合年度海外節稅同步處分"
+        },
+        "newsKeywords": [
+          "協鑫科技",
+          "3800",
+          "多晶矽"
+        ],
+        "signalKey": "tax_sell",
+        "signalScore": -2,
+        "signalLabel": "留待抵稅賣出",
+        "signalTone": "tax"
+      }
     },
     {
       "symbol": "0451.HK",
@@ -854,7 +1152,36 @@
       ],
       "techNote": "流動性偏低，股價長期於低檔橫盤。",
       "chipsNote": "成交量極低，缺乏機構法人關注。",
-      "publicNote": "流動性不足的小型港股，建議簡化管理。"
+      "publicNote": "流動性不足的小型港股，建議簡化管理。",
+      "strategy": {
+        "baseSignal": "tax_sell",
+        "conviction": 3,
+        "shortReason": "成交極低之小型港股衍生部位，缺乏機構關注與流動性",
+        "nextStep": "無須單獨操作，待日後清算同市場港股帳戶時一併打包出清。",
+        "flipRule": "若異常爆量急拉上 HK$0.55 → 觸發提醒可順勢先清理。",
+        "levels": {
+          "support": 0.34,
+          "supportLabel": "52週低點",
+          "actionZone": "隨帳戶清算打包",
+          "actionLabel": "清理執行條件",
+          "target": 0.55,
+          "targetLabel": "異常拉升清理"
+        },
+        "alertTriggers": {
+          "below": 0.32,
+          "belowMsg": "跌破 HK$0.32 低流動性提醒",
+          "above": 0.55,
+          "aboveMsg": "異常急拉至 HK$0.55，可考慮趁流動性順手清理"
+        },
+        "newsKeywords": [
+          "時代數字",
+          "0451"
+        ],
+        "signalKey": "tax_sell",
+        "signalScore": -2,
+        "signalLabel": "留待抵稅賣出",
+        "signalTone": "tax"
+      }
     },
     {
       "symbol": "1316.TW",
@@ -899,7 +1226,36 @@
       ],
       "techNote": "量能偏低，長期弱勢盤整。",
       "chipsNote": "中小型營建轉型題材股，籌碼分散。",
-      "publicNote": "相對大盤表現弱勢，缺乏主流資金動能。"
+      "publicNote": "相對大盤表現弱勢，缺乏主流資金動能。",
+      "strategy": {
+        "baseSignal": "sell",
+        "conviction": 4,
+        "shortReason": "中小型營建轉型股長期弱勢盤整、量能偏低且籌碼分散",
+        "nextStep": "選紅盤日打包出清簡化持股，將零散資金集中至核心指數。",
+        "flipRule": "若反彈上 8.6 → 升級「強烈建議賣出」出清窗口；若破 7.6 → 創低提醒。",
+        "levels": {
+          "support": 7.7,
+          "supportLabel": "52週低檔",
+          "actionZone": "8.3–9.2",
+          "actionLabel": "紅盤出清帶",
+          "target": 8.6,
+          "targetLabel": "出清觸發價"
+        },
+        "alertTriggers": {
+          "below": 7.6,
+          "belowMsg": "跌破 7.6 創 52 週新低，維持清理方針",
+          "above": 8.6,
+          "aboveMsg": "反彈達 8.6 壓力區，趁紅盤打包出清！"
+        },
+        "newsKeywords": [
+          "上曜",
+          "1316"
+        ],
+        "signalKey": "sell",
+        "signalScore": -2,
+        "signalLabel": "建議賣出",
+        "signalTone": "sell"
+      }
     },
     {
       "symbol": "9906.TW",
@@ -944,7 +1300,36 @@
       ],
       "techNote": "低量弱勢整理，持續受制於月線反壓。",
       "chipsNote": "營建類股整體受房市管制壓抑，法人參與度低。",
-      "publicNote": "弱勢營建股，建議集中資源於高流動性核心標的。"
+      "publicNote": "弱勢營建股，建議集中資源於高流動性核心標的。",
+      "strategy": {
+        "baseSignal": "sell",
+        "conviction": 4,
+        "shortReason": "低量弱勢營建股持續受制月線反壓，RSI 偏低且法人參與度冷清",
+        "nextStep": "趁反彈紅盤日打包出清，集中資源於高流動性核心標的。",
+        "flipRule": "若反彈上 32.0 → 升級「強烈建議賣出」出清窗口；若破 28.5 → 破低提醒。",
+        "levels": {
+          "support": 28.7,
+          "supportLabel": "52週低檔",
+          "actionZone": "31.5–34.0",
+          "actionLabel": "紅盤出清帶",
+          "target": 32.0,
+          "targetLabel": "出清觸發價"
+        },
+        "alertTriggers": {
+          "below": 28.5,
+          "belowMsg": "跌破 28.5 創 52 週新低，留意流動性風險",
+          "above": 32.0,
+          "aboveMsg": "反彈達 32.0 附近，把握紅盤出清窗口！"
+        },
+        "newsKeywords": [
+          "欣巴巴",
+          "9906"
+        ],
+        "signalKey": "sell",
+        "signalScore": -2,
+        "signalLabel": "建議賣出",
+        "signalTone": "sell"
+      }
     },
     {
       "symbol": "2002.TW",
@@ -989,7 +1374,36 @@
       ],
       "techNote": "低檔橫盤築底，缺乏上攻量能。",
       "chipsNote": "中國粗鋼過剩持續壓抑亞洲鋼價與利差空間。",
-      "publicNote": "長期跑輸大盤之傳統景氣循環股，資金效率偏低。"
+      "publicNote": "長期跑輸大盤之傳統景氣循環股，資金效率偏低。",
+      "strategy": {
+        "baseSignal": "sell",
+        "conviction": 4,
+        "shortReason": "中國粗鋼過剩長期壓抑鋼價與利差，長年跑輸大盤資金效率低",
+        "nextStep": "無須留戀，擇紅盤日出清轉換至具複利成長動能之核心 ETF。",
+        "flipRule": "若反彈上 18.0 → 升級「強烈建議賣出」出清窗口；若破 16.5 → 破低提醒。",
+        "levels": {
+          "support": 16.85,
+          "supportLabel": "52週低檔",
+          "actionZone": "17.8–18.8",
+          "actionLabel": "紅盤出清帶",
+          "target": 18.0,
+          "targetLabel": "出清觸發價"
+        },
+        "alertTriggers": {
+          "below": 16.5,
+          "belowMsg": "跌破 16.5 創 52 週新低，鋼市景氣未見翻轉",
+          "above": 18.0,
+          "aboveMsg": "反彈接近 18.0 月線壓力，執行出清換核心！"
+        },
+        "newsKeywords": [
+          "中鋼",
+          "2002"
+        ],
+        "signalKey": "sell",
+        "signalScore": -2,
+        "signalLabel": "建議賣出",
+        "signalTone": "sell"
+      }
     },
     {
       "symbol": "CSPX.L",
@@ -1034,7 +1448,37 @@
       ],
       "techNote": "追蹤 S&P 500 指標，相對單一科技股波動低，維持長期多頭結構。",
       "chipsNote": "愛爾蘭註冊累積型 UCITS ETF，股息預扣稅僅 15%（低於美股 30%）並自動滾入淨值再投資。",
-      "publicNote": "海外核心指數配置首選，稅務效率與長期複利結構俱佳。"
+      "publicNote": "海外核心指數配置首選，稅務效率與長期複利結構俱佳。",
+      "strategy": {
+        "baseSignal": "buy",
+        "conviction": 5,
+        "shortReason": "愛爾蘭累積型 S&P500（股息稅僅 15%），波動低且具長線複利護城河",
+        "nextStep": "海外核心指數首選，回落月線 800 以下可紀律分批累積，逢高免急賣。",
+        "flipRule": "若回測 $750 以下 → 升級「強烈買進」；若突破 $860 且 RSI≥68 → 轉「偏多續抱」。",
+        "levels": {
+          "support": 750,
+          "supportLabel": "波段強支撐",
+          "actionZone": "$760–$795",
+          "actionLabel": "分批買進帶",
+          "target": 860,
+          "targetLabel": "創高反壓"
+        },
+        "alertTriggers": {
+          "below": 750,
+          "belowMsg": "回測 $750 關鍵支撐，觸發「強烈買進」累積點！",
+          "above": 860,
+          "aboveMsg": "強勢站上 $860 接近前高，轉為續抱觀察"
+        },
+        "newsKeywords": [
+          "S&P 500",
+          "標普500",
+          "CSPX"
+        ],
+        "signalKey": "buy",
+        "signalScore": 2,
+        "signalLabel": "分批買進",
+        "signalTone": "buy"
+      }
     },
     {
       "symbol": "QQQM",
@@ -1079,7 +1523,37 @@
       ],
       "techNote": "隨 Nasdaq 100 強勢反彈，逐步收復短期均線。",
       "chipsNote": "費用率僅 0.15%（低於 QQQ 0.20%），涵蓋美國前 100 大非金融科技龍頭。",
-      "publicNote": "低費用長期成長型指數工具，適合作為科技成長核心部位。"
+      "publicNote": "低費用長期成長型指數工具，適合作為科技成長核心部位。",
+      "strategy": {
+        "baseSignal": "buy",
+        "conviction": 4,
+        "shortReason": "低費用率 0.15% 美國科技龍頭指數，隨 Nasdaq 修復逐步站回短期均線",
+        "nextStep": "作為美股科技成長核心持續分批累積，遇到 12 月事件震盪黑 K 更有撿便宜價值。",
+        "flipRule": "若回測 $250 以下 → 升級「強烈買進」；若站上 $305 且過熱 → 轉「偏多續抱」。",
+        "levels": {
+          "support": 250,
+          "supportLabel": "恐慌前低支撐",
+          "actionZone": "$255–$273",
+          "actionLabel": "分批買進帶",
+          "target": 305,
+          "targetLabel": "前高反壓"
+        },
+        "alertTriggers": {
+          "below": 250,
+          "belowMsg": "回測 $250 恐慌支撐帶，升級「強烈買進」！",
+          "above": 305,
+          "aboveMsg": "突破 $305 逼近 52 週高點，轉為續抱不追高"
+        },
+        "newsKeywords": [
+          "那斯達克",
+          "Nasdaq",
+          "QQQM"
+        ],
+        "signalKey": "buy",
+        "signalScore": 2,
+        "signalLabel": "分批買進",
+        "signalTone": "buy"
+      }
     },
     {
       "symbol": "DRAM",
@@ -1124,7 +1598,39 @@
       ],
       "techNote": "自 52 週高點 81.34 腰斬逾半，短線隨費半強彈展開跌深反攻。",
       "chipsNote": "聚焦 HBM 與記憶體週期（非單日槓桿重置型，無槓桿耗損風險），惟景氣循環波動劇烈。",
-      "publicNote": "無槓桿耗損之產業主題 ETF，短線超跌後可觀察反彈續航力。"
+      "publicNote": "無槓桿耗損之產業主題 ETF，短線超跌後可觀察反彈續航力。",
+      "strategy": {
+        "baseSignal": "hold_wait",
+        "conviction": 3,
+        "shortReason": "無槓桿耗損之原型記憶體主題 ETF，腰斬後隨費半強彈展開修復",
+        "nextStep": "暫不殺低，緊盯 12/17 美光財報催化劑；反彈回到 $45 以上再評估調節。",
+        "flipRule": "若隨美光財報反彈上 $45 → 轉「逢彈減碼」；若跌破 $32 → 觸發支撐警示。",
+        "levels": {
+          "support": 33.0,
+          "supportLabel": "波段支撐",
+          "actionZone": "$34–$42",
+          "actionLabel": "築底觀望帶",
+          "target": 45.0,
+          "targetLabel": "反彈調節點"
+        },
+        "alertTriggers": {
+          "below": 32.0,
+          "belowMsg": "跌破 $32 前低支撐，留意記憶體報價風向",
+          "above": 45.0,
+          "aboveMsg": "反彈突破 $45，可評估逢高調節降低循環波動！"
+        },
+        "newsKeywords": [
+          "美光",
+          "Micron",
+          "HBM",
+          "記憶體",
+          "DRAM"
+        ],
+        "signalKey": "hold_wait",
+        "signalScore": 0,
+        "signalLabel": "觀望不殺低",
+        "signalTone": "wait"
+      }
     },
     {
       "symbol": "IBKR",
@@ -1169,7 +1675,37 @@
       ],
       "techNote": "高檔回測季線整理，波動較半導體族群溫和。",
       "chipsNote": "高利率環境有利券商客戶保證金與利息淨收益，基本面獲利穩健。",
-      "publicNote": "受惠高利率與全球交易量成長之金融科技龍頭，適合中線觀察。"
+      "publicNote": "受惠高利率與全球交易量成長之金融科技龍頭，適合中線觀察。",
+      "strategy": {
+        "baseSignal": "hold_wait",
+        "conviction": 3,
+        "shortReason": "高利率受惠之金融科技券商龍頭，已站回月線、波動溫和穩健",
+        "nextStep": "基本面穩健無須急賣，續放觀察即可；若衝上 $90 接近前高可分批獲利。",
+        "flipRule": "若突破 $90 → 轉「逢彈減碼」獲利了結；若跌破 $70 → 觸發支撐檢視。",
+        "levels": {
+          "support": 72.0,
+          "supportLabel": "波段支撐",
+          "actionZone": "$74–$84",
+          "actionLabel": "穩健觀察帶",
+          "target": 90.0,
+          "targetLabel": "前高獲利區"
+        },
+        "alertTriggers": {
+          "below": 70.0,
+          "belowMsg": "回測 $70 季線下方支撐，留意成交量動向",
+          "above": 90.0,
+          "aboveMsg": "逼近 $90 前高區間，可評估逢高獲利了結"
+        },
+        "newsKeywords": [
+          "盈透",
+          "IBKR",
+          "Interactive Brokers"
+        ],
+        "signalKey": "hold_wait",
+        "signalScore": 0,
+        "signalLabel": "觀望不殺低",
+        "signalTone": "wait"
+      }
     },
     {
       "symbol": "MUU",
@@ -1214,7 +1750,37 @@
       ],
       "techNote": "自 52 週高點 62.64 崩跌逾 82%，高波動日重置結構極易侵蝕淨值。",
       "chipsNote": "單日 2 倍槓桿追蹤 Micron (MU)，震盪盤中存在顯著波動耗損（Volatility Decay），不宜長期死抱。",
-      "publicNote": "高耗損短線槓桿工具，反彈時宜逢高換回原型指數或原型股降低淨值侵蝕。"
+      "publicNote": "高耗損短線槓桿工具，反彈時宜逢高換回原型指數或原型股降低淨值侵蝕。",
+      "strategy": {
+        "baseSignal": "strong_sell",
+        "conviction": 5,
+        "shortReason": "單日 2 倍個股槓桿自高點崩跌 -82%，震盪波動耗損持續啃食淨值",
+        "nextStep": "嚴禁攤平！趁單日大彈（如漲逾 +10% 或反彈觸及 $11.5–$14）果斷分批賣出降槓桿止血。",
+        "flipRule": "長期維持高耗損警戒；反彈至 $11.8 以上即觸發緊急減碼通知，清零為止。",
+        "levels": {
+          "support": 9.0,
+          "supportLabel": "風險警報位",
+          "actionZone": "$11.5–$14.5",
+          "actionLabel": "果斷止血賣出",
+          "target": 11.8,
+          "targetLabel": "反彈減碼觸發"
+        },
+        "alertTriggers": {
+          "below": 8.8,
+          "belowMsg": "跌破 $8.8 耗損加速警報，嚴禁攤平！",
+          "above": 11.8,
+          "aboveMsg": "急彈站上 $11.8！立刻把握反彈窗口分批出清降槓桿！"
+        },
+        "newsKeywords": [
+          "美光",
+          "Micron",
+          "MUU"
+        ],
+        "signalKey": "strong_sell",
+        "signalScore": -3,
+        "signalLabel": "強烈建議賣出",
+        "signalTone": "strong-sell"
+      }
     },
     {
       "symbol": "LITX",
@@ -1259,7 +1825,38 @@
       ],
       "techNote": "自 52 週高點 62.79 重挫近 89%，淨值遭高波動嚴重壓縮。",
       "chipsNote": "單日 2 倍槓桿追蹤光通訊股 Lumentum (LITE)，長期持有面臨劇烈波動耗損與反分割風險。",
-      "publicNote": "極高風險單一個股 2 倍槓桿商品，切忌長期攤平，應利用反彈控管風險。"
+      "publicNote": "極高風險單一個股 2 倍槓桿商品，切忌長期攤平，應利用反彈控管風險。",
+      "strategy": {
+        "baseSignal": "strong_sell",
+        "conviction": 5,
+        "shortReason": "單一個股 2 倍槓桿重挫 -89%，面臨極端淨值耗損與反分割風險",
+        "nextStep": "絕不攤平、絕不長抱！趁大幅反彈（$7.4 以上或急漲紅盤）立刻果斷出清降倉。",
+        "flipRule": "高耗損工具不適用長抱；反彈至 $7.4 以上觸發緊急減碼通知，優先清零。",
+        "levels": {
+          "support": 5.5,
+          "supportLabel": "風險警報位",
+          "actionZone": "$7.2–$9.5",
+          "actionLabel": "果斷止血賣出",
+          "target": 7.4,
+          "targetLabel": "反彈減碼觸發"
+        },
+        "alertTriggers": {
+          "below": 5.2,
+          "belowMsg": "逼近 52 週新低 $4.77，極端耗損風險警戒！",
+          "above": 7.4,
+          "aboveMsg": "急彈站上 $7.4！把握反彈窗口立刻降倉止血！"
+        },
+        "newsKeywords": [
+          "Lumentum",
+          "LITE",
+          "LITX",
+          "光通訊"
+        ],
+        "signalKey": "strong_sell",
+        "signalScore": -3,
+        "signalLabel": "強烈建議賣出",
+        "signalTone": "strong-sell"
+      }
     },
     {
       "symbol": "NOK",
@@ -1304,7 +1901,37 @@
       ],
       "techNote": "自高點 17.45 明顯回落，短期均線偏弱。",
       "chipsNote": "電信設備需求成長溫和，資金關注度低於主流雲端與指數標的。",
-      "publicNote": "非核心衛星股，資金效率偏低。"
+      "publicNote": "非核心衛星股，資金效率偏低。",
+      "strategy": {
+        "baseSignal": "sell",
+        "conviction": 4,
+        "shortReason": "非核心衛星股且電信設備成長平緩，資金效率遠遜核心科技指數",
+        "nextStep": "趁反彈紅盤優先出清，簡化帳戶並優先回補現金或轉進核心指數。",
+        "flipRule": "若反彈站上 $7.9 → 升級「強烈建議賣出」立即出清；若破 $6.8 → 破低提醒。",
+        "levels": {
+          "support": 6.9,
+          "supportLabel": "前低支撐",
+          "actionZone": "$7.6–$8.3",
+          "actionLabel": "反彈賣出帶",
+          "target": 7.9,
+          "targetLabel": "出清觸發價"
+        },
+        "alertTriggers": {
+          "below": 6.8,
+          "belowMsg": "跌破 $6.8 短線支撐，維持出清方向",
+          "above": 7.9,
+          "aboveMsg": "反彈站上 $7.9 月線之上，優先出清簡化倉位！"
+        },
+        "newsKeywords": [
+          "Nokia",
+          "諾基亞",
+          "NOK"
+        ],
+        "signalKey": "sell",
+        "signalScore": -2,
+        "signalLabel": "建議賣出",
+        "signalTone": "sell"
+      }
     }
   ],
   "publicActions": [
@@ -1414,21 +2041,163 @@
   ],
   "dailySignals": {
     "market": {
-      "badge": "年線築底反彈・尚未翻多",
+      "badge": "年線築底・區間觀望",
       "tone": "watch",
-      "stance": "指數於年線附近築底、距月線仍有反壓；以「核心分批＋逢彈汰弱減碼」為主，切忌追高或重壓槓桿。",
+      "stance": "美股強彈但台股外資尚未翻多、美債逼近 5%；現階段「核心定期分批＋逢彈清理弱勢與槓桿」，嚴禁追高。",
       "twLine": "加權收 39,308（日 +0.40%、週 +9.09%），站上 5MA(38,718)、距月線 -3.8%、距年線 -0.9%，RSI(14)=42.2。",
-      "usLine": "費半領漲強彈：費半 +4.69%、那指 +2.31%、標普 +1.60%；半導體估值修復有助台股開盤支撐，但仍須觀察續航力。"
+      "usLine": "費半領漲強彈修復：費半 +4.69%、那指 +2.31%、標普 +1.60%；半導體估值修復提供台股反彈支撐，但須防美債高檔壓抑追價動能。",
+      "rawScore": -1,
+      "twSignal": {
+        "signalKey": "hold_wait",
+        "signalScore": 0,
+        "signalLabel": "觀望不殺低",
+        "signalTone": "wait",
+        "suggestedEquityPct": "55%–65%",
+        "conviction": 2
+      },
+      "usSignal": {
+        "signalKey": "hold_bull",
+        "signalScore": 1,
+        "signalLabel": "偏多續抱",
+        "signalTone": "hold-bull"
+      },
+      "dimensions": [
+        {
+          "name": "台股技術面",
+          "score": -1,
+          "status": "年線附近築底攻防",
+          "tone": "wait"
+        },
+        {
+          "name": "台股籌碼面",
+          "score": -1,
+          "status": "外資偏空・投信護盤",
+          "tone": "trim"
+        },
+        {
+          "name": "美股連動",
+          "score": 2,
+          "status": "費半領漲強彈修復",
+          "tone": "buy"
+        },
+        {
+          "name": "總經與利率",
+          "score": -1,
+          "status": "美債 4.94% 壓抑估值",
+          "tone": "trim"
+        }
+      ],
+      "scenarios": [
+        {
+          "tone": "buy",
+          "tag": "突破劇本",
+          "trigger": "帶量站穩 40,000～40,861（月線）且外資轉買",
+          "action": "確認軋空反彈延續！順勢在紅盤優先清出高槓桿與弱勢股，核心指數與權值股續抱放大戰果。"
+        },
+        {
+          "tone": "wait",
+          "tag": "震盪劇本",
+          "trigger": "在 36,800～40,000 年線 (39,648) 區間反覆拉鋸",
+          "action": "不追高、不殺低；維持核心 ETF 紀律分批買進，保留現金彈性等待 12 月非農與 FOMC 落地。"
+        },
+        {
+          "tone": "strong-sell",
+          "tag": "防禦劇本",
+          "trigger": "帶量跌破 36,800 關鍵支撐（外資空單再擴大）",
+          "action": "立刻停止加碼個股並嚴禁任何融資槓桿，靜待融資大幅減肥與 RSI 落入 30 以下恐慌區再分批低接核心。"
+        }
+      ]
     },
     "chips": {
-      "badge": "外資現期偏空・內資護盤",
+      "badge": "外資偏空・投信護盤",
       "tone": "watch",
-      "summary": "外資現貨 -296.3 億、台指期未平倉淨額 -107,503 口；投信 +85.2 億、自營 -1.9 億；上市融資 -43.1 億。外資期貨空單仍處高檔，未明顯回補前反彈宜逢高調節弱勢股，跟隨投信聚焦權值核心。"
+      "summary": "外資現貨 -296.3 億、台指期未平倉淨額 -107,503 口；投信 +85.2 億、自營 -1.9 億；上市融資 -43.1 億。外資期貨空單仍逾高檔警戒，未明確回補前反彈宜逢高調節弱勢股，跟隨投信聚焦權值核心。"
     },
     "macro": {
       "badge": "高利率壓抑・緊盯央行",
       "tone": "warning",
-      "summary": "美債 10Y 殖利率 4.94%、USD/TWD 32.98、USD/JPY 159.5。高殖利率持續壓抑長債與壽險／高槓桿營建估值，12 月密集迎來 Fed、台灣央行與日銀利率會議，資金配置宜重質不重槓桿。"
+      "summary": "美債 10Y 殖利率 4.94%、USD/TWD 32.98、USD/JPY 159.5。高殖利率持續壓抑長債與壽險／高槓桿營建估值，12 月密集迎來 Fed、台灣央行與日銀會議，配置重質不重槓桿。"
     }
-  }
+  },
+  "alerts": [
+    {
+      "id": "2026-11-30:sharp_move:3800.HK:up",
+      "severity": "critical",
+      "category": "price_trigger",
+      "categoryLabel": "單日劇烈波動",
+      "title": "3800.HK 協鑫科技 單日急漲 +12.36%（現 0.5）",
+      "detail": "目前建議：留待抵稅賣出。切勿單獨亂賣浪費稅務額度！留待大額實現海外獲利同一年度配對出清。",
+      "time": "11/30 02:32",
+      "symbol": "3800.HK"
+    },
+    {
+      "id": "2026-11-30:sharp_move:DRAM:up",
+      "severity": "critical",
+      "category": "price_trigger",
+      "categoryLabel": "單日劇烈波動",
+      "title": "DRAM Roundhill 記憶體 ETF 單日急漲 +7.87%（現 37.57）",
+      "detail": "目前建議：觀望不殺低。暫不殺低，緊盯 12/17 美光財報催化劑；反彈回到 $45 以上再評估調節。",
+      "time": "11/30 02:32",
+      "symbol": "DRAM"
+    },
+    {
+      "id": "2026-11-30:extreme_sig:MUU:strong_sell",
+      "severity": "critical",
+      "category": "signal_flip",
+      "categoryLabel": "強烈訊號＋急漲窗口",
+      "title": "MUU 美光 2 倍做多 ETF 處於「強烈建議賣出」（10.82｜日 +14.74%）",
+      "detail": "嚴禁攤平！趁單日大彈（如漲逾 +10% 或反彈觸及 $11.5–$14）果斷分批賣出降槓桿止血。",
+      "time": "11/30 02:32",
+      "symbol": "MUU"
+    },
+    {
+      "id": "2026-11-30:extreme_sig:LITX:strong_sell",
+      "severity": "critical",
+      "category": "signal_flip",
+      "categoryLabel": "強烈訊號＋急漲窗口",
+      "title": "LITX LITE 2 倍做多 ETF 處於「強烈建議賣出」（6.88｜日 +15.82%）",
+      "detail": "絕不攤平、絕不長抱！趁大幅反彈（$7.4 以上或急漲紅盤）立刻果斷出清降倉。",
+      "time": "11/30 02:32",
+      "symbol": "LITX"
+    },
+    {
+      "id": "news:75cdc00945",
+      "severity": "high",
+      "category": "breaking_news",
+      "categoryLabel": "個股重大消息",
+      "title": "「黃」者歸來好戲只演1天！專家示警輝達烏雲未散 再揭聯發科、臻鼎反彈緊盯「這條線」",
+      "detail": "工商時報 ・ 11/29 00:49（關鍵詞：輝達、聯發科）",
+      "time": "11/30 02:32",
+      "symbol": "2454.TW",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBzUElWek05RHJfSGc4Q0FuOHlIYXd0cGxMQUVlRmRLU1IxZkFTaW5zczNIRUpURkM0ellwanNKMFVBcEsyZ0tURjJvOHVieDZERDJJdk4tZnpkdTFXNnBV?oc=5"
+    },
+    {
+      "id": "news:c0acf45604",
+      "severity": "high",
+      "category": "breaking_news",
+      "categoryLabel": "總經重大消息",
+      "title": "台股暴漲暴跌 主動式ETF經理人兩難",
+      "detail": "UDN ・ 11/29 16:00（關鍵詞：暴跌、暴漲）",
+      "time": "11/30 02:32",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBOa0pLTnl2SC1iY202eVN0VVVHZHZZU21ISV9qa2NySUxCZTREZ2FqYkdPY1hfa245SGJKVS11WG1KeWRQUEdBTldfRXo1MEEy0gFWQVVfeXFMTXdrSWF1cmxWZnk0a01rZkpqbXdQSklZZjFkRFJHTHoyZm0wdEg1SDMzczRnbFZjbk04Rk56WWZDVkU5UDlMRE1CZ1g1LVllQ1RjT21nTGc?oc=5"
+    },
+    {
+      "id": "2026-11-30:event_soon:2026-12-03",
+      "severity": "info",
+      "category": "event_reminder",
+      "categoryLabel": "本週大事・D-3",
+      "title": "【美股・AI】NVIDIA GTC 華府大會 ＆ 黃仁勳國會聽證會",
+      "detail": "11/30–12/03 12/1 閉門訪談・12/3 23:00 聽證｜聚焦 AI 晶片出口管制與資料中心 CapEx 敘事，牽動費半、台積電、聯發科與 AI 伺服器供應鏈短線情緒。",
+      "time": "11/30 02:32"
+    },
+    {
+      "id": "2026-11-30:event_soon:2026-12-04",
+      "severity": "info",
+      "category": "event_reminder",
+      "categoryLabel": "本週大事・D-4",
+      "title": "【美股・總經】美國 11 月非農就業報告（NFP）",
+      "detail": "12/04 (五) 21:30 台北時間｜12 月 FOMC 前最關鍵就業數據（10 月前值新增 16.5 萬、失業率 4.1%），直接影響聯準會升息路徑與美債殖利率。",
+      "time": "11/30 02:32"
+    }
+  ]
 }

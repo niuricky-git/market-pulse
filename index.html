@@ -77,29 +77,27 @@
           <div class="action-priority-list" id="brief-actions-list"></div>
         </article>
 
-        <!-- 2. UPCOMING US & TAIWAN KEY EVENTS RADAR -->
-        <article class="panel" id="brief-events-panel">
+        <!-- 2. LIVE ALERTS & BREAKING CATALYST RADAR -->
+        <article class="panel alert-panel" id="brief-alerts-panel">
           <div class="panel-head wrap-head">
             <div class="head-title-group">
-              <h2>美股＆台股重要事件提醒</h2>
-              <span class="tag" id="events-upcoming-tag">即將登場</span>
+              <h2>⚡ 今日觸發警報＆重大消息雷達</h2>
+              <span class="tag" id="alerts-count-tag">自動偵測中</span>
             </div>
-            <div class="pill-group compact-pills" id="event-filters" role="group" aria-label="事件市場篩選">
-              <button type="button" class="pill active" data-event-market="all">全部</button>
-              <button type="button" class="pill" data-event-market="US">美股</button>
-              <button type="button" class="pill" data-event-market="TW">台股</button>
-              <button type="button" class="pill" data-event-market="GLOBAL">亞歐央行</button>
-            </div>
+            <span class="tag notify-tag">支援 Gmail ＋ ntfy 手機主動推播</span>
           </div>
-          <div class="events-grid" id="brief-events-list"></div>
+          <div class="alert-feed" id="brief-alerts-list"></div>
         </article>
 
-        <!-- 3. MARKET ANALYSIS + CHIPS ANALYSIS (SIDE BY SIDE ON DESKTOP) -->
-        <div class="two-col-grid">
+        <!-- 3. DETAILED MARKET ANALYSIS (7-TIER SPECTRUM + 4-DIM + 3 SCENARIOS) & CHIPS -->
+        <div class="two-col-grid market-chips-layout">
           <article class="panel" id="brief-market-card">
-            <div class="panel-head">
-              <h2>大盤分析（台股＋美股）</h2>
-              <span class="verdict-pill" id="brief-mkt-pill">--</span>
+            <div class="panel-head wrap-head">
+              <div class="head-title-group">
+                <h2>大盤精細建議（台股＋美股）</h2>
+                <span class="sig-pill" id="brief-mkt-pill">--</span>
+              </div>
+              <span class="tag mono" id="brief-eq-pct-tag">建議水位 --</span>
             </div>
             <div id="brief-market-body" class="brief-section-body"></div>
             <div class="panel-foot-link">
@@ -119,7 +117,24 @@
           </article>
         </div>
 
-        <!-- 4. MACRO ANALYSIS -->
+        <!-- 4. UPCOMING US & TAIWAN KEY EVENTS RADAR -->
+        <article class="panel" id="brief-events-panel">
+          <div class="panel-head wrap-head">
+            <div class="head-title-group">
+              <h2>美股＆台股重要事件提醒</h2>
+              <span class="tag" id="events-upcoming-tag">即將登場</span>
+            </div>
+            <div class="pill-group compact-pills" id="event-filters" role="group" aria-label="事件市場篩選">
+              <button type="button" class="pill active" data-event-market="all">全部</button>
+              <button type="button" class="pill" data-event-market="US">美股</button>
+              <button type="button" class="pill" data-event-market="TW">台股</button>
+              <button type="button" class="pill" data-event-market="GLOBAL">亞歐央行</button>
+            </div>
+          </div>
+          <div class="events-grid" id="brief-events-list"></div>
+        </article>
+
+        <!-- 5. MACRO ANALYSIS -->
         <article class="panel" id="brief-macro-card">
           <div class="panel-head wrap-head">
             <div class="head-title-group">
@@ -133,21 +148,23 @@
           <div class="macro-three-col" id="brief-macro-cards"></div>
         </article>
 
-        <!-- 5. INDIVIDUAL STOCK ACTION MATRIX -->
+        <!-- 6. INDIVIDUAL STOCK 7-TIER ACTION MATRIX -->
         <article class="panel" id="brief-stocks-panel">
           <div class="panel-head wrap-head">
             <div class="head-title-group">
-              <h2 id="brief-stocks-title">建議個股操作速覽</h2>
+              <h2 id="brief-stocks-title">建議個股操作速覽（7 級精細燈號）</h2>
               <span class="tag" id="brief-stocks-mode-tag">公開觀察模式</span>
             </div>
             <button type="button" class="link-btn" data-jump="holdings">查看完整個股卡片 →</button>
           </div>
 
           <div class="pill-group" id="brief-stock-filters" role="group" aria-label="個股操作分類篩選">
-            <button type="button" class="pill active" data-action-group="all">全部（按優先度）</button>
-            <button type="button" class="pill" data-action-group="act">優先處理 / 減碼 <span class="pill-count mono" id="cnt-grp-act">0</span></button>
-            <button type="button" class="pill" data-action-group="core">核心加碼 / 續抱 <span class="pill-count mono" id="cnt-grp-core">0</span></button>
-            <button type="button" class="pill" data-action-group="watch">不殺低 / 觀察等彈 <span class="pill-count mono" id="cnt-grp-watch">0</span></button>
+            <button type="button" class="pill active" data-action-group="all">全部（按急迫度）</button>
+            <button type="button" class="pill" data-action-group="sell_group">強烈賣出 / 賣出 / 減碼 <span class="pill-count mono" id="cnt-grp-sell">0</span></button>
+            <button type="button" class="pill" data-action-group="tax_group">留待抵稅 <span class="pill-count mono" id="cnt-grp-tax">0</span></button>
+            <button type="button" class="pill" data-action-group="buy_group">強烈買 / 分批買 <span class="pill-count mono" id="cnt-grp-buy">0</span></button>
+            <button type="button" class="pill" data-action-group="hold_bull">偏多續抱 <span class="pill-count mono" id="cnt-grp-bull">0</span></button>
+            <button type="button" class="pill" data-action-group="hold_wait">觀望不殺低 <span class="pill-count mono" id="cnt-grp-wait">0</span></button>
           </div>
 
           <div class="action-matrix" id="brief-stocks-list"></div>
@@ -160,7 +177,7 @@
         <div class="status-banner" id="public-banner">
           <div class="status-banner-copy">
             <strong>公開市場模式</strong>
-            <span>目前顯示即時報價、技術位階與公開操作建議；輸入 PIN 解鎖後即可查看個人張數、成本、損益與專屬操作紀律。</span>
+            <span>目前顯示即時報價、7 級精細操作燈號、關鍵價位與公開建議；輸入 PIN 解鎖後即可查看個人張數、成本、損益與專屬操作紀律。</span>
           </div>
           <button type="button" class="btn-accent-sm" id="btn-banner-unlock">輸入 PIN 解鎖持股</button>
         </div>
@@ -206,13 +223,15 @@
           </div>
         </div>
 
-        <!-- Controls: Rating Filter + Market Filter + Sort -->
+        <!-- Controls: 7-Tier Filter + Market Filter + Sort -->
         <div class="controls-bar">
-          <div class="pill-group" id="rating-filters" role="group" aria-label="評等篩選">
+          <div class="pill-group" id="rating-filters" role="group" aria-label="7 級操作建議篩選">
             <button type="button" class="pill active" data-rating="all">全部</button>
-            <button type="button" class="pill" data-rating="trim">優先處理 / 警戒</button>
-            <button type="button" class="pill" data-rating="core">核心</button>
-            <button type="button" class="pill" data-rating="watch">留意 / 觀察</button>
+            <button type="button" class="pill" data-rating="sell_group">強烈賣 / 賣出 / 減碼</button>
+            <button type="button" class="pill" data-rating="tax_group">留待抵稅</button>
+            <button type="button" class="pill" data-rating="buy_group">強烈買 / 分批買</button>
+            <button type="button" class="pill" data-rating="hold_bull">偏多續抱</button>
+            <button type="button" class="pill" data-rating="hold_wait">觀望不殺低</button>
           </div>
           <div class="select-group">
             <select id="market-filter" class="select-input" aria-label="市場篩選">
@@ -222,8 +241,8 @@
               <option value="HK">港股</option>
             </select>
             <select id="sort-select" class="select-input" aria-label="排序方式">
+              <option value="priority">操作急迫度排序</option>
               <option value="default">預設排序</option>
-              <option value="priority">操作優先度排序</option>
               <option value="dayDesc">今日漲幅高→低</option>
               <option value="dayAsc">今日跌幅深→淺</option>
               <option value="momAsc">近月跌幅深→淺</option>

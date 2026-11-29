@@ -1,26 +1,25 @@
 #!/usr/bin/env python3
 """
-Automated daily market data fetcher for GitHub Actions.
+Automated daily market data fetcher & alert signal engine for GitHub Actions.
 Zero external dependencies (Python 3 standard library only).
 
-Updates data/market_data.json with:
-  1. Yahoo Finance v8 Chart API: Global & Taiwan indices, FX rates, and tracked stocks
-     (close, daily %, 1M %, 5/20/60/240 MA, RSI-14, 52W high/low, 20-day sparkline).
-  2. TWSE Open API: Institutional spot net buy/sell (BFI82U), daily turnover (FMTQIK),
+Updates data/market_data.json and data/alert_state.json with:
+  1. Yahoo Finance v8 Chart API: Global & Taiwan indices, FX rates, and tracked stocks.
+  2. TWSE Open API: Institutional spot net buy/sell (BFI82U), turnover (FMTQIK),
      and margin balance (MI_MARGN).
   3. TAIFEX OpenAPI: Foreign TX futures net open interest.
-  4. Google News RSS (zh-TW): Latest Taiwan / US / AI headlines.
-
-Resilient merge: Loads existing data/market_data.json first and only overwrites
-fields when upstream endpoints return valid data, ensuring holiday/weekend runs
-never blank out the dashboard.
+  4. Google News RSS (zh-TW): General market news + targeted stock/macro catalyst scan.
+  5. 7-tier dynamic market & stock signal evaluation, 4-dimension scoring,
+     3-scenario action scripts, and event-driven alert detection for Gmail + ntfy.
 """
 
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import json
 import math
+import os
 import pathlib
 import re
 import ssl
@@ -32,6 +31,10 @@ from typing import Any
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "data" / "market_data.json"
+STATE_PATH = ROOT / "data" / "alert_state.json"
+PENDING_ALERTS_PATH = pathlib.Path(
+    os.environ.get("MARKET_PULSE_PENDING_ALERTS", "/tmp/market_pulse_new_alerts.json")
+)
 
 UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -39,6 +42,24 @@ UA = (
 )
 
 TZ_TAIPEI = dt.timezone(dt.timedelta(hours=8))
+
+SIGNAL_META: dict[str, dict[str, Any]] = {
+    "strong_buy": {"score": 3, "label": "強烈買進", "tone": "strong-buy", "dir": "buy"},
+    "buy": {"score": 2, "label": "分批買進", "tone": "buy", "dir": "buy"},
+    "hold_bull": {"score": 1, "label": "偏多續抱", "tone": "hold-bull", "dir": "hold"},
+    "hold_wait": {"score": 0, "label": "觀望不殺低", "tone": "wait", "dir": "hold"},
+    "trim_bounce": {"score": -1, "label": "逢彈減碼", "tone": "trim", "dir": "sell"},
+    "sell": {"score": -2, "label": "建議賣出", "tone": "sell", "dir": "sell"},
+    "strong_sell": {"score": -3, "label": "強烈建議賣出", "tone": "strong-sell", "dir": "sell"},
+    "tax_sell": {"score": -2, "label": "留待抵稅賣出", "tone": "tax", "dir": "tax"},
+}
+
+HIGH_IMPACT_NEWS_KEYWORDS = (
+    "財報", "法說", "營收創高", "創歷史新高", "暴跌", "暴漲", "重挫", "狂飆", "漲停", "跌停",
+    "降評", "升評", "目標價", "出口管制", "禁令", "聽證會", "升息", "降息", "點陣圖",
+    "關稅", "回購", "減資", "併購", "限空令", "黑天鵝", "HBM", "ASIC", "FOMC", "CPI", "非農",
+    "央行", "日銀", "殖利率", "Blackwell", "輝達", "聯發科", "台燿", "國巨", "Alphabet", "美光",
+)
 
 
 def http_get(url: str, timeout: int = 15, verify_ssl: bool = True) -> bytes:
@@ -50,9 +71,7 @@ def http_get(url: str, timeout: int = 15, verify_ssl: bool = True) -> bytes:
             "Accept-Language": "zh-TW,zh;q=0.9,en-US;q=0.8,en;q=0.7",
         },
     )
-    ctx = None
-    if not verify_ssl:
-        ctx = ssl._create_unverified_context()
+    ctx = None if verify_ssl else ssl._create_unverified_context()
     with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
         return resp.read()
 
@@ -120,7 +139,6 @@ def fetch_yahoo_chart(symbol: str, range_str: str = "6mo") -> dict[str, Any] | N
                 continue
 
             price = float(meta.get("regularMarketPrice") or closes[-1])
-            # Determine accurate previous close
             if abs(price - closes[-1]) < 1e-6:
                 prev_close = closes[-2]
             else:
@@ -128,9 +146,7 @@ def fetch_yahoo_chart(symbol: str, range_str: str = "6mo") -> dict[str, Any] | N
                 if len(closes) >= 2 and abs(prev_close - closes[0]) < 1e-6:
                     prev_close = closes[-2]
 
-            # Prefer explicit previousClose when available in meta
             if meta.get("regularMarketPrice") and len(closes) >= 2:
-                # If last bar already reflects regularMarketPrice, prior bar is yesterday
                 if abs(closes[-1] - price) / max(abs(price), 1e-6) < 0.0005:
                     prev_close = closes[-2]
                 else:
@@ -192,13 +208,10 @@ def parse_tw_number(text: str) -> float | None:
 
 def fetch_twse_chips() -> dict[str, Any]:
     out: dict[str, Any] = {}
-    # 1. Institutional investors spot (BFI82U)
     try:
         data = http_get_json("https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json", timeout=15)
         if data.get("stat") == "OK" and data.get("data"):
-            foreign = 0.0
-            trust = 0.0
-            dealer = 0.0
+            foreign = trust = dealer = 0.0
             found_any = False
             for row in data["data"]:
                 label = str(row[0]).strip()
@@ -225,29 +238,24 @@ def fetch_twse_chips() -> dict[str, Any]:
     except Exception as exc:
         print(f"[twse BFI82U] failed: {exc}")
 
-    # 2. Daily turnover (FMTQIK)
     try:
         data = http_get_json("https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json", timeout=15)
         if data.get("stat") == "OK" and data.get("data"):
             last_row = data["data"][-1]
-            # Row: [日期, 成交股數, 成交金額, 成交筆數, 發行量加權股價指數, 漲跌點數]
             turnover = parse_tw_number(last_row[2]) if len(last_row) > 2 else None
             if turnover and turnover > 0:
                 out["volumeBillion"] = round(turnover / 1e8, 2)
     except Exception as exc:
         print(f"[twse FMTQIK] failed: {exc}")
 
-    # 3. Margin trading balance (MI_MARGN)
     try:
         data = http_get_json("https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?selectType=MS&response=json", timeout=15)
-        tables = data.get("tables") or []
-        for tbl in tables:
+        for tbl in data.get("tables") or []:
             for row in tbl.get("data") or []:
                 if row and "融資金額" in str(row[0]):
                     prev_bal = parse_tw_number(row[4]) if len(row) > 4 else None
                     curr_bal = parse_tw_number(row[5]) if len(row) > 5 else None
                     if curr_bal is not None:
-                        # Values are in 仟元 -> divide by 1e5 to get 億元
                         out["marginBalanceBillion"] = round(curr_bal / 1e5, 2)
                         if prev_bal is not None:
                             out["marginChangeBillion"] = round((curr_bal - prev_bal) / 1e5, 2)
@@ -265,7 +273,6 @@ def fetch_taifex_futures() -> int | None:
         if not isinstance(rows, list):
             return None
         for row in rows:
-            # Handle official TAIFEX OpenAPI field names
             contract = str(
                 row.get("ContractCode")
                 or row.get("ContractName")
@@ -294,15 +301,19 @@ def fetch_taifex_futures() -> int | None:
     return None
 
 
-def fetch_google_news() -> list[dict[str, str]]:
+def fetch_google_news() -> tuple[list[dict[str, str]], list[dict[str, str]]]:
+    """Return (dashboard_news, catalyst_scan_news)."""
     queries = [
-        ("台股", "台股 OR 台積電 OR 聯發科 OR 外資台指期"),
-        ("美股", "費城半導體 OR 輝達 OR Alphabet OR 美債殖利率"),
+        ("台股", "台股 OR 台積電 OR 聯發科 OR 外資台指期", 4, True),
+        ("美股", "費城半導體 OR 輝達 OR Alphabet OR 美債殖利率", 4, True),
+        ("個股", "聯發科 OR 台燿 OR 國巨 OR 潤泰新 OR 和潤 OR 美光", 6, False),
+        ("總經", "聯準會 FOMC OR 美國非農 OR 美國CPI OR 台灣央行 OR 日本央行", 5, False),
     ]
     seen_titles: set[str] = set()
-    items: list[dict[str, str]] = []
+    dashboard_items: list[dict[str, str]] = []
+    catalyst_items: list[dict[str, str]] = []
 
-    for tag, q in queries:
+    for tag, q, limit, include_dash in queries:
         encoded = urllib.parse.quote(q)
         url = f"https://news.google.com/rss/search?q={encoded}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
         try:
@@ -315,36 +326,91 @@ def fetch_google_news() -> list[dict[str, str]]:
                 pub_raw = (item.findtext("pubDate") or "").strip()
                 source_el = item.find("source")
                 source = (source_el.text or "").strip() if source_el is not None else "財經新聞"
-
-                # Clean trailing " - Source" from Google News titles
                 title = re.sub(r"\s+-\s+[^-]+$", "", title_raw).strip()
                 if not title or title in seen_titles:
                     continue
                 seen_titles.add(title)
 
                 pub_str = ""
+                pub_iso = ""
                 if pub_raw:
                     try:
                         parsed_dt = dt.datetime.strptime(pub_raw[:25], "%a, %d %b %Y %H:%M:%S")
                         pub_str = parsed_dt.strftime("%m/%d %H:%M")
+                        pub_iso = parsed_dt.strftime("%Y-%m-%d")
                     except Exception:
                         pub_str = pub_raw[:16]
 
-                items.append(
-                    {
-                        "title": title,
-                        "source": source or "財經快訊",
-                        "published": pub_str or "最新",
-                        "tag": tag,
-                        "link": link,
-                    }
-                )
+                entry = {
+                    "title": title,
+                    "source": source or "財經快訊",
+                    "published": pub_str or "最新",
+                    "pubDate": pub_iso,
+                    "tag": tag,
+                    "link": link,
+                }
+                if include_dash:
+                    dashboard_items.append(
+                        {k: v for k, v in entry.items() if k != "pubDate"}
+                    )
+                catalyst_items.append(entry)
                 count += 1
-                if count >= 4:
+                if count >= limit:
                     break
         except Exception as exc:
             print(f"[news {tag}] failed: {exc}")
-    return items
+    return dashboard_items, catalyst_items
+
+
+def evaluate_stock_signals(data: dict[str, Any]) -> None:
+    """Dynamically compute each stock's live 7-tier signalKey/score/label from live quotes."""
+    for stk in data.get("stocks", []):
+        strat = stk.get("strategy")
+        if not isinstance(strat, dict):
+            continue
+        base = strat.get("baseSignal") or "hold_wait"
+        price = float(stk.get("price") or 0)
+        ma20 = float(stk.get("ma20") or 0)
+        rsi = stk.get("rsi14")
+        rsi_val = float(rsi) if rsi is not None else 50.0
+        ma20_gap = ((price - ma20) / ma20 * 100.0) if (price and ma20) else 0.0
+        triggers = strat.get("alertTriggers") or {}
+        above = triggers.get("above")
+        below = triggers.get("below")
+
+        sig = base
+        if base == "buy":
+            if (below is not None and price <= float(below)) or (rsi_val <= 30.0 and ma20_gap <= -8.0):
+                sig = "strong_buy"
+            elif above is not None and price >= float(above) and rsi_val >= 68.0:
+                sig = "hold_bull"
+        elif base == "hold_bull":
+            if below is not None and price <= float(below):
+                sig = "buy"
+            elif above is not None and price >= float(above):
+                # e.g. GOOG reaching rebalance zone or 2454 breakout
+                if "調節" in str(triggers.get("aboveMsg", "")) or "換股" in str(triggers.get("aboveMsg", "")):
+                    sig = "trim_bounce"
+                else:
+                    sig = "buy"
+        elif base == "hold_wait":
+            if above is not None and price >= float(above):
+                sig = "trim_bounce"
+        elif base in ("trim_bounce", "sell"):
+            if above is not None and price >= float(above):
+                sig = "sell" if base == "trim_bounce" else "strong_sell"
+            elif below is not None and price <= float(below) and "升級強烈賣出" in str(triggers.get("belowMsg", "")):
+                sig = "strong_sell"
+        elif base == "strong_sell":
+            sig = "strong_sell"
+        elif base == "tax_sell":
+            sig = "tax_sell"
+
+        meta = SIGNAL_META.get(sig, SIGNAL_META["hold_wait"])
+        strat["signalKey"] = sig
+        strat["signalScore"] = meta["score"]
+        strat["signalLabel"] = meta["label"]
+        strat["signalTone"] = meta["tone"]
 
 
 def build_daily_signals(data: dict[str, Any]) -> dict[str, Any]:
@@ -357,96 +423,235 @@ def build_daily_signals(data: dict[str, Any]) -> dict[str, Any]:
     fx = data.get("fx") or {}
     tw = data.get("taiwan") or {}
     chips = tw.get("chips") or {}
+    lv = tw.get("keyLevels") or {}
 
     tw_p = float(twii.get("price") or 0)
     tw_ma5 = float(twii.get("ma5") or 0)
     tw_ma20 = float(twii.get("ma20") or 0)
     tw_ma60 = float(twii.get("ma60") or 0)
     tw_ma240 = float(twii.get("ma240") or 0)
-    tw_rsi = twii.get("rsi14")
-
-    # 1. Market regime & technical verdict
-    if tw_p and tw_ma20 and tw_ma60 and tw_p >= tw_ma20 and tw_p >= tw_ma60:
-        mkt_badge = "站穩月季線・偏多格局"
-        mkt_tone = "core"
-        mkt_stance = "台股重回月季線之上，多頭動能延續；維持核心持股並依紀律分批配置，留意短線乖離過大標的。"
-    elif tw_p and tw_ma240 and tw_p >= tw_ma240 * 0.985 and (not tw_ma20 or tw_p < tw_ma20):
-        mkt_badge = "年線築底反彈・尚未翻多"
-        mkt_tone = "watch"
-        mkt_stance = "指數於年線附近築底、距月線仍有反壓；以「核心分批＋逢彈汰弱減碼」為主，切忌追高或重壓槓桿。"
-    elif tw_p and tw_ma240 and tw_p < tw_ma240 * 0.985:
-        mkt_badge = "跌破年線・防禦優先"
-        mkt_tone = "trim"
-        mkt_stance = "加權指數失守年線，短線波動偏高；優先保留現金與降槓桿，僅對優質核心指數分批低接。"
-    else:
-        mkt_badge = "區間震盪整理"
-        mkt_tone = "watch"
-        mkt_stance = "指數進入均線糾結震盪區，留意量能與外資動向，維持核心配置並控管高波動部位。"
-
-    tw_gap_20 = ((tw_p - tw_ma20) / tw_ma20 * 100.0) if (tw_p and tw_ma20) else 0.0
-    tw_gap_240 = ((tw_p - tw_ma240) / tw_ma240 * 100.0) if (tw_p and tw_ma240) else 0.0
-    tw_line = (
-        f"加權收 {tw_p:,.0f}（日 {float(twii.get('changePct') or 0):+.2f}%、週 {float(twii.get('weekPct') or 0):+.2f}%），"
-        f"{'站上' if tw_p >= tw_ma5 else '跌破'} 5MA({tw_ma5:,.0f})、距月線 {tw_gap_20:+.1f}%、距年線 {tw_gap_240:+.1f}%，"
-        f"RSI(14)={tw_rsi if tw_rsi is not None else '--'}。"
-    )
+    tw_rsi = float(twii.get("rsi14") or 50.0)
+    tw_chg = float(twii.get("changePct") or 0)
+    tw_wk = float(twii.get("weekPct") or 0)
 
     sox_chg = float(sox.get("changePct") or 0)
     ixic_chg = float(ixic.get("changePct") or 0)
     spx_chg = float(spx.get("changePct") or 0)
-    us_mood = "費半領漲強彈" if sox_chg >= 2.0 else ("科技股偏強" if ixic_chg >= 0.5 else ("美股承壓回檔" if spx_chg <= -0.8 else "美股高檔震盪"))
-    us_line = (
-        f"{us_mood}：費半 {sox_chg:+.2f}%、那指 {ixic_chg:+.2f}%、標普 {spx_chg:+.2f}%；"
-        f"{'半導體估值修復有助台股開盤支撐，但仍須觀察續航力。' if sox_chg > 0 else '留意美科技股回檔對台股權值股的連動壓力。'}"
-    )
+    sox_p = float(sox.get("price") or 0)
+    sox_ma20 = float(sox.get("ma20") or 0)
+    spx_p = float(spx.get("price") or 0)
+    spx_ma20 = float(spx.get("ma20") or 0)
 
-    # 2. Institutional chips verdict
     f_spot = float(chips.get("foreignSpotBillion") or 0)
     t_spot = float(chips.get("trustSpotBillion") or 0)
     d_spot = float(chips.get("dealerSpotBillion") or 0)
     f_fut = int(chips.get("foreignFuturesNet") or 0)
     m_chg = float(chips.get("marginChangeBillion") or 0)
 
-    if f_spot < 0 and f_fut <= -50000:
-        chips_badge = "外資現期偏空・內資護盤" if t_spot > 0 else "外資現期雙空警戒"
-        chips_tone = "trim" if t_spot <= 0 else "watch"
-    elif f_spot > 50 and f_fut > -30000:
-        chips_badge = "外資回補・籌碼轉佳"
-        chips_tone = "core"
-    else:
-        chips_badge = "土洋對作・籌碼換手"
-        chips_tone = "watch"
+    tnx_p = float(tnx.get("price") or 0)
+    usd_twd = float(fx.get("USD_TWD") or 0)
+    usd_jpy = float(fx.get("USD_JPY") or 0)
 
+    # --- 4-Dimension Sub-Scores (-2 to +2) ---
+    # 1) Technicals
+    tech_score = 0
+    if tw_p and tw_ma20 and tw_ma60 and tw_p >= tw_ma20 and tw_p >= tw_ma60:
+        tech_score = 2
+        tech_status = "多頭站穩月季線"
+        tech_tone = "buy"
+    elif tw_p and tw_ma20 and tw_p >= tw_ma20:
+        tech_score = 1
+        tech_status = "站上月線轉強"
+        tech_tone = "hold-bull"
+    elif tw_p and tw_ma240 and tw_p >= tw_ma240 * 0.985:
+        tech_score = -1 if tw_p < tw_ma240 else 0
+        tech_status = "年線附近築底攻防"
+        tech_tone = "wait"
+    else:
+        tech_score = -2
+        tech_status = "跌破年線偏空"
+        tech_tone = "strong-sell"
+
+    # 2) Chips
+    if f_spot >= 80 and f_fut > -25000:
+        chips_score = 2
+        chips_status = "外資現期同步回補"
+        chips_tone = "buy"
+    elif f_spot >= 0 and t_spot >= 0:
+        chips_score = 1
+        chips_status = "內外資同步偏多"
+        chips_tone = "hold-bull"
+    elif f_spot < 0 and f_fut <= -50000 and t_spot > 0:
+        chips_score = -1
+        chips_status = "外資偏空・投信護盤"
+        chips_tone = "trim"
+    elif f_spot < -150 and f_fut <= -50000:
+        chips_score = -2
+        chips_status = "外資現期雙空警戒"
+        chips_tone = "strong-sell"
+    else:
+        chips_score = 0
+        chips_status = "土洋對作・籌碼換手"
+        chips_tone = "wait"
+
+    # 3) US Lead
+    if sox_chg >= 2.0 and spx_chg >= 0.8:
+        us_score = 2
+        us_status = "費半領漲強彈修復"
+        us_tone = "buy"
+    elif (spx_p >= spx_ma20 and sox_p >= sox_ma20) or (ixic_chg >= 0.5 and spx_chg >= 0.3):
+        us_score = 1
+        us_status = "美科技股偏強"
+        us_tone = "hold-bull"
+    elif sox_chg <= -2.5 or spx_chg <= -1.5:
+        us_score = -2
+        us_status = "美股費半急挫承壓"
+        us_tone = "strong-sell"
+    elif spx_chg <= -0.6:
+        us_score = -1
+        us_status = "美股回檔整理"
+        us_tone = "trim"
+    else:
+        us_score = 0
+        us_status = "美股區間震盪"
+        us_tone = "wait"
+
+    # 4) Macro & Rates
+    if tnx_p >= 4.95:
+        macro_score = -2
+        macro_status = f"美債 {tnx_p:.2f}% 高壓警戒"
+        macro_tone = "sell"
+    elif tnx_p >= 4.55:
+        macro_score = -1
+        macro_status = f"美債 {tnx_p:.2f}% 壓抑估值"
+        macro_tone = "trim"
+    elif tnx_p <= 4.10:
+        macro_score = 2
+        macro_status = f"美債 {tnx_p:.2f}% 寬鬆有利"
+        macro_tone = "buy"
+    else:
+        macro_score = 0
+        macro_status = f"美債 {tnx_p:.2f}% 中性觀察"
+        macro_tone = "wait"
+
+    # Composite TW Market 7-Tier Signal (-3..+3)
+    raw_sum = tech_score + chips_score + us_score + macro_score  # range -8..+8
+    if raw_sum >= 5:
+        tw_sig_key = "strong_buy"
+        eq_pct = "80%–90%"
+        mkt_badge = "多頭共振・積極偏多"
+        mkt_tone = "core"
+        mkt_stance = "技術、籌碼與美股全面轉強，建議積極維持高水位核心持股並順勢加碼領漲龍頭。"
+    elif raw_sum >= 3:
+        tw_sig_key = "buy"
+        eq_pct = "70%–80%"
+        mkt_badge = "偏多轉強・分批加碼"
+        mkt_tone = "core"
+        mkt_stance = "多數指標翻多，核心部位持續分批累積，留意強勢股回測 5MA/10MA 的切入節奏。"
+    elif raw_sum >= 1:
+        tw_sig_key = "hold_bull"
+        eq_pct = "65%–75%"
+        mkt_badge = "溫和偏多・續抱核心"
+        mkt_tone = "core"
+        mkt_stance = "盤勢偏多但仍有零星逆風，核心標的抱牢、不追高，逢回檔再補貨。"
+    elif raw_sum >= -1:
+        tw_sig_key = "hold_wait"
+        eq_pct = "55%–65%"
+        mkt_badge = "年線築底・區間觀望"
+        mkt_tone = "watch"
+        mkt_stance = "美股強彈但台股外資尚未翻多、美債逼近 5%；現階段「核心定期分批＋逢彈清理弱勢與槓桿」，嚴禁追高。"
+    elif raw_sum >= -3:
+        tw_sig_key = "trim_bounce"
+        eq_pct = "45%–55%"
+        mkt_badge = "反彈減碼・防禦優先"
+        mkt_tone = "watch"
+        mkt_stance = "均線與籌碼仍偏弱，利用短線反彈優先降槓桿與汰弱留強，拉高現金比重靜待止跌訊號。"
+    elif raw_sum >= -5:
+        tw_sig_key = "sell"
+        eq_pct = "35%–45%"
+        mkt_badge = "偏空警戒・降低持股"
+        mkt_tone = "trim"
+        mkt_stance = "多項指標轉空，暫停加碼個股、果斷出清高風險部位，僅保留最核心長線底倉與現金。"
+    else:
+        tw_sig_key = "strong_sell"
+        eq_pct = "25%–35%"
+        mkt_badge = "系統風險・全面防禦"
+        mkt_tone = "trim"
+        mkt_stance = "技術破位搭配外資急殺與利率飆升，優先保本控風險、清零槓桿，靜待恐慌指標極端落底。"
+
+    tw_meta = SIGNAL_META[tw_sig_key]
+
+    # US Market 7-Tier Signal
+    if us_score >= 2 and macro_score >= 0:
+        us_sig_key = "buy"
+    elif us_score >= 1:
+        us_sig_key = "hold_bull"
+    elif us_score == 0:
+        us_sig_key = "hold_wait"
+    elif us_score == -1:
+        us_sig_key = "trim_bounce"
+    else:
+        us_sig_key = "sell"
+    us_meta = SIGNAL_META[us_sig_key]
+
+    tw_gap_20 = ((tw_p - tw_ma20) / tw_ma20 * 100.0) if (tw_p and tw_ma20) else 0.0
+    tw_gap_240 = ((tw_p - tw_ma240) / tw_ma240 * 100.0) if (tw_p and tw_ma240) else 0.0
+    tw_line = (
+        f"加權收 {tw_p:,.0f}（日 {tw_chg:+.2f}%、週 {tw_wk:+.2f}%），"
+        f"{'站上' if tw_p >= tw_ma5 else '跌破'} 5MA({tw_ma5:,.0f})、距月線 {tw_gap_20:+.1f}%、距年線 {tw_gap_240:+.1f}%，"
+        f"RSI(14)={tw_rsi:.1f}。"
+    )
+    us_line = (
+        f"{us_status}：費半 {sox_chg:+.2f}%、那指 {ixic_chg:+.2f}%、標普 {spx_chg:+.2f}%；"
+        f"{'半導體估值修復提供台股反彈支撐，但須防美債高檔壓抑追價動能。' if sox_chg > 0 else '美科技股轉弱恐牽動台股電子權值回測支撐。'}"
+    )
+
+    res_lvl = int(lv.get("resistance") or 40000)
+    month_lvl = int(lv.get("monthMa") or round(tw_ma20 or 40861))
+    sup_lvl = int(lv.get("support") or 36800)
+    ann_lvl = int(lv.get("annualMa") or round(tw_ma240 or 39648))
+
+    scenarios = [
+        {
+            "tone": "buy",
+            "tag": "突破劇本",
+            "trigger": f"帶量站穩 {res_lvl:,}～{month_lvl:,}（月線）且外資轉買",
+            "action": "確認軋空反彈延續！順勢在紅盤優先清出高槓桿與弱勢股，核心指數與權值股續抱放大戰果。",
+        },
+        {
+            "tone": "wait",
+            "tag": "震盪劇本",
+            "trigger": f"在 {sup_lvl:,}～{res_lvl:,} 年線 ({ann_lvl:,}) 區間反覆拉鋸",
+            "action": "不追高、不殺低；維持核心 ETF 紀律分批買進，保留現金彈性等待 12 月非農與 FOMC 落地。",
+        },
+        {
+            "tone": "strong-sell",
+            "tag": "防禦劇本",
+            "trigger": f"帶量跌破 {sup_lvl:,} 關鍵支撐（外資空單再擴大）",
+            "action": "立刻停止加碼個股並嚴禁任何融資槓桿，靜待融資大幅減肥與 RSI 落入 30 以下恐慌區再分批低接核心。",
+        },
+    ]
+
+    chips_badge = chips_status
+    chips_tone_ui = "core" if chips_score >= 1 else ("trim" if chips_score <= -2 else "watch")
     chips_summary = (
         f"外資現貨 {f_spot:+.1f} 億、台指期未平倉淨額 {f_fut:+,d} 口；"
         f"投信 {t_spot:+.1f} 億、自營 {d_spot:+.1f} 億；上市融資 {m_chg:+.1f} 億。"
         + (
-            "外資期貨空單仍處高檔，未明顯回補前反彈宜逢高調節弱勢股，跟隨投信聚焦權值核心。"
+            "外資期貨空單仍逾高檔警戒，未明確回補前反彈宜逢高調節弱勢股，跟隨投信聚焦權值核心。"
             if f_fut <= -40000
-            else "外資空單壓力相對可控，留意現貨量能是否配合突破均線。"
+            else "外資空單壓力相對可控，觀察現貨量能是否放大帶動均線翻揚。"
         )
     )
 
-    # 3. Macro verdict
-    tnx_p = float(tnx.get("price") or 0)
-    usd_twd = float(fx.get("USD_TWD") or 0)
-    usd_jpy = float(fx.get("USD_JPY") or 0)
-    if tnx_p >= 4.7:
-        macro_badge = "高利率壓抑・緊盯央行"
-        macro_tone = "warning"
-    elif tnx_p >= 4.2:
-        macro_badge = "利率中性偏高・留意通膨"
-        macro_tone = "watch"
-    else:
-        macro_badge = "殖利率回落・有利風險資產"
-        macro_tone = "core"
-
+    macro_badge = "高利率壓抑・緊盯央行" if tnx_p >= 4.7 else ("利率中性偏高・留意通膨" if tnx_p >= 4.2 else "殖利率回落・有利風險資產")
+    macro_tone_ui = "warning" if tnx_p >= 4.7 else ("watch" if tnx_p >= 4.2 else "core")
     macro_summary = (
         f"美債 10Y 殖利率 {tnx_p:.2f}%、USD/TWD {usd_twd:.2f}、USD/JPY {usd_jpy:.1f}。"
         + (
-            "高殖利率持續壓抑長債與壽險／高槓桿營建估值，12 月密集迎來 Fed、台灣央行與日銀利率會議，資金配置宜重質不重槓桿。"
+            "高殖利率持續壓抑長債與壽險／高槓桿營建估值，12 月密集迎來 Fed、台灣央行與日銀會議，配置重質不重槓桿。"
             if tnx_p >= 4.5
-            else "債息壓力趨緩有利成長股估值修復，仍須留意匯率與央行政策節奏。"
+            else "債息壓力趨緩有利成長股估值修復，持續追蹤通膨與匯率動向。"
         )
     )
 
@@ -457,18 +662,360 @@ def build_daily_signals(data: dict[str, Any]) -> dict[str, Any]:
             "stance": mkt_stance,
             "twLine": tw_line,
             "usLine": us_line,
+            "rawScore": raw_sum,
+            "twSignal": {
+                "signalKey": tw_sig_key,
+                "signalScore": tw_meta["score"],
+                "signalLabel": tw_meta["label"],
+                "signalTone": tw_meta["tone"],
+                "suggestedEquityPct": eq_pct,
+                "conviction": min(5, max(2, abs(tw_meta["score"]) + 2)),
+            },
+            "usSignal": {
+                "signalKey": us_sig_key,
+                "signalScore": us_meta["score"],
+                "signalLabel": us_meta["label"],
+                "signalTone": us_meta["tone"],
+            },
+            "dimensions": [
+                {"name": "台股技術面", "score": tech_score, "status": tech_status, "tone": tech_tone},
+                {"name": "台股籌碼面", "score": chips_score, "status": chips_status, "tone": chips_tone},
+                {"name": "美股連動", "score": us_score, "status": us_status, "tone": us_tone},
+                {"name": "總經與利率", "score": macro_score, "status": macro_status, "tone": macro_tone},
+            ],
+            "scenarios": scenarios,
         },
         "chips": {
             "badge": chips_badge,
-            "tone": chips_tone,
+            "tone": chips_tone_ui,
             "summary": chips_summary,
         },
         "macro": {
             "badge": macro_badge,
-            "tone": macro_tone,
+            "tone": macro_tone_ui,
             "summary": macro_summary,
         },
     }
+
+
+def detect_alerts(
+    data: dict[str, Any],
+    prev_state: dict[str, Any],
+    catalyst_news: list[dict[str, str]],
+    now_tw: dt.datetime,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
+    """
+    Generate:
+      - ui_alerts: Current live alert board items saved in data/market_data.json
+      - new_push_alerts: Deduplicated newly triggered alerts for Gmail + ntfy dispatch
+      - next_state: Updated alert_state.json
+    """
+    today_iso = now_tw.strftime("%Y-%m-%d")
+    time_label = now_tw.strftime("%m/%d %H:%M")
+
+    prev_mkt_sig = prev_state.get("lastMarketSignal")
+    prev_stock_sigs: dict[str, str] = prev_state.get("lastStockSignals") or {}
+    prev_futures = prev_state.get("lastForeignFuturesNet")
+    sent_keys: list[str] = list(prev_state.get("sentKeys") or [])
+    sent_set = set(sent_keys)
+    is_bootstrap = not bool(prev_stock_sigs)
+
+    ui_alerts: list[dict[str, Any]] = []
+    new_push: list[dict[str, Any]] = []
+
+    def emit(
+        alert_id: str,
+        severity: str,
+        category: str,
+        cat_label: str,
+        title: str,
+        detail: str,
+        symbol: str | None = None,
+        link: str | None = None,
+        push_worthy: bool = True,
+    ) -> None:
+        item: dict[str, Any] = {
+            "id": alert_id,
+            "severity": severity,  # critical | high | info
+            "category": category,  # signal_flip | price_trigger | macro_alert | event_reminder | breaking_news
+            "categoryLabel": cat_label,
+            "title": title,
+            "detail": detail,
+            "time": time_label,
+        }
+        if symbol:
+            item["symbol"] = symbol
+        if link:
+            item["link"] = link
+        ui_alerts.append(item)
+
+        if push_worthy and (alert_id not in sent_set):
+            new_push.append(item)
+            sent_keys.append(alert_id)
+            sent_set.add(alert_id)
+
+    signals = data.get("dailySignals") or {}
+    mkt_sig_obj = (signals.get("market") or {}).get("twSignal") or {}
+    curr_mkt_sig = mkt_sig_obj.get("signalKey") or "hold_wait"
+
+    # 1. Market rating transition or extreme state
+    if prev_mkt_sig and prev_mkt_sig != curr_mkt_sig:
+        old_lbl = SIGNAL_META.get(prev_mkt_sig, {}).get("label", prev_mkt_sig)
+        new_lbl = SIGNAL_META.get(curr_mkt_sig, {}).get("label", curr_mkt_sig)
+        sev = "critical" if curr_mkt_sig in ("strong_buy", "strong_sell") else "high"
+        emit(
+            f"{today_iso}:mkt_flip:{prev_mkt_sig}->{curr_mkt_sig}",
+            sev,
+            "signal_flip",
+            "大盤評級轉換",
+            f"台股大盤建議轉換：{old_lbl} → {new_lbl}",
+            (signals.get("market") or {}).get("stance", ""),
+        )
+
+    # 2. TWII key level breakout/breakdown
+    idx_map = {i.get("symbol"): i for i in data.get("indices", [])}
+    twii = idx_map.get("^TWII") or {}
+    tw_p = float(twii.get("price") or 0)
+    lv = (data.get("taiwan") or {}).get("keyLevels") or {}
+    res_lvl = float(lv.get("resistance") or 40000)
+    sup_lvl = float(lv.get("support") or 36800)
+    if tw_p >= res_lvl:
+        emit(
+            f"{today_iso}:twii_above:{int(res_lvl)}",
+            "critical",
+            "price_trigger",
+            "大盤突破訊號",
+            f"加權指數突破 {res_lvl:,.0f} 大關（現 {tw_p:,.0f}）",
+            "外資台指期高檔空單面臨軋空回補壓力，留意順勢於紅盤處理弱勢股。",
+        )
+    elif tw_p and tw_p <= sup_lvl:
+        emit(
+            f"{today_iso}:twii_below:{int(sup_lvl)}",
+            "critical",
+            "price_trigger",
+            "大盤破位警示",
+            f"加權指數跌破 {sup_lvl:,.0f} 支撐（現 {tw_p:,.0f}）",
+            "啟動防禦劇本：暫停個股加碼、嚴禁槓桿，等待籌碼清洗落底。",
+        )
+
+    # 3. Stock rating transitions, extreme strong_buy/strong_sell, price triggers, sharp moves
+    next_stock_sigs: dict[str, str] = {}
+    for stk in data.get("stocks", []):
+        sym = stk["symbol"]
+        code = stk.get("displayCode") or sym
+        name = stk.get("name") or sym
+        price = float(stk.get("price") or 0)
+        chg_pct = float(stk.get("changePct") or 0)
+        rsi = stk.get("rsi14")
+        strat = stk.get("strategy") or {}
+        curr_sig = strat.get("signalKey") or "hold_wait"
+        curr_lbl = strat.get("signalLabel") or SIGNAL_META.get(curr_sig, {}).get("label", curr_sig)
+        next_stock_sigs[sym] = curr_sig
+
+        prev_sig = prev_stock_sigs.get(sym)
+        emitted_extreme = False
+        if prev_sig and prev_sig != curr_sig:
+            old_lbl = SIGNAL_META.get(prev_sig, {}).get("label", prev_sig)
+            old_dir = SIGNAL_META.get(prev_sig, {}).get("dir")
+            new_dir = SIGNAL_META.get(curr_sig, {}).get("dir")
+            is_dir_flip = (old_dir != new_dir) or curr_sig in ("strong_buy", "strong_sell")
+            emit(
+                f"{today_iso}:sig_flip:{sym}:{prev_sig}->{curr_sig}",
+                "critical" if is_dir_flip else "high",
+                "signal_flip",
+                "個股評級轉換",
+                f"{code} {name} 建議轉換：{old_lbl} → {curr_lbl}",
+                f"最新報價 {price}（日 {chg_pct:+.2f}%）。{strat.get('nextStep', '')}",
+                symbol=sym,
+            )
+            emitted_extreme = True
+        elif curr_sig in ("strong_buy", "strong_sell"):
+            is_lev = "槓桿" in str(stk.get("market", ""))
+            move_thresh = 12.0 if is_lev else 6.0
+            sharp_now = abs(chg_pct) >= move_thresh
+            emit(
+                f"{today_iso}:extreme_sig:{sym}:{curr_sig}",
+                "critical",
+                "signal_flip",
+                "強烈訊號＋急漲窗口" if (curr_sig == "strong_sell" and chg_pct >= move_thresh) else ("強烈訊號警戒" if curr_sig == "strong_sell" else "強烈買進訊號"),
+                f"{code} {name} 處於「{curr_lbl}」（{price}｜日 {chg_pct:+.2f}%）",
+                strat.get("nextStep") or strat.get("shortReason") or "",
+                symbol=sym,
+                push_worthy=(not is_bootstrap) or sharp_now,
+            )
+            emitted_extreme = True
+
+        # Price trigger checks
+        triggers = strat.get("alertTriggers") or {}
+        above = triggers.get("above")
+        below = triggers.get("below")
+        if above is not None and price >= float(above):
+            emit(
+                f"{today_iso}:price_above:{sym}:{above}",
+                "critical",
+                "price_trigger",
+                "關鍵價位觸發",
+                f"{code} {name} 觸及上檔觸發價 {above}（現 {price}）",
+                triggers.get("aboveMsg") or strat.get("nextStep", ""),
+                symbol=sym,
+            )
+        elif below is not None and price <= float(below):
+            emit(
+                f"{today_iso}:price_below:{sym}:{below}",
+                "critical",
+                "price_trigger",
+                "關鍵價位觸發",
+                f"{code} {name} 觸及下檔觸發價 {below}（現 {price}）",
+                triggers.get("belowMsg") or strat.get("nextStep", ""),
+                symbol=sym,
+            )
+
+        # Sharp single-day move (skip if already folded into extreme_sig card)
+        is_lev = "槓桿" in str(stk.get("market", ""))
+        move_thresh = 12.0 if is_lev else 6.0
+        if (not emitted_extreme) and abs(chg_pct) >= move_thresh:
+            direction = "急漲" if chg_pct > 0 else "重挫"
+            emit(
+                f"{today_iso}:sharp_move:{sym}:{'up' if chg_pct > 0 else 'down'}",
+                "critical" if abs(chg_pct) >= move_thresh * 1.3 else "high",
+                "price_trigger",
+                "單日劇烈波動",
+                f"{code} {name} 單日{direction} {chg_pct:+.2f}%（現 {price}）",
+                f"目前建議：{curr_lbl}。{strat.get('nextStep', '')}",
+                symbol=sym,
+                push_worthy=(not is_bootstrap) or abs(chg_pct) >= 12.0,
+            )
+
+        # Extreme RSI oversold / overbought
+        if rsi is not None and (float(rsi) <= 28.0 or float(rsi) >= 75.0):
+            rsi_lbl = "極度超賣" if float(rsi) <= 28.0 else "過熱超買"
+            emit(
+                f"{today_iso}:rsi:{sym}:{'low' if float(rsi) <= 28.0 else 'high'}",
+                "high",
+                "price_trigger",
+                f"技術指標{rsi_lbl}",
+                f"{code} {name} RSI(14)={float(rsi):.1f}（{rsi_lbl}）",
+                f"目前建議：{curr_lbl}。{strat.get('flipRule', '')}",
+                symbol=sym,
+                push_worthy=(not is_bootstrap),
+            )
+
+    # 4. Macro & Chips alerts
+    tnx = idx_map.get("^TNX") or {}
+    tnx_p = float(tnx.get("price") or 0)
+    tnx_chg_bp = round(float(tnx.get("change") or 0) * 100)
+    if tnx_p >= 5.0 or abs(tnx_chg_bp) >= 12:
+        emit(
+            f"{today_iso}:macro_tnx:{round(tnx_p, 2)}",
+            "high",
+            "macro_alert",
+            "總經利率警示",
+            f"美債 10Y 殖利率異動：{tnx_p:.2f}%（單日 {tnx_chg_bp:+d} bps）",
+            "殖利率高檔急震直接牽動成長股估值、美元債報價與壽險／營建族群。",
+        )
+
+    chips = (data.get("taiwan") or {}).get("chips") or {}
+    f_spot = float(chips.get("foreignSpotBillion") or 0)
+    f_fut = int(chips.get("foreignFuturesNet") or 0)
+    if abs(f_spot) >= 300.0:
+        act = "大舉買超" if f_spot > 0 else "大舉賣超"
+        emit(
+            f"{today_iso}:chips_foreign_spot:{'buy' if f_spot > 0 else 'sell'}",
+            "high",
+            "macro_alert",
+            "外資籌碼異動",
+            f"外資現貨單日{act} {f_spot:+.1f} 億（期貨淨額 {f_fut:+,d} 口）",
+            (signals.get("chips") or {}).get("summary", ""),
+        )
+    if prev_futures is not None and abs(f_fut - int(prev_futures)) >= 10000:
+        delta_f = f_fut - int(prev_futures)
+        emit(
+            f"{today_iso}:chips_fut_jump:{delta_f // 1000}",
+            "high",
+            "macro_alert",
+            "外資期貨急變",
+            f"外資台指期單日淨部位變動 {delta_f:+,d} 口（現 {f_fut:+,d} 口）",
+            "外資期貨部位出現萬口級大幅調整，留意台股短線轉折訊號。",
+        )
+
+    # 5. Upcoming High-Impact Event Reminders (D-0, D-1, and D-3 for UI radar)
+    for ev in data.get("events") or []:
+        ev_date = ev.get("date")
+        if not ev_date:
+            continue
+        try:
+            d_ev = dt.date.fromisoformat(ev_date)
+            diff = (d_ev - now_tw.date()).days
+        except Exception:
+            continue
+        if diff in (0, 1) and ev.get("impact") == "high":
+            when = "今天登場" if diff == 0 else "明天登場"
+            emit(
+                f"{today_iso}:event_d{diff}:{ev_date}:{ev.get('title','')[:18]}",
+                "high",
+                "event_reminder",
+                f"大事提醒・{when}",
+                f"【{ev.get('marketLabel','')}】{ev.get('title','')}",
+                f"{ev.get('timeTaipei','')}｜{ev.get('summary','')}",
+            )
+        elif 2 <= diff <= 4 and ev.get("impact") == "high":
+            emit(
+                f"{today_iso}:event_soon:{ev_date}",
+                "info",
+                "event_reminder",
+                f"本週大事・D-{diff}",
+                f"【{ev.get('marketLabel','')}】{ev.get('title','')}",
+                f"{ev.get('dateLabel','')} {ev.get('timeTaipei','')}｜{ev.get('summary','')}",
+                push_worthy=False,
+            )
+
+    # 6. Stock & Macro Breaking News Catalyst Detector
+    news_hits = 0
+    for n in catalyst_news:
+        title = n.get("title") or ""
+        matched_kw = [kw for kw in HIGH_IMPACT_NEWS_KEYWORDS if kw.lower() in title.lower()]
+        if not matched_kw:
+            continue
+        # Match specific tracked stock if mentioned
+        matched_sym = None
+        for stk in data.get("stocks", []):
+            kws = (stk.get("strategy") or {}).get("newsKeywords") or [stk.get("name", ""), stk.get("displayCode", "")]
+            if any(k and k.lower() in title.lower() for k in kws):
+                matched_sym = stk["symbol"]
+                break
+        if not matched_sym and len(matched_kw) < 2 and n.get("tag") not in ("總經", "個股"):
+            continue
+        h_key = hashlib.sha1(title.encode("utf-8")).hexdigest()[:10]
+        cat_lbl = "個股重大消息" if matched_sym else "總經重大消息"
+        emit(
+            f"news:{h_key}",
+            "high",
+            "breaking_news",
+            cat_lbl,
+            title,
+            f"{n.get('source','')} ・ {n.get('published','')}（關鍵詞：{'、'.join(matched_kw[:3])}）",
+            symbol=matched_sym,
+            link=n.get("link"),
+            push_worthy=(not is_bootstrap),
+        )
+        news_hits += 1
+        if news_hits >= 4:
+            break
+
+    # Sort alerts: critical -> high -> info
+    sev_rank = {"critical": 0, "high": 1, "info": 2}
+    ui_alerts.sort(key=lambda a: sev_rank.get(a["severity"], 9))
+    new_push.sort(key=lambda a: sev_rank.get(a["severity"], 9))
+
+    next_state = {
+        "schemaVersion": 1,
+        "lastRunAt": now_tw.isoformat(timespec="seconds"),
+        "lastMarketSignal": curr_mkt_sig,
+        "lastForeignFuturesNet": f_fut,
+        "lastStockSignals": next_stock_sigs,
+        "sentKeys": sent_keys[-200:],
+    }
+    return ui_alerts[:12], new_push[:10], next_state
 
 
 def main() -> None:
@@ -476,6 +1023,11 @@ def main() -> None:
         raise FileNotFoundError(f"Seed file missing: {DATA_PATH}")
 
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+    prev_state = (
+        json.loads(STATE_PATH.read_text(encoding="utf-8"))
+        if STATE_PATH.exists()
+        else {}
+    )
     now_tw = dt.datetime.now(TZ_TAIPEI)
 
     yahoo_ok = 0
@@ -559,15 +1111,21 @@ def main() -> None:
     if tx_net is not None:
         data["taiwan"]["chips"]["foreignFuturesNet"] = tx_net
 
-    # 6. Google News RSS
-    news_items = fetch_google_news()
+    # 6. Google News RSS (general + stock/macro catalyst scan)
+    news_items, catalyst_news = fetch_google_news()
     if news_items:
         data["news"] = news_items
 
-    # 7. Auto-synthesize live market / chips / macro signals for Command Brief
+    # 7. Evaluate 7-tier dynamic stock signals & market signals
+    evaluate_stock_signals(data)
     data["dailySignals"] = build_daily_signals(data)
 
-    # Update status metadata only when at least one upstream source succeeded
+    # 8. Detect event-driven alerts & deduplicate against alert_state.json
+    ui_alerts, new_push_alerts, next_state = detect_alerts(
+        data, prev_state, catalyst_news or data.get("news", []), now_tw
+    )
+    data["alerts"] = ui_alerts
+
     any_live = (yahoo_ok > 0) or bool(twse_res) or (tx_net is not None) or bool(news_items)
     data["sourceStatus"] = {
         "yahoo": f"ok ({yahoo_ok}/{yahoo_total})" if yahoo_ok else "fallback",
@@ -583,7 +1141,27 @@ def main() -> None:
         json.dumps(data, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"Done. Source status: {data['sourceStatus']}")
+    STATE_PATH.write_text(
+        json.dumps(next_state, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    PENDING_ALERTS_PATH.write_text(
+        json.dumps(
+            {
+                "generatedAtTaipei": data.get("updatedAtTaipei"),
+                "marketSignal": (data.get("dailySignals") or {}).get("market", {}).get("twSignal", {}),
+                "alerts": new_push_alerts,
+                "boardPreview": ui_alerts[:5],
+            },
+            ensure_ascii=False,
+            indent=2,
+        ) + "\n",
+        encoding="utf-8",
+    )
+    print(
+        f"Done. Source status: {data['sourceStatus']} | "
+        f"UI alerts: {len(ui_alerts)} | New push alerts: {len(new_push_alerts)}"
+    )
 
 
 if __name__ == "__main__":
