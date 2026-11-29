@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastRunAt": "2026-11-30T02:32:44+08:00",
+  "lastRunAt": "2026-11-30T02:35:20+08:00",
   "lastMarketSignal": "hold_wait",
   "lastForeignFuturesNet": -107503,
   "lastStockSignals": {
@@ -29,6 +29,11 @@
   "sentKeys": [
     "2026-11-30:sharp_move:3800.HK:up",
     "2026-11-30:extreme_sig:MUU:strong_sell",
-    "2026-11-30:extreme_sig:LITX:strong_sell"
+    "2026-11-30:extreme_sig:LITX:strong_sell",
+    "2026-11-30:sharp_move:DRAM:up",
+    "news:75cdc00945",
+    "news:c0acf45604",
+    "news:db10d802d8",
+    "news:609e657d21"
   ]
 }
