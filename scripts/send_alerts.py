@@ -168,7 +168,7 @@ def send_ntfy(
         print("[ntfy] Skipped: NTFY_TOPIC secret not configured.")
         return False
 
-    server = os.environ.get("NTFY_SERVER", "https://ntfy.sh").strip().rstrip("/")
+    server = (os.environ.get("NTFY_SERVER") or "").strip().rstrip("/") or "https://ntfy.sh"
     token = os.environ.get("NTFY_TOKEN", "").strip()
     has_crit = any(a.get("severity") == "critical" for a in alerts)
     test_tag = "[測試] " if is_test else ""
