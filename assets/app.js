@@ -480,7 +480,7 @@
 
     const listEl = document.getElementById('brief-alerts-list');
     if (!alerts.length) {
-      listEl.innerHTML = `<p class="panel-note">目前追蹤標的與大盤尚未觸發評級轉換或關鍵價位警報；每日 14:40 與 06:30 會持續自動監控。</p>`;
+      listEl.innerHTML = `<p class="panel-note">目前追蹤標的與大盤尚未觸發評級轉換或關鍵價位警報；每日 15:25、21:15 與 06:30 會持續自動監控。</p>`;
       return;
     }
 
@@ -498,7 +498,7 @@
           <div class="alert-title">${escHtml(a.title)}</div>
           <div class="alert-detail">${escHtml(a.detail)}</div>
         `;
-        if (a.link) {
+        if (a.link && /^https?:\/\//i.test(a.link)) {
           return `<a class="alert-item clickable ${escHtml(sev)}${spanCls}" href="${escHtml(a.link)}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
         }
         if (a.symbol) {
@@ -514,6 +514,7 @@
     const signals = getDailySignals();
     const mkt = signals.market || {};
     const twSig = mkt.twSignal || { signalKey: 'hold_wait', signalLabel: '觀望不殺低', signalTone: 'wait', suggestedEquityPct: '55%–65%', conviction: 3 };
+    const confirmedTw = mkt.confirmedTwSignal || twSig;
     const usSig = mkt.usSignal || { signalKey: 'hold_bull', signalLabel: '偏多續抱', signalTone: 'hold-bull' };
 
     // 1. Unlocked compact portfolio pulse strip
@@ -554,8 +555,8 @@
       : '建議現在的操作（公開市場框架）';
     unlockBtn.classList.toggle('hidden', unlocked);
 
-    mktBadge.textContent = mkt.badge || twSig.signalLabel;
-    mktBadge.className = `verdict-pill ${escHtml(mkt.tone || 'watch')}`;
+    mktBadge.textContent = mkt.frozen ? '資料熔斷・保留上期判讀' : (mkt.badge || twSig.signalLabel);
+    mktBadge.className = `verdict-pill ${escHtml(mkt.frozen ? 'trim' : (mkt.tone || 'watch'))}`;
     stanceEl.textContent = `今日盤勢定調：${mkt.stance || ''}`;
 
     const actionsContainer = document.getElementById('brief-actions-list');
@@ -610,8 +611,11 @@
     const lv = tw.keyLevels || { panicLow: 35442, annualMa: 39648, resistance: 40000, monthMa: 40861 };
 
     const mktPill = document.getElementById('brief-mkt-pill');
-    mktPill.textContent = `台股：${twSig.signalLabel}`;
-    mktPill.className = `sig-pill ${escHtml(twSig.signalTone || 'wait')}`;
+    const midweekDiff = confirmedTw.signalKey && confirmedTw.signalKey !== twSig.signalKey;
+    mktPill.textContent = midweekDiff
+      ? `台股確認：${confirmedTw.signalLabel}（盤中預覽：${twSig.signalLabel}）`
+      : `台股：${twSig.signalLabel}`;
+    mktPill.className = `sig-pill ${escHtml((midweekDiff ? confirmedTw.signalTone : twSig.signalTone) || 'wait')}`;
     document.getElementById('brief-eq-pct-tag').textContent = `建議水位 ${twSig.suggestedEquityPct || '--'}`;
 
     const usEqTxt = usSig.suggestedEquityPct ? ` (${escHtml(usSig.suggestedEquityPct)})` : '';
@@ -725,11 +729,14 @@
     const fFut = Number(chips.foreignFuturesNet || 0);
     const mBal = chips.marginBalanceBillion;
     const mChg = Number(chips.marginChangeBillion || 0);
+    const chipsDt = tw.chipsDate || tw.date || '--';
+    const futDt = tw.futuresDate ? ` (${escHtml(tw.futuresDate)})` : '';
+    const marginDt = tw.marginDate ? ` (${escHtml(tw.marginDate)})` : '';
 
     document.getElementById('brief-chips-body').innerHTML = `
       <div class="kpi-quad">
         <div class="kpi-tile">
-          <span class="kpi-tile-label">外資現貨 (${escHtml(tw.date || '--')})</span>
+          <span class="kpi-tile-label">外資現貨 (${escHtml(chipsDt)})</span>
           <span class="kpi-tile-val mono ${dirClass(fSpot)}">${fSpot >= 0 ? '+' : ''}${fmtNum(fSpot, 1)} 億</span>
         </div>
         <div class="kpi-tile">
@@ -737,11 +744,11 @@
           <span class="kpi-tile-val mono ${dirClass(tSpot)}">${tSpot >= 0 ? '+' : ''}${fmtNum(tSpot, 1)} 億</span>
         </div>
         <div class="kpi-tile">
-          <span class="kpi-tile-label">外資台指期未平倉</span>
+          <span class="kpi-tile-label">外資台指期未平倉${futDt}</span>
           <span class="kpi-tile-val mono ${dirClass(fFut)}">${fFut >= 0 ? '+' : ''}${fmtNum(fFut, 0)} 口</span>
         </div>
         <div class="kpi-tile">
-          <span class="kpi-tile-label">上市融資餘額</span>
+          <span class="kpi-tile-label">上市融資餘額${marginDt}</span>
           <span class="kpi-tile-val mono">${fmtNum(mBal, 0)} 億 <small class="muted">(${mChg >= 0 ? '+' : ''}${fmtNum(mChg, 1)})</small></span>
         </div>
       </div>
@@ -1479,7 +1486,7 @@
         .join('');
     }
     const dateInput = document.getElementById('tr-date');
-    if (!dateInput.value) dateInput.value = new Date().toISOString().slice(0, 10);
+    if (!dateInput.value) dateInput.value = getTaipeiTodayIso();
 
     const usdTwd = getFxRate('USD');
     const totals = computePortfolioTotals();
@@ -1676,7 +1683,7 @@
 
   async function persistLocalVault() {
     if (!vault || !activePin) return;
-    vault.updatedAt = new Date().toISOString().slice(0, 10);
+    vault.updatedAt = getTaipeiTodayIso();
     const enc = await encryptVaultPayload(vault, activePin);
     localStorage.setItem(LOCAL_VAULT_KEY, JSON.stringify(enc));
     usingLocalOverride = true;
