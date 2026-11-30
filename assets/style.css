@@ -2257,6 +2257,21 @@ html, body {
   text-align: center;
 }
 
+.discipline-note {
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 8px 11px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.discipline-note strong {
+  color: var(--accent);
+}
+
 /* Responsive Breakpoints */
 @media (min-width: 720px) {
   .app-shell {

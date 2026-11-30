@@ -251,8 +251,8 @@
         stance: chips.techSummary || '依最新收盤均線與籌碼動態評估操作節奏。',
         twLine: `加權收 ${fmtNum(twii.price, 0)}（日 ${fmtPct(twii.changePct)}）`,
         usLine: '請參考上方即時美股指數與費半強弱。',
-        twSignal: { signalKey: 'hold_wait', signalLabel: '觀望不殺低', signalTone: 'wait', suggestedEquityPct: '55%–65%', conviction: 3 },
-        usSignal: { signalKey: 'hold_bull', signalLabel: '偏多續抱', signalTone: 'hold-bull' },
+        twSignal: { signalKey: 'hold_wait', signalLabel: '觀望不殺低', signalTone: 'wait', suggestedEquityPct: '75%–85%', conviction: 3 },
+        usSignal: { signalKey: 'hold_bull', signalLabel: '偏多續抱', signalTone: 'hold-bull', suggestedEquityPct: '85%–95%' },
         dimensions: [],
         scenarios: [],
       },
@@ -587,11 +587,12 @@
     mktPill.className = `sig-pill ${escHtml(twSig.signalTone || 'wait')}`;
     document.getElementById('brief-eq-pct-tag').textContent = `建議水位 ${twSig.suggestedEquityPct || '--'}`;
 
+    const usEqTxt = usSig.suggestedEquityPct ? ` (${escHtml(usSig.suggestedEquityPct)})` : '';
     const spectrumHtml = `
       <div class="spectrum-wrap">
         <div class="spectrum-top">
           <span><strong>台股 7 級溫度計</strong></span>
-          <span>美股狀態：<span class="sig-pill ${escHtml(usSig.signalTone || 'hold-bull')}">${escHtml(usSig.signalLabel)}</span></span>
+          <span>美股：<span class="sig-pill ${escHtml(usSig.signalTone || 'hold-bull')}">${escHtml(usSig.signalLabel)}${usEqTxt}</span></span>
         </div>
         <div class="spectrum-track">
           ${SPECTRUM_STEPS.map((st) => {
@@ -601,6 +602,10 @@
         </div>
       </div>
     `;
+
+    const disciplineHtml = mkt.disciplineNote
+      ? `<div class="discipline-note"><strong>🧭 操作紀律：</strong>${escHtml(mkt.disciplineNote)}</div>`
+      : '';
 
     const dims = mkt.dimensions || [];
     const dimHtml = dims.length
@@ -672,6 +677,7 @@
 
     document.getElementById('brief-market-body').innerHTML = `
       ${spectrumHtml}
+      ${disciplineHtml}
       ${dimHtml}
       ${levelBarHtml}
       ${scenariosHtml}
@@ -729,11 +735,18 @@
     macroPill.textContent = signals.macro.badge;
     macroPill.className = `verdict-pill ${escHtml(signals.macro.tone || 'warning')}`;
 
+    const tnxShock = signals.macro?.tnxShockBps;
+    const tnxShockChip =
+      tnxShock !== null && tnxShock !== undefined
+        ? `<span class="macro-chip"><span class="muted">美債距半年線</span><strong class="mono">${tnxShock >= 0 ? '+' : ''}${tnxShock} bps</strong></span>`
+        : '';
+
     document.getElementById('brief-macro-meters').innerHTML = `
       <span class="macro-chip">
         <span class="muted">美債 10Y</span>
         <strong class="mono">${tnx ? fmtNum(tnx.price, 2) + '%' : '--'}</strong>
       </span>
+      ${tnxShockChip}
       <span class="macro-chip">
         <span class="muted">USD/TWD</span>
         <strong class="mono">${fmtNum(fx.USD_TWD, 2)}</strong>

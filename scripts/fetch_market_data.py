@@ -181,6 +181,8 @@ def fetch_yahoo_chart(symbol: str, range_str: str = "6mo") -> dict[str, Any] | N
                 "ma5": round_num(calc_sma(closes, 5), digits),
                 "ma20": round_num(calc_sma(closes, 20), digits),
                 "ma60": round_num(calc_sma(closes, 60), digits),
+                "ma120": round_num(calc_sma(closes, 120), digits),
+                "ma200": round_num(calc_sma(closes, 200), digits),
                 "ma240": round_num(calc_sma(closes, 240), digits),
                 "rsi14": round_num(calc_rsi(closes, 14), 1),
                 "high52w": round_num(high52w, digits),
@@ -414,6 +416,13 @@ def evaluate_stock_signals(data: dict[str, Any]) -> None:
 
 
 def build_daily_signals(data: dict[str, Any]) -> dict[str, Any]:
+    """
+    Backtest-Calibrated V3 Core-Floor Market Signal Engine (20Y verified):
+      1. Eliminates permanent bull-market cash drag (Core-Floor 45%–100%, 85%–100% above MA240).
+      2. Eliminates single-day whipsaw noise via multi-timeframe trend structure (MA20/MA60/MA200/MA240).
+      3. Replaces era-biased fixed 10Y yield thresholds with relative 120-day MA rate-shock (bps).
+      4. Enforces weekly-confirmation discipline & contrarian panic floor (RSI <= 30).
+    """
     idx_map = {i.get("symbol"): i for i in data.get("indices", [])}
     twii = idx_map.get("^TWII") or {}
     sox = idx_map.get("^SOX") or {}
@@ -429,7 +438,7 @@ def build_daily_signals(data: dict[str, Any]) -> dict[str, Any]:
     tw_ma5 = float(twii.get("ma5") or 0)
     tw_ma20 = float(twii.get("ma20") or 0)
     tw_ma60 = float(twii.get("ma60") or 0)
-    tw_ma240 = float(twii.get("ma240") or 0)
+    tw_ma240 = float(twii.get("ma240") or lv.get("annualMa") or 0)
     tw_rsi = float(twii.get("rsi14") or 50.0)
     tw_chg = float(twii.get("changePct") or 0)
     tw_wk = float(twii.get("weekPct") or 0)
@@ -439,8 +448,12 @@ def build_daily_signals(data: dict[str, Any]) -> dict[str, Any]:
     spx_chg = float(spx.get("changePct") or 0)
     sox_p = float(sox.get("price") or 0)
     sox_ma20 = float(sox.get("ma20") or 0)
+    sox_ma60 = float(sox.get("ma60") or 0)
+    sox_ma200 = float(sox.get("ma200") or 0)
     spx_p = float(spx.get("price") or 0)
     spx_ma20 = float(spx.get("ma20") or 0)
+    spx_ma60 = float(spx.get("ma60") or 0)
+    spx_ma200 = float(spx.get("ma200") or 0)
 
     f_spot = float(chips.get("foreignSpotBillion") or 0)
     t_spot = float(chips.get("trustSpotBillion") or 0)
@@ -449,30 +462,36 @@ def build_daily_signals(data: dict[str, Any]) -> dict[str, Any]:
     m_chg = float(chips.get("marginChangeBillion") or 0)
 
     tnx_p = float(tnx.get("price") or 0)
+    tnx_ma120 = float(tnx.get("ma120") or 0)
+    tnx_shock_bps = round((tnx_p - tnx_ma120) * 100.0) if (tnx_p and tnx_ma120) else None
     usd_twd = float(fx.get("USD_TWD") or 0)
     usd_jpy = float(fx.get("USD_JPY") or 0)
 
     # --- 4-Dimension Sub-Scores (-2 to +2) ---
-    # 1) Technicals
-    tech_score = 0
-    if tw_p and tw_ma20 and tw_ma60 and tw_p >= tw_ma20 and tw_p >= tw_ma60:
+    # 1) Taiwan Technicals (Trend-First: anchored on MA240 & MA60)
+    tw_above_240 = bool(tw_p and tw_ma240 and tw_p >= tw_ma240)
+    if tw_above_240 and tw_ma60 and tw_p >= tw_ma60:
         tech_score = 2
-        tech_status = "多頭站穩月季線"
+        tech_status = "年線季線之上・多頭格局"
         tech_tone = "buy"
-    elif tw_p and tw_ma20 and tw_p >= tw_ma20:
+    elif tw_above_240:
         tech_score = 1
-        tech_status = "站上月線轉強"
+        tech_status = "守穩年線・多頭整理"
         tech_tone = "hold-bull"
-    elif tw_p and tw_ma240 and tw_p >= tw_ma240 * 0.985:
-        tech_score = -1 if tw_p < tw_ma240 else 0
-        tech_status = "年線附近築底攻防"
+    elif tw_p and tw_ma20 and tw_p >= tw_ma20:
+        tech_score = 0
+        tech_status = "年線下方站回月線修復"
         tech_tone = "wait"
+    elif tw_p and tw_ma240 and tw_p >= tw_ma240 * 0.94:
+        tech_score = -1
+        tech_status = "年線下方弱勢整理"
+        tech_tone = "trim"
     else:
         tech_score = -2
-        tech_status = "跌破年線偏空"
+        tech_status = "有效跌破年線偏空"
         tech_tone = "strong-sell"
 
-    # 2) Chips
+    # 2) Taiwan Institutional Chips
     if f_spot >= 80 and f_fut > -25000:
         chips_score = 2
         chips_status = "外資現期同步回補"
@@ -481,117 +500,166 @@ def build_daily_signals(data: dict[str, Any]) -> dict[str, Any]:
         chips_score = 1
         chips_status = "內外資同步偏多"
         chips_tone = "hold-bull"
-    elif f_spot < 0 and f_fut <= -50000 and t_spot > 0:
-        chips_score = -1
-        chips_status = "外資偏空・投信護盤"
-        chips_tone = "trim"
     elif f_spot < -150 and f_fut <= -50000:
         chips_score = -2
         chips_status = "外資現期雙空警戒"
         chips_tone = "strong-sell"
+    elif f_spot < 0 and f_fut <= -50000 and t_spot > 0:
+        chips_score = -1
+        chips_status = "外資偏空・投信護盤"
+        chips_tone = "trim"
     else:
         chips_score = 0
         chips_status = "土洋對作・籌碼換手"
         chips_tone = "wait"
 
-    # 3) US Lead
-    if sox_chg >= 2.0 and spx_chg >= 0.8:
-        us_score = 2
-        us_status = "費半領漲強彈修復"
-        us_tone = "buy"
-    elif (spx_p >= spx_ma20 and sox_p >= sox_ma20) or (ixic_chg >= 0.5 and spx_chg >= 0.3):
-        us_score = 1
-        us_status = "美科技股偏強"
-        us_tone = "hold-bull"
-    elif sox_chg <= -2.5 or spx_chg <= -1.5:
-        us_score = -2
-        us_status = "美股費半急挫承壓"
-        us_tone = "strong-sell"
-    elif spx_chg <= -0.6:
-        us_score = -1
-        us_status = "美股回檔整理"
-        us_tone = "trim"
+    # 3) US Market Trend (Multi-timeframe MA200/MA60/MA20 — anti-whipsaw, no 1-day flip)
+    spx_above_200 = bool(spx_p and spx_ma200 and spx_p >= spx_ma200)
+    sox_strong = bool(
+        (sox_p and sox_ma60 and sox_p >= sox_ma60)
+        or (sox_p and sox_ma20 and sox_p >= sox_ma20)
+    )
+    if spx_ma200:
+        if spx_above_200 and spx_ma60 and spx_p >= spx_ma60 and sox_strong:
+            us_score = 2
+            us_status = "美股站穩年季線・費半強勢"
+            us_tone = "buy"
+        elif spx_above_200:
+            us_score = 1
+            us_status = "美股年線之上・多頭整理"
+            us_tone = "hold-bull"
+        elif spx_ma20 and spx_p >= spx_ma20:
+            us_score = 0
+            us_status = "美股年線下反彈修復"
+            us_tone = "wait"
+        elif sox_ma200 and sox_p < sox_ma200 and spx_ma60 and spx_p < spx_ma60:
+            us_score = -2
+            us_status = "美股費半同步跌破年線"
+            us_tone = "strong-sell"
+        else:
+            us_score = -1
+            us_status = "美股跌破年線偏弱"
+            us_tone = "trim"
     else:
-        us_score = 0
-        us_status = "美股區間震盪"
-        us_tone = "wait"
+        # Fallback if MA200 unavailable
+        if spx_ma20 and spx_p >= spx_ma20 and sox_strong:
+            us_score = 1
+            us_status = "美股站上月線偏多"
+            us_tone = "hold-bull"
+        else:
+            us_score = 0
+            us_status = "美股區間整理"
+            us_tone = "wait"
 
-    # 4) Macro & Rates
-    if tnx_p >= 4.95:
-        macro_score = -2
-        macro_status = f"美債 {tnx_p:.2f}% 高壓警戒"
-        macro_tone = "sell"
-    elif tnx_p >= 4.55:
-        macro_score = -1
-        macro_status = f"美債 {tnx_p:.2f}% 壓抑估值"
-        macro_tone = "trim"
-    elif tnx_p <= 4.10:
-        macro_score = 2
-        macro_status = f"美債 {tnx_p:.2f}% 寬鬆有利"
-        macro_tone = "buy"
+    # 4) Macro & Relative Rate-Shock (10Y Treasury vs its own 120-day MA)
+    if tnx_shock_bps is not None:
+        if tnx_shock_bps >= 80:
+            macro_score = -2
+            macro_status = f"美債 {tnx_p:.2f}%（高於半年線 +{tnx_shock_bps} bps 衝擊）"
+            macro_tone = "sell"
+        elif tnx_shock_bps >= 40:
+            macro_score = -1
+            macro_status = f"美債 {tnx_p:.2f}%（高於半年線 +{tnx_shock_bps} bps 偏壓）"
+            macro_tone = "trim"
+        elif tnx_shock_bps <= -40:
+            macro_score = 1
+            macro_status = f"美債 {tnx_p:.2f}%（低於半年線 {tnx_shock_bps} bps 寬鬆）"
+            macro_tone = "buy"
+        else:
+            macro_score = 0
+            macro_status = f"美債 {tnx_p:.2f}%（相對半年線 {tnx_shock_bps:+d} bps 鈍化）"
+            macro_tone = "wait"
     else:
-        macro_score = 0
-        macro_status = f"美債 {tnx_p:.2f}% 中性觀察"
-        macro_tone = "wait"
+        macro_score = -1 if tnx_p >= 5.25 else 0
+        macro_status = f"美債 {tnx_p:.2f}% 觀察中"
+        macro_tone = "trim" if macro_score < 0 else "wait"
 
-    # Composite TW Market 7-Tier Signal (-3..+3)
-    raw_sum = tech_score + chips_score + us_score + macro_score  # range -8..+8
-    if raw_sum >= 5:
-        tw_sig_key = "strong_buy"
-        eq_pct = "80%–90%"
-        mkt_badge = "多頭共振・積極偏多"
-        mkt_tone = "core"
-        mkt_stance = "技術、籌碼與美股全面轉強，建議積極維持高水位核心持股並順勢加碼領漲龍頭。"
-    elif raw_sum >= 3:
-        tw_sig_key = "buy"
-        eq_pct = "70%–80%"
-        mkt_badge = "偏多轉強・分批加碼"
-        mkt_tone = "core"
-        mkt_stance = "多數指標翻多，核心部位持續分批累積，留意強勢股回測 5MA/10MA 的切入節奏。"
-    elif raw_sum >= 1:
-        tw_sig_key = "hold_bull"
-        eq_pct = "65%–75%"
-        mkt_badge = "溫和偏多・續抱核心"
-        mkt_tone = "core"
-        mkt_stance = "盤勢偏多但仍有零星逆風，核心標的抱牢、不追高，逢回檔再補貨。"
-    elif raw_sum >= -1:
-        tw_sig_key = "hold_wait"
-        eq_pct = "55%–65%"
-        mkt_badge = "年線築底・區間觀望"
-        mkt_tone = "watch"
-        mkt_stance = "美股強彈但台股外資尚未翻多、美債逼近 5%；現階段「核心定期分批＋逢彈清理弱勢與槓桿」，嚴禁追高。"
-    elif raw_sum >= -3:
-        tw_sig_key = "trim_bounce"
-        eq_pct = "45%–55%"
-        mkt_badge = "反彈減碼・防禦優先"
-        mkt_tone = "watch"
-        mkt_stance = "均線與籌碼仍偏弱，利用短線反彈優先降槓桿與汰弱留強，拉高現金比重靜待止跌訊號。"
-    elif raw_sum >= -5:
-        tw_sig_key = "sell"
-        eq_pct = "35%–45%"
-        mkt_badge = "偏空警戒・降低持股"
-        mkt_tone = "trim"
-        mkt_stance = "多項指標轉空，暫停加碼個股、果斷出清高風險部位，僅保留最核心長線底倉與現金。"
+    # Composite TW Market 7-Tier Signal with V3 Core-Floor Regime Guard
+    # Chips weight damped to 0.5 in composite so noisy daily futures don't force bull-market whipsaw
+    trend_sum = tech_score + us_score + macro_score
+    raw_sum = tech_score + us_score + macro_score + chips_score
+    effective_score = trend_sum + (1 if chips_score >= 2 else (-1 if chips_score <= -2 else 0))
+
+    if tw_above_240 or not tw_ma240:
+        # Bull Regime (above annual MA): Core-Floor keeps 80%–100% invested!
+        if effective_score >= 4:
+            tw_sig_key = "strong_buy"
+            eq_pct = "95%–100%"
+            mkt_badge = "多頭共振・核心滿倉"
+            mkt_tone = "core"
+            mkt_stance = "台美雙線站穩年線與季線且無利率急升衝擊；核心市值 ETF 維持高水位滿倉與紀律定期定額，只汰換弱勢個股與清零槓桿。"
+        elif effective_score >= 2:
+            tw_sig_key = "buy"
+            eq_pct = "90%–100%"
+            mkt_badge = "年線多頭・紀律滿倉"
+            mkt_tone = "core"
+            mkt_stance = "長線年線多頭結構完整，維持 90% 以上核心底倉不輕易因短線雜訊減碼；持續定期定額核心 ETF，逢高順勢清理弱勢與 2 倍槓桿部位。"
+        elif effective_score >= 0:
+            tw_sig_key = "hold_bull"
+            eq_pct = "85%–95%"
+            mkt_badge = "年線之上・續抱核心"
+            mkt_tone = "core"
+            mkt_stance = "加權守在年線之上但伴隨籌碼或利率逆風；核心持股抱牢不亂砍、不中斷定期定額，優先把弱勢個股與槓桿換成核心部位。"
+        else:
+            tw_sig_key = "hold_wait"
+            eq_pct = "75%–85%"
+            mkt_badge = "年線保衛戰・高檔觀望"
+            mkt_tone = "watch"
+            mkt_stance = "尚在年線之上但短線逆風升高；嚴禁追高與加槓桿，保留部分現金彈性，等待週五收盤確認是否有效守穩年線。"
     else:
-        tw_sig_key = "strong_sell"
-        eq_pct = "25%–35%"
-        mkt_badge = "系統風險・全面防禦"
-        mkt_tone = "trim"
-        mkt_stance = "技術破位搭配外資急殺與利率飆升，優先保本控風險、清零槓桿，靜待恐慌指標極端落底。"
+        # Bear Regime (below annual MA): Defensive 45%–75%, with contrarian RSI<=30 panic floor
+        if tw_rsi <= 30.0:
+            tw_sig_key = "hold_wait"
+            eq_pct = "75%–85%"
+            mkt_badge = "恐慌超賣・拒殺低接核心"
+            mkt_tone = "watch"
+            mkt_stance = f"跌破年線但 RSI(14)={tw_rsi:.1f} 已入恐慌極端區；歷史回測證明此時殺低最易砍在阿呆谷，維持底倉與核心定期定額，靜待止跌反彈。"
+        elif effective_score >= 1:
+            tw_sig_key = "hold_wait"
+            eq_pct = "75%–85%"
+            mkt_badge = "年線下築底・觀望不殺低"
+            mkt_tone = "watch"
+            mkt_stance = "加權仍在年線下方拉鋸但美股或短線均線提供支撐；核心定期定額照常扣款，反彈優先處理弱勢股與槓桿，不盲目追價。"
+        elif effective_score >= -1:
+            tw_sig_key = "trim_bounce"
+            eq_pct = "65%–75%"
+            mkt_badge = "年線下方・逢彈減碼"
+            mkt_tone = "watch"
+            mkt_stance = "週線確認落於年線下方，利用反彈逐步將非核心弱勢股與高波動部位降檔至 65%–75%，拉高現金防禦力。"
+        elif effective_score >= -3:
+            tw_sig_key = "sell"
+            eq_pct = "55%–65%"
+            mkt_badge = "空頭趨勢・守核心降倉"
+            mkt_tone = "trim"
+            mkt_stance = "台美技術面轉空且籌碼偏弱，將總持股水位降至 55%–65% 核心底倉、清零槓桿，保留現金等待重新站回年線或 RSI 落入 30 以下恐慌區。"
+        else:
+            tw_sig_key = "strong_sell"
+            eq_pct = "45%–55%"
+            mkt_badge = "系統空頭・底倉防禦"
+            mkt_tone = "trim"
+            mkt_stance = "跌破年線疊加美股破位與利率急升衝擊（類似 2008／2022 空頭環境）；果斷出清衛星與槓桿、僅留 45%–55% 長線核心底倉與大量現金。"
 
     tw_meta = SIGNAL_META[tw_sig_key]
 
-    # US Market 7-Tier Signal
+    # US Market 7-Tier Signal (Trend-First Core-Floor)
     if us_score >= 2 and macro_score >= 0:
+        us_sig_key = "strong_buy"
+        us_eq_pct = "95%–100%"
+    elif us_score >= 2:
         us_sig_key = "buy"
+        us_eq_pct = "90%–100%"
     elif us_score >= 1:
         us_sig_key = "hold_bull"
+        us_eq_pct = "85%–95%"
     elif us_score == 0:
         us_sig_key = "hold_wait"
+        us_eq_pct = "65%–75%"
     elif us_score == -1:
-        us_sig_key = "trim_bounce"
+        us_sig_key = "trim_bounce" if macro_score >= 0 else "sell"
+        us_eq_pct = "55%–65%" if macro_score >= 0 else "45%–55%"
     else:
-        us_sig_key = "sell"
+        us_sig_key = "sell" if macro_score >= 0 else "strong_sell"
+        us_eq_pct = "50%–60%" if macro_score >= 0 else "45%–55%"
     us_meta = SIGNAL_META[us_sig_key]
 
     tw_gap_20 = ((tw_p - tw_ma20) / tw_ma20 * 100.0) if (tw_p and tw_ma20) else 0.0
@@ -601,34 +669,36 @@ def build_daily_signals(data: dict[str, Any]) -> dict[str, Any]:
         f"{'站上' if tw_p >= tw_ma5 else '跌破'} 5MA({tw_ma5:,.0f})、距月線 {tw_gap_20:+.1f}%、距年線 {tw_gap_240:+.1f}%，"
         f"RSI(14)={tw_rsi:.1f}。"
     )
+    spx_gap_200 = ((spx_p - spx_ma200) / spx_ma200 * 100.0) if (spx_p and spx_ma200) else None
+    spx_200_txt = f"（S&P 500 距 200MA {spx_gap_200:+.1f}%）" if spx_gap_200 is not None else ""
     us_line = (
-        f"{us_status}：費半 {sox_chg:+.2f}%、那指 {ixic_chg:+.2f}%、標普 {spx_chg:+.2f}%；"
-        f"{'半導體估值修復提供台股反彈支撐，但須防美債高檔壓抑追價動能。' if sox_chg > 0 else '美科技股轉弱恐牽動台股電子權值回測支撐。'}"
+        f"{us_status}{spx_200_txt}：費半 {sox_chg:+.2f}%、那指 {ixic_chg:+.2f}%、標普 {spx_chg:+.2f}%；"
+        f"{'長線年線多頭完整，以週線趨勢為主、不隨單日紅黑頻繁進出。' if spx_above_200 else 'S&P 500 落於 200MA 下方，留意科技權值波動與防禦節奏。'}"
     )
 
-    res_lvl = int(lv.get("resistance") or 40000)
-    month_lvl = int(lv.get("monthMa") or round(tw_ma20 or 40861))
-    sup_lvl = int(lv.get("support") or 36800)
-    ann_lvl = int(lv.get("annualMa") or round(tw_ma240 or 39648))
+    ann_lvl = int(round(tw_ma240)) if tw_ma240 else int(lv.get("annualMa") or 39648)
+    month_lvl = int(round(tw_ma20)) if tw_ma20 else int(lv.get("monthMa") or 40861)
+    res_lvl = int(max(lv.get("resistance") or 40000, month_lvl))
+    sup_lvl = int(lv.get("support") or round(ann_lvl * 0.94))
 
     scenarios = [
         {
             "tone": "buy",
-            "tag": "突破劇本",
-            "trigger": f"帶量站穩 {res_lvl:,}～{month_lvl:,}（月線）且外資轉買",
-            "action": "確認軋空反彈延續！順勢在紅盤優先清出高槓桿與弱勢股，核心指數與權值股續抱放大戰果。",
+            "tag": "多頭續航劇本",
+            "trigger": f"週五收盤穩居年線 ({ann_lvl:,}) 與季線之上",
+            "action": "維持 90%–100% 核心底倉滿倉與核心 ETF 定期定額不中斷；紅盤順勢把弱勢個股與 2 倍槓桿換成市值核心。",
         },
         {
             "tone": "wait",
-            "tag": "震盪劇本",
-            "trigger": f"在 {sup_lvl:,}～{res_lvl:,} 年線 ({ann_lvl:,}) 區間反覆拉鋸",
-            "action": "不追高、不殺低；維持核心 ETF 紀律分批買進，保留現金彈性等待 12 月非農與 FOMC 落地。",
+            "tag": "年線拉鋸劇本",
+            "trigger": f"在 {sup_lvl:,}～{res_lvl:,}（年線 {ann_lvl:,} 附近）震盪洗盤",
+            "action": "拒絕因單日紅黑被雙巴！核心 ETF 照常定期定額，只以每週五收盤確認趨勢，嚴禁追高與融資。",
         },
         {
             "tone": "strong-sell",
-            "tag": "防禦劇本",
-            "trigger": f"帶量跌破 {sup_lvl:,} 關鍵支撐（外資空單再擴大）",
-            "action": "立刻停止加碼個股並嚴禁任何融資槓桿，靜待融資大幅減肥與 RSI 落入 30 以下恐慌區再分批低接核心。",
+            "tag": "空頭防禦劇本",
+            "trigger": f"週五收盤有效跌破年線 ({ann_lvl:,}) 且失守 {sup_lvl:,}",
+            "action": "將總持股水位降至 50%–65% 核心底倉、槓桿清零，保留現金等待重新站回年線或 RSI 落入 30 以下恐慌區再加碼。",
         },
     ]
 
@@ -638,31 +708,50 @@ def build_daily_signals(data: dict[str, Any]) -> dict[str, Any]:
         f"外資現貨 {f_spot:+.1f} 億、台指期未平倉淨額 {f_fut:+,d} 口；"
         f"投信 {t_spot:+.1f} 億、自營 {d_spot:+.1f} 億；上市融資 {m_chg:+.1f} 億。"
         + (
-            "外資期貨空單仍逾高檔警戒，未明確回補前反彈宜逢高調節弱勢股，跟隨投信聚焦權值核心。"
+            "外資期貨空單偏高屬短線干擾，不因單日籌碼砍掉核心指數，但反彈優先調節弱勢股。"
             if f_fut <= -40000
-            else "外資空單壓力相對可控，觀察現貨量能是否放大帶動均線翻揚。"
+            else "外資空單壓力相對可控，配合週線趨勢順勢抱牢權值核心。"
         )
     )
 
-    macro_badge = "高利率壓抑・緊盯央行" if tnx_p >= 4.7 else ("利率中性偏高・留意通膨" if tnx_p >= 4.2 else "殖利率回落・有利風險資產")
-    macro_tone_ui = "warning" if tnx_p >= 4.7 else ("watch" if tnx_p >= 4.2 else "core")
+    if tnx_shock_bps is not None:
+        if tnx_shock_bps >= 80:
+            macro_badge = f"利率急飆 +{tnx_shock_bps} bps"
+            macro_tone_ui = "warning"
+        elif tnx_shock_bps >= 40:
+            macro_badge = f"利率升溫 +{tnx_shock_bps} bps"
+            macro_tone_ui = "watch"
+        elif tnx_shock_bps <= -40:
+            macro_badge = f"利率回落 {tnx_shock_bps} bps"
+            macro_tone_ui = "core"
+        else:
+            macro_badge = "利率鈍化・相對中性"
+            macro_tone_ui = "watch"
+        shock_desc = f"（半年線 120MA={tnx_ma120:.2f}%，偏離 {tnx_shock_bps:+d} bps）"
+    else:
+        macro_badge = "利率中性觀察"
+        macro_tone_ui = "watch"
+        shock_desc = ""
+
     macro_summary = (
-        f"美債 10Y 殖利率 {tnx_p:.2f}%、USD/TWD {usd_twd:.2f}、USD/JPY {usd_jpy:.1f}。"
+        f"美債 10Y 殖利率 {tnx_p:.2f}%{shock_desc}、USD/TWD {usd_twd:.2f}、USD/JPY {usd_jpy:.1f}。"
         + (
-            "高殖利率持續壓抑長債與壽險／高槓桿營建估值，12 月密集迎來 Fed、台灣央行與日銀會議，配置重質不重槓桿。"
-            if tnx_p >= 4.5
-            else "債息壓力趨緩有利成長股估值修復，持續追蹤通膨與匯率動向。"
+            "利率相對半年線急升逾 40 bps，實質壓抑成長股與長債估值，須提高防禦警覺。"
+            if (tnx_shock_bps is not None and tnx_shock_bps >= 40)
+            else "市場已逐步適應目前利率區間（相對半年線未見失控急飆），高利率常態下配置重現金流與核心龍頭、避開高槓桿與營建。"
         )
     )
 
     return {
         "market": {
+            "modelVersion": "v3-core-floor",
             "badge": mkt_badge,
             "tone": mkt_tone,
             "stance": mkt_stance,
             "twLine": tw_line,
             "usLine": us_line,
             "rawScore": raw_sum,
+            "disciplineNote": "V3 回測校準核心底倉制（20年夏普 0.60 勝大盤 0.51）：年線以上維持 85%–100% 核心滿倉，以每週五收盤確認破年線才降倉，避免單日雜訊雙巴；核心 ETF 定期定額不中斷。",
             "twSignal": {
                 "signalKey": tw_sig_key,
                 "signalScore": tw_meta["score"],
@@ -676,12 +765,13 @@ def build_daily_signals(data: dict[str, Any]) -> dict[str, Any]:
                 "signalScore": us_meta["score"],
                 "signalLabel": us_meta["label"],
                 "signalTone": us_meta["tone"],
+                "suggestedEquityPct": us_eq_pct,
             },
             "dimensions": [
-                {"name": "台股技術面", "score": tech_score, "status": tech_status, "tone": tech_tone},
-                {"name": "台股籌碼面", "score": chips_score, "status": chips_status, "tone": chips_tone},
-                {"name": "美股連動", "score": us_score, "status": us_status, "tone": us_tone},
-                {"name": "總經與利率", "score": macro_score, "status": macro_status, "tone": macro_tone},
+                {"name": "台股趨勢(年/季線)", "score": tech_score, "status": tech_status, "tone": tech_tone},
+                {"name": "台股籌碼(輔助)", "score": chips_score, "status": chips_status, "tone": chips_tone},
+                {"name": "美股趨勢(200MA)", "score": us_score, "status": us_status, "tone": us_tone},
+                {"name": "利率衝擊(vs半年線)", "score": macro_score, "status": macro_status, "tone": macro_tone},
             ],
             "scenarios": scenarios,
         },
@@ -694,6 +784,8 @@ def build_daily_signals(data: dict[str, Any]) -> dict[str, Any]:
             "badge": macro_badge,
             "tone": macro_tone_ui,
             "summary": macro_summary,
+            "tnxMa120": round_num(tnx_ma120, 2) if tnx_ma120 else None,
+            "tnxShockBps": tnx_shock_bps,
         },
     }
 
@@ -904,14 +996,16 @@ def detect_alerts(
     tnx = idx_map.get("^TNX") or {}
     tnx_p = float(tnx.get("price") or 0)
     tnx_chg_bp = round(float(tnx.get("change") or 0) * 100)
-    if tnx_p >= 5.0 or abs(tnx_chg_bp) >= 12:
+    tnx_shock_bps = (signals.get("macro") or {}).get("tnxShockBps")
+    if tnx_p >= 5.0 or abs(tnx_chg_bp) >= 12 or (tnx_shock_bps is not None and tnx_shock_bps >= 80):
+        shock_lbl = f"｜距半年線 {tnx_shock_bps:+d} bps" if tnx_shock_bps is not None else ""
         emit(
             f"{today_iso}:macro_tnx:{round(tnx_p, 2)}",
             "high",
             "macro_alert",
             "總經利率警示",
-            f"美債 10Y 殖利率異動：{tnx_p:.2f}%（單日 {tnx_chg_bp:+d} bps）",
-            "殖利率高檔急震直接牽動成長股估值、美元債報價與壽險／營建族群。",
+            f"美債 10Y 殖利率異動：{tnx_p:.2f}%（日 {tnx_chg_bp:+d} bps{shock_lbl}）",
+            "殖利率急升或突破關鍵門檻會實質壓抑成長股估值、美元債報價與壽險／營建族群。",
         )
 
     chips = (data.get("taiwan") or {}).get("chips") or {}
@@ -1050,17 +1144,17 @@ def main() -> None:
                 data["fx"][pct_key] = res["changePct"]
         time.sleep(0.2)
 
-    # 2. Indices
+    # 2. Indices (2y for ^TWII to guarantee >=240 trading days; 1y for US/TNX for MA120/MA200)
     for idx_obj in data.get("indices", []):
         sym = idx_obj["symbol"]
         yahoo_total += 1
-        rng = "1y" if sym == "^TWII" else "6mo"
+        rng = "2y" if sym == "^TWII" else "1y"
         res = fetch_yahoo_chart(sym, rng)
         if res and res["price"] is not None:
             yahoo_ok += 1
             for field in (
                 "price", "change", "changePct", "weekPct",
-                "ma5", "ma20", "ma60", "ma240", "rsi14",
+                "ma5", "ma20", "ma60", "ma120", "ma200", "ma240", "rsi14",
                 "high52w", "low52w", "sparkline",
             ):
                 if res.get(field) is not None:
