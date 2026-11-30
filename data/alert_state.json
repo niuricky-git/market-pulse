@@ -1,7 +1,9 @@
 {
-  "schemaVersion": 1,
-  "lastRunAt": "2026-11-30T13:23:12+08:00",
+  "schemaVersion": 2,
+  "lastRunAt": "2026-11-30T14:09:16+08:00",
   "lastMarketSignal": "hold_wait",
+  "lastConfirmedMarketSignal": "hold_wait",
+  "lastTwAboveMa240": true,
   "lastForeignFuturesNet": -107503,
   "lastStockSignals": {
     "GOOG": "hold_bull",
@@ -17,7 +19,7 @@
     "0451.HK": "tax_sell",
     "1316.TW": "sell",
     "9906.TW": "sell",
-    "2002.TW": "sell",
+    "2002.TW": "strong_sell",
     "CSPX.L": "buy",
     "QQQM": "buy",
     "DRAM": "hold_wait",
@@ -43,6 +45,9 @@
     "news:683cab126c",
     "news:3347203cf5",
     "news:28b3010620",
-    "news:119b50a4f8"
+    "news:119b50a4f8",
+    "2026-11-30:sig_flip:2002.TW:sell->strong_sell",
+    "2026-11-30:price_above:2002.TW:18.0",
+    "news:5cc1d7751b"
   ]
 }

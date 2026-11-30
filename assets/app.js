@@ -397,8 +397,35 @@
 
   /* -------------------- Renderers -------------------- */
   function renderHeader() {
+    const health = market?.dataHealth;
+    const statusDot =
+      health?.status === 'circuit_breaker'
+        ? ' · 🔴 資料熔斷'
+        : health?.status === 'degraded'
+          ? ' · 🟡 部分延遲'
+          : health?.status === 'healthy'
+            ? ' · 🟢 資料正常'
+            : '';
     document.getElementById('last-updated').textContent =
-      `最後更新：${market.updatedAtTaipei || market.updatedAt}`;
+      `最後更新：${market.updatedAtTaipei || market.updatedAt}${statusDot}`;
+
+    const banner = document.getElementById('data-health-banner');
+    if (banner) {
+      if (health && (health.status === 'circuit_breaker' || health.status === 'degraded')) {
+        const isCrit = health.status === 'circuit_breaker';
+        const issues = (health.issues || []).map((x) => escHtml(x)).join('；');
+        const twInfo = health.tw ? `台股最後日期 ${escHtml(health.tw.lastDate || '--')}（落後 ${health.tw.missedTradingDays} 交易日）` : '';
+        const usInfo = health.us ? `美股最後日期 ${escHtml(health.us.lastDate || '--')}（落後 ${health.us.missedTradingDays} 交易日）` : '';
+        banner.className = `health-banner ${isCrit ? 'critical' : 'degraded'}`;
+        banner.innerHTML = `
+          <div class="health-banner-title">${isCrit ? '🚨 資料異常熔斷：已自動暫停買賣評級推播' : '⚠️ 部分行情來源延遲（已保留上期快取，防止歸零誤判）'}</div>
+          <div class="health-banner-body">${issues}${twInfo || usInfo ? ` ｜ ${twInfo}・${usInfo}（已依台／美假日校正）` : ''}</div>
+        `;
+      } else {
+        banner.className = 'health-banner hidden';
+        banner.innerHTML = '';
+      }
+    }
 
     const unlocked = Boolean(vault);
     const btn = document.getElementById('btn-vault-toggle');

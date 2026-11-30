@@ -168,7 +168,13 @@ def fetch_yahoo_chart(symbol: str, range_str: str = "6mo") -> dict[str, Any] | N
 
             last_date = None
             if valid_ts:
-                last_date = dt.datetime.fromtimestamp(valid_ts[-1], TZ_TAIPEI).strftime("%Y-%m-%d")
+                gmt_off = meta.get("gmtoffset")
+                exch_tz = (
+                    dt.timezone(dt.timedelta(seconds=int(gmt_off)))
+                    if gmt_off is not None
+                    else TZ_TAIPEI
+                )
+                last_date = dt.datetime.fromtimestamp(valid_ts[-1], exch_tz).strftime("%Y-%m-%d")
 
             digits = 3 if price < 5 else 2
             return {
@@ -303,6 +309,274 @@ def fetch_taifex_futures() -> int | None:
     return None
 
 
+# Verified official TWSE non-trading dates fallback (synced with TWSE holidaySchedule API)
+TW_FALLBACK_HOLIDAYS: dict[int, set[str]] = {
+    2026: {
+        "2026-01-01", "2026-02-12", "2026-02-13", "2026-02-15", "2026-02-16",
+        "2026-02-17", "2026-02-18", "2026-02-19", "2026-02-20", "2026-02-27",
+        "2026-02-28", "2026-04-03", "2026-04-04", "2026-04-05", "2026-04-06",
+        "2026-05-01", "2026-06-19", "2026-09-25", "2026-09-28", "2026-10-09",
+        "2026-10-10", "2026-10-25", "2026-10-26", "2026-12-25",
+    },
+    2027: {
+        "2027-01-01", "2027-02-02", "2027-02-03", "2027-02-04", "2027-02-05",
+        "2027-02-06", "2027-02-07", "2027-02-08", "2027-02-09", "2027-02-10",
+        "2027-02-28", "2027-03-01", "2027-04-04", "2027-04-05", "2027-04-06",
+        "2027-04-30", "2027-05-01", "2027-06-09", "2027-09-15", "2027-09-28",
+        "2027-10-10", "2027-10-11", "2027-10-25", "2027-12-24", "2027-12-25",
+        "2027-12-31",
+    },
+}
+
+
+def _easter_sunday(year: int) -> dt.date:
+    """Anonymous Gregorian algorithm for Easter Sunday (used for NYSE Good Friday)."""
+    a = year % 19
+    b = year // 100
+    c = year % 100
+    d = b // 4
+    e = b % 4
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i = c // 4
+    k = c % 4
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    month = (h + l - 7 * m + 114) // 31
+    day = ((h + l - 7 * m + 114) % 31) + 1
+    return dt.date(year, month, day)
+
+
+def _nth_weekday(year: int, month: int, weekday: int, n: int) -> dt.date:
+    first = dt.date(year, month, 1)
+    offset = (weekday - first.weekday()) % 7
+    return first + dt.timedelta(days=offset + (n - 1) * 7)
+
+
+def _last_weekday(year: int, month: int, weekday: int) -> dt.date:
+    next_m = dt.date(year + 1, 1, 1) if month == 12 else dt.date(year, month + 1, 1)
+    last = next_m - dt.timedelta(days=1)
+    offset = (last.weekday() - weekday) % 7
+    return last - dt.timedelta(days=offset)
+
+
+def _observed_us(d: dt.date) -> dt.date:
+    if d.weekday() == 5:  # Saturday -> Friday
+        return d - dt.timedelta(days=1)
+    if d.weekday() == 6:  # Sunday -> Monday
+        return d + dt.timedelta(days=1)
+    return d
+
+
+def us_market_holidays(year: int) -> set[dt.date]:
+    """Dynamic NYSE/NASDAQ full-day market closures for any year."""
+    hols: set[dt.date] = {
+        _observed_us(dt.date(year, 1, 1)),          # New Year's Day
+        _nth_weekday(year, 1, 0, 3),                # MLK Day (3rd Mon Jan)
+        _nth_weekday(year, 2, 0, 3),                # Presidents' Day (3rd Mon Feb)
+        _easter_sunday(year) - dt.timedelta(days=2),  # Good Friday
+        _last_weekday(year, 5, 0),                  # Memorial Day (last Mon May)
+        _observed_us(dt.date(year, 6, 19)),         # Juneteenth
+        _observed_us(dt.date(year, 7, 4)),          # Independence Day
+        _nth_weekday(year, 9, 0, 1),                # Labor Day (1st Mon Sep)
+        _nth_weekday(year, 11, 3, 4),               # Thanksgiving (4th Thu Nov)
+        _observed_us(dt.date(year, 12, 25)),        # Christmas Day
+    }
+    # If next year's Jan 1 falls on Saturday, NYSE observes it on Dec 31 of `year`
+    next_ny = _observed_us(dt.date(year + 1, 1, 1))
+    if next_ny.year == year:
+        hols.add(next_ny)
+    return hols
+
+
+def fetch_twse_holidays(year: int) -> set[dt.date]:
+    """Fetch official TWSE non-trading dates for `year`, falling back to verified static calendar."""
+    out: set[dt.date] = set()
+    url = f"https://www.twse.com.tw/rwd/zh/holidaySchedule/holidaySchedule?date={year}0101&response=json"
+    try:
+        j = http_get_json(url, timeout=12)
+        if str(j.get("stat", "")).lower() == "ok" and j.get("data"):
+            for row in j["data"]:
+                if not row or len(row) < 2:
+                    continue
+                d_str = str(row[0]).strip()
+                label = str(row[1]).strip()
+                # Skip open trading marker rows ("開始交易日", "最後交易日")
+                if "開始交易" in label or "最後交易" in label:
+                    continue
+                try:
+                    out.add(dt.date.fromisoformat(d_str))
+                except ValueError:
+                    continue
+    except Exception as exc:
+        print(f"[twse holidays {year}] fallback ({exc})")
+
+    if not out:
+        for d_str in TW_FALLBACK_HOLIDAYS.get(year, set()):
+            out.add(dt.date.fromisoformat(d_str))
+        # Basic fixed TW holidays if year > 2027 and live API failed
+        if year not in TW_FALLBACK_HOLIDAYS:
+            for m, d_day in ((1, 1), (2, 28), (4, 4), (4, 5), (5, 1), (9, 28), (10, 10), (10, 25), (12, 25)):
+                out.add(dt.date(year, m, d_day))
+    return out
+
+
+def is_trading_day(d: dt.date, holidays: set[dt.date]) -> bool:
+    return d.weekday() < 5 and (d not in holidays)
+
+
+def latest_expected_trading_day(market: str, now_tw: dt.datetime, holidays: set[dt.date]) -> dt.date:
+    """
+    Determine the latest trading day whose closing quote should already be available,
+    accounting for exchange hours, weekends, and official TW/US market holidays.
+    """
+    if market == "TW":
+        # TWSE closes 13:30 Taipei; allow settlement buffer until 15:00 Taipei
+        cand = now_tw.date() if now_tw.hour >= 15 else (now_tw.date() - dt.timedelta(days=1))
+    else:
+        # NYSE closes 16:00 ET (~04:00-05:00 Taipei next day); buffer until 06:00 Taipei
+        cand = (now_tw.date() - dt.timedelta(days=1)) if now_tw.hour >= 6 else (now_tw.date() - dt.timedelta(days=2))
+    while not is_trading_day(cand, holidays):
+        cand -= dt.timedelta(days=1)
+    return cand
+
+
+def count_missed_trading_days(last_quote_iso: str | None, expected: dt.date, holidays: set[dt.date]) -> int:
+    """Count strictly missed market trading days between last_quote_iso and expected."""
+    if not last_quote_iso:
+        return 99
+    try:
+        last_d = dt.date.fromisoformat(str(last_quote_iso)[:10])
+    except ValueError:
+        return 99
+    if last_d >= expected:
+        return 0
+    missed = 0
+    cur = last_d + dt.timedelta(days=1)
+    while cur <= expected:
+        if is_trading_day(cur, holidays):
+            missed += 1
+        cur += dt.timedelta(days=1)
+    return missed
+
+
+def is_tw_weekly_confirm_day(now_tw: dt.datetime, tw_holidays: set[dt.date]) -> bool:
+    """
+    True when today is the final Taiwan trading day of the ISO week (normally Friday,
+    or Thursday/Wednesday if Friday is a TW holiday) AND past TWSE market close (>=14:00 Taipei).
+    """
+    today = now_tw.date()
+    if not is_trading_day(today, tw_holidays):
+        return False
+    if now_tw.hour < 14:
+        return False
+    # Check if any later weekday in the same week (up to Friday) is a TW trading day
+    for delta in range(1, 5 - today.weekday()):
+        if is_trading_day(today + dt.timedelta(days=delta), tw_holidays):
+            return False
+    return True
+
+
+def evaluate_data_health(
+    data: dict[str, Any],
+    yahoo_ok: int,
+    yahoo_total: int,
+    twse_ok: bool,
+    taifex_ok: bool,
+    now_tw: dt.datetime,
+    tw_holidays: set[dt.date],
+    us_holidays: set[dt.date],
+) -> dict[str, Any]:
+    """
+    Holiday-aware Data Health & Circuit Breaker evaluator.
+    Prevents zombie/stale/zero-value silent failures (like stale quotes or broken scrapers)
+    without false-triggering during TW Lunar New Year or US market holidays.
+    """
+    idx_map = {i.get("symbol"): i for i in data.get("indices", [])}
+    twii = idx_map.get("^TWII") or {}
+    spx = idx_map.get("^GSPC") or {}
+    tnx = idx_map.get("^TNX") or {}
+
+    tw_expected = latest_expected_trading_day("TW", now_tw, tw_holidays)
+    us_expected = latest_expected_trading_day("US", now_tw, us_holidays)
+
+    tw_last = twii.get("lastDate") or (data.get("taiwan") or {}).get("date")
+    us_last = spx.get("lastDate")
+    chips_last = (data.get("taiwan") or {}).get("chipsDate") or (data.get("taiwan") or {}).get("date")
+
+    tw_missed = count_missed_trading_days(tw_last, tw_expected, tw_holidays)
+    us_missed = count_missed_trading_days(us_last, us_expected, us_holidays)
+    chips_missed = count_missed_trading_days(chips_last, tw_expected, tw_holidays)
+
+    issues: list[str] = []
+    severe = False
+
+    yahoo_ratio = (yahoo_ok / yahoo_total) if yahoo_total > 0 else 0.0
+    if yahoo_ratio < 0.5:
+        severe = True
+        issues.append(f"Yahoo 行情成功率過低（{yahoo_ok}/{yahoo_total}）")
+    elif yahoo_ok < yahoo_total:
+        issues.append(f"Yahoo 部分標的抓取失敗（{yahoo_ok}/{yahoo_total}）")
+
+    for sym_chk, obj_chk in (("^TWII", twii), ("^GSPC", spx), ("^TNX", tnx)):
+        if float(obj_chk.get("price") or 0) <= 0:
+            severe = True
+            issues.append(f"核心指標 {sym_chk} 報價異常（<= 0）")
+
+    if tw_missed >= 3:
+        severe = True
+        issues.append(f"台股報價已落後 {tw_missed} 個台灣交易日（最後日期 {tw_last or '未知'}，應有 {tw_expected.isoformat()}）")
+    elif tw_missed >= 1:
+        issues.append(f"台股報價延遲 {tw_missed} 個台灣交易日（最後 {tw_last or '--'}）")
+
+    if us_missed >= 3:
+        severe = True
+        issues.append(f"美股報價已落後 {us_missed} 個美國交易日（最後日期 {us_last or '未知'}，應有 {us_expected.isoformat()}）")
+    elif us_missed >= 1:
+        issues.append(f"美股報價延遲 {us_missed} 個美國交易日（最後 {us_last or '--'}）")
+
+    if chips_missed >= 3 and not twse_ok:
+        issues.append(f"TWSE 法人籌碼已落後 {chips_missed} 個台灣交易日（最後 {chips_last or '--'}）")
+    elif not twse_ok:
+        issues.append("TWSE 盤後籌碼暫用上期快取")
+    if not taifex_ok:
+        issues.append("TAIFEX 期貨未平倉暫用上期快取")
+
+    if severe:
+        status = "circuit_breaker"
+        label = "資料異常熔斷（已凍結買賣推播）"
+    elif issues:
+        status = "degraded"
+        label = "部分來源延遲（已啟動快取保護）"
+    else:
+        status = "healthy"
+        label = "資料正常（台／美假日校正）"
+
+    return {
+        "status": status,
+        "label": label,
+        "checkedAtTaipei": now_tw.strftime("%Y/%m/%d %H:%M 台北時間"),
+        "holidayAware": True,
+        "signalsFrozen": severe,
+        "tw": {
+            "lastDate": tw_last,
+            "expectedDate": tw_expected.isoformat(),
+            "missedTradingDays": tw_missed,
+            "isTodayHoliday": not is_trading_day(now_tw.date(), tw_holidays),
+        },
+        "us": {
+            "lastDate": us_last,
+            "expectedDate": us_expected.isoformat(),
+            "missedTradingDays": us_missed,
+            "isTodayHoliday": not is_trading_day(us_expected, us_holidays),
+        },
+        "chipsDate": chips_last,
+        "chipsMissedTradingDays": chips_missed,
+        "issues": issues,
+    }
+
+
 def fetch_google_news() -> tuple[list[dict[str, str]], list[dict[str, str]]]:
     """Return (dashboard_news, catalyst_scan_news)."""
     queries = [
@@ -415,14 +689,20 @@ def evaluate_stock_signals(data: dict[str, Any]) -> None:
         strat["signalTone"] = meta["tone"]
 
 
-def build_daily_signals(data: dict[str, Any]) -> dict[str, Any]:
+def build_daily_signals(
+    data: dict[str, Any],
+    prev_state: dict[str, Any] | None = None,
+    is_weekly_confirm: bool = False,
+) -> dict[str, Any]:
     """
-    Backtest-Calibrated V3 Core-Floor Market Signal Engine (20Y verified):
+    Backtest-Calibrated V3.1 Core-Floor Market Signal Engine (20Y verified):
       1. Eliminates permanent bull-market cash drag (Core-Floor 45%–100%, 85%–100% above MA240).
-      2. Eliminates single-day whipsaw noise via multi-timeframe trend structure (MA20/MA60/MA200/MA240).
+      2. Eliminates single-day whipsaw noise via multi-timeframe trend structure (MA20/MA60/MA200/MA240)
+         plus +/-1.0% annual-MA hysteresis buffer and weekly-close confirmation.
       3. Replaces era-biased fixed 10Y yield thresholds with relative 120-day MA rate-shock (bps).
-      4. Enforces weekly-confirmation discipline & contrarian panic floor (RSI <= 30).
+      4. Enforces contrarian panic floor (RSI <= 30) and holiday-aware data health circuit breaker.
     """
+    prev_state = prev_state or {}
     idx_map = {i.get("symbol"): i for i in data.get("indices", [])}
     twii = idx_map.get("^TWII") or {}
     sox = idx_map.get("^SOX") or {}
@@ -468,8 +748,17 @@ def build_daily_signals(data: dict[str, Any]) -> dict[str, Any]:
     usd_jpy = float(fx.get("USD_JPY") or 0)
 
     # --- 4-Dimension Sub-Scores (-2 to +2) ---
-    # 1) Taiwan Technicals (Trend-First: anchored on MA240 & MA60)
-    tw_above_240 = bool(tw_p and tw_ma240 and tw_p >= tw_ma240)
+    # 1) Taiwan Technicals (Trend-First with +/-1.0% MA240 Hysteresis Buffer)
+    prev_above_240 = prev_state.get("lastTwAboveMa240")
+    if tw_p and tw_ma240:
+        if prev_above_240 is True:
+            tw_above_240 = tw_p >= tw_ma240 * 0.99  # need >1% decisive break below MA240
+        elif prev_above_240 is False:
+            tw_above_240 = (tw_p >= tw_ma240 * 1.01) or (is_weekly_confirm and tw_p >= tw_ma240)
+        else:
+            tw_above_240 = tw_p >= tw_ma240
+    else:
+        tw_above_240 = True
     if tw_above_240 and tw_ma60 and tw_p >= tw_ma60:
         tech_score = 2
         tech_status = "年線季線之上・多頭格局"
@@ -744,14 +1033,16 @@ def build_daily_signals(data: dict[str, Any]) -> dict[str, Any]:
 
     return {
         "market": {
-            "modelVersion": "v3-core-floor",
+            "modelVersion": "v3.1-core-floor",
             "badge": mkt_badge,
             "tone": mkt_tone,
             "stance": mkt_stance,
             "twLine": tw_line,
             "usLine": us_line,
             "rawScore": raw_sum,
-            "disciplineNote": "V3 回測校準核心底倉制（20年夏普 0.60 勝大盤 0.51）：年線以上維持 85%–100% 核心滿倉，以每週五收盤確認破年線才降倉，避免單日雜訊雙巴；核心 ETF 定期定額不中斷。",
+            "twAboveMa240": tw_above_240,
+            "weeklyConfirmDay": is_weekly_confirm,
+            "disciplineNote": "V3.1 回測校準核心底倉制（含 ±1% 年線緩衝＋台美假日熔斷）：年線以上維持 85%–100% 核心滿倉，以每週最後交易日收盤確認破年線才降倉，避免週中雜訊雙巴；核心 ETF 定期定額不中斷。",
             "twSignal": {
                 "signalKey": tw_sig_key,
                 "signalScore": tw_meta["score"],
@@ -795,6 +1086,8 @@ def detect_alerts(
     prev_state: dict[str, Any],
     catalyst_news: list[dict[str, str]],
     now_tw: dt.datetime,
+    data_health: dict[str, Any] | None = None,
+    is_weekly_confirm: bool = False,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
     """
     Generate:
@@ -805,12 +1098,15 @@ def detect_alerts(
     today_iso = now_tw.strftime("%Y-%m-%d")
     time_label = now_tw.strftime("%m/%d %H:%M")
 
-    prev_mkt_sig = prev_state.get("lastMarketSignal")
+    prev_mkt_sig = prev_state.get("lastConfirmedMarketSignal") or prev_state.get("lastMarketSignal")
     prev_stock_sigs: dict[str, str] = prev_state.get("lastStockSignals") or {}
     prev_futures = prev_state.get("lastForeignFuturesNet")
     sent_keys: list[str] = list(prev_state.get("sentKeys") or [])
     sent_set = set(sent_keys)
     is_bootstrap = not bool(prev_stock_sigs)
+
+    health = data_health or data.get("dataHealth") or {}
+    signals_frozen = bool(health.get("signalsFrozen"))
 
     ui_alerts: list[dict[str, Any]] = []
     new_push: list[dict[str, Any]] = []
@@ -829,7 +1125,7 @@ def detect_alerts(
         item: dict[str, Any] = {
             "id": alert_id,
             "severity": severity,  # critical | high | info
-            "category": category,  # signal_flip | price_trigger | macro_alert | event_reminder | breaking_news
+            "category": category,  # data_health | signal_flip | price_trigger | macro_alert | event_reminder | breaking_news
             "categoryLabel": cat_label,
             "title": title,
             "detail": detail,
@@ -841,28 +1137,76 @@ def detect_alerts(
             item["link"] = link
         ui_alerts.append(item)
 
-        if push_worthy and (alert_id not in sent_set):
+        # Circuit breaker: freeze trading push alerts if quotes are stale/broken
+        effective_push = push_worthy
+        if signals_frozen and category in ("signal_flip", "price_trigger"):
+            effective_push = False
+
+        if effective_push and (alert_id not in sent_set):
             new_push.append(item)
             sent_keys.append(alert_id)
             sent_set.add(alert_id)
 
-    signals = data.get("dailySignals") or {}
-    mkt_sig_obj = (signals.get("market") or {}).get("twSignal") or {}
-    curr_mkt_sig = mkt_sig_obj.get("signalKey") or "hold_wait"
+    # 0. Data Health Circuit-Breaker Alert (holiday-aware)
+    if signals_frozen:
+        issue_txt = "；".join(health.get("issues") or ["核心行情資料過期或異常"])
+        emit(
+            f"{today_iso}:data_circuit_breaker",
+            "critical",
+            "data_health",
+            "資料異常熔斷",
+            "🚨 資料源過期或失敗，已自動凍結買賣推播",
+            f"偵測異常：{issue_txt}。（已排除台灣與美國休市日，避免假日誤判）",
+            push_worthy=True,
+        )
+    elif health.get("status") == "degraded" and health.get("issues"):
+        emit(
+            f"{today_iso}:data_degraded",
+            "info",
+            "data_health",
+            "資料部分延遲",
+            "部分行情來源暫用上期快取（已啟動防歸零保護）",
+            "；".join(health.get("issues") or []),
+            push_worthy=False,
+        )
 
-    # 1. Market rating transition or extreme state
+    signals = data.get("dailySignals") or {}
+    mkt_obj = signals.get("market") or {}
+    mkt_sig_obj = mkt_obj.get("twSignal") or {}
+    curr_mkt_sig = mkt_sig_obj.get("signalKey") or "hold_wait"
+    next_confirmed_mkt_sig = prev_mkt_sig or curr_mkt_sig
+
+    # 1. Market rating transition (Weekly-Close Confirmed vs Mid-Week Watch)
     if prev_mkt_sig and prev_mkt_sig != curr_mkt_sig:
         old_lbl = SIGNAL_META.get(prev_mkt_sig, {}).get("label", prev_mkt_sig)
         new_lbl = SIGNAL_META.get(curr_mkt_sig, {}).get("label", curr_mkt_sig)
-        sev = "critical" if curr_mkt_sig in ("strong_buy", "strong_sell") else "high"
-        emit(
-            f"{today_iso}:mkt_flip:{prev_mkt_sig}->{curr_mkt_sig}",
-            sev,
-            "signal_flip",
-            "大盤評級轉換",
-            f"台股大盤建議轉換：{old_lbl} → {new_lbl}",
-            (signals.get("market") or {}).get("stance", ""),
-        )
+        is_extreme = curr_mkt_sig in ("strong_buy", "strong_sell")
+        if is_weekly_confirm or is_extreme:
+            sev = "critical" if is_extreme else "high"
+            tag_lbl = "大盤評級轉換（週線確認）" if is_weekly_confirm else "大盤極端訊號警戒"
+            emit(
+                f"{today_iso}:mkt_flip:{prev_mkt_sig}->{curr_mkt_sig}",
+                sev,
+                "signal_flip",
+                tag_lbl,
+                f"台股大盤建議轉換：{old_lbl} → {new_lbl}（建議水位 {mkt_sig_obj.get('suggestedEquityPct', '--')}）",
+                mkt_obj.get("stance", ""),
+                push_worthy=True,
+            )
+            next_confirmed_mkt_sig = curr_mkt_sig
+        else:
+            # Mid-week non-extreme fluctuation: show on dashboard radar only, do not push-spam
+            emit(
+                f"{today_iso}:mkt_midweek:{prev_mkt_sig}->{curr_mkt_sig}",
+                "info",
+                "signal_flip",
+                "週中觀察（待週線確認）",
+                f"台股評級週中變動：{old_lbl} → {new_lbl}（尚未達週線確認日）",
+                f"依 V3.1 抗雙巴紀律，本週最後交易日收盤若維持「{new_lbl}」才觸發正式調倉推播。{mkt_obj.get('stance', '')}",
+                push_worthy=False,
+            )
+    elif is_weekly_confirm:
+        next_confirmed_mkt_sig = curr_mkt_sig
 
     # 2. TWII key level breakout/breakdown
     idx_map = {i.get("symbol"): i for i in data.get("indices", [])}
@@ -1102,9 +1446,11 @@ def detect_alerts(
     new_push.sort(key=lambda a: sev_rank.get(a["severity"], 9))
 
     next_state = {
-        "schemaVersion": 1,
+        "schemaVersion": 2,
         "lastRunAt": now_tw.isoformat(timespec="seconds"),
         "lastMarketSignal": curr_mkt_sig,
+        "lastConfirmedMarketSignal": next_confirmed_mkt_sig,
+        "lastTwAboveMa240": mkt_obj.get("twAboveMa240"),
         "lastForeignFuturesNet": f_fut,
         "lastStockSignals": next_stock_sigs,
         "sentKeys": sent_keys[-200:],
@@ -1123,6 +1469,21 @@ def main() -> None:
         else {}
     )
     now_tw = dt.datetime.now(TZ_TAIPEI)
+
+    # Load Taiwan & US market holiday calendars (include adjacent year around Jan/Dec boundary)
+    yr = now_tw.year
+    tw_years = [yr]
+    if now_tw.month == 1:
+        tw_years.append(yr - 1)
+    elif now_tw.month == 12:
+        tw_years.append(yr + 1)
+    tw_holidays: set[dt.date] = set()
+    for y_item in tw_years:
+        tw_holidays |= fetch_twse_holidays(y_item)
+    us_holidays: set[dt.date] = (
+        us_market_holidays(yr - 1) | us_market_holidays(yr) | us_market_holidays(yr + 1)
+    )
+    weekly_confirm = is_tw_weekly_confirm_day(now_tw, tw_holidays)
 
     yahoo_ok = 0
     yahoo_total = 0
@@ -1155,7 +1516,7 @@ def main() -> None:
             for field in (
                 "price", "change", "changePct", "weekPct",
                 "ma5", "ma20", "ma60", "ma120", "ma200", "ma240", "rsi14",
-                "high52w", "low52w", "sparkline",
+                "high52w", "low52w", "sparkline", "lastDate",
             ):
                 if res.get(field) is not None:
                     idx_obj[field] = res[field]
@@ -1176,7 +1537,7 @@ def main() -> None:
             yahoo_ok += 1
             for field in (
                 "price", "prevClose", "change", "changePct", "momPct",
-                "ma5", "ma20", "ma60", "rsi14", "high52w", "low52w", "sparkline",
+                "ma5", "ma20", "ma60", "rsi14", "high52w", "low52w", "sparkline", "lastDate",
             ):
                 if res.get(field) is not None:
                     stk[field] = res[field]
@@ -1187,6 +1548,7 @@ def main() -> None:
     if twse_res:
         if "date" in twse_res:
             data["taiwan"]["date"] = twse_res["date"]
+            data["taiwan"]["chipsDate"] = twse_res["date"]
         if "volumeBillion" in twse_res:
             data["taiwan"]["volumeBillion"] = twse_res["volumeBillion"]
         for k in (
@@ -1210,13 +1572,33 @@ def main() -> None:
     if news_items:
         data["news"] = news_items
 
-    # 7. Evaluate 7-tier dynamic stock signals & market signals
-    evaluate_stock_signals(data)
-    data["dailySignals"] = build_daily_signals(data)
+    # 7. Holiday-aware Data Health & Circuit Breaker check
+    data_health = evaluate_data_health(
+        data=data,
+        yahoo_ok=yahoo_ok,
+        yahoo_total=yahoo_total,
+        twse_ok=bool(twse_res),
+        taifex_ok=(tx_net is not None),
+        now_tw=now_tw,
+        tw_holidays=tw_holidays,
+        us_holidays=us_holidays,
+    )
+    data["dataHealth"] = data_health
 
-    # 8. Detect event-driven alerts & deduplicate against alert_state.json
+    # 8. Evaluate 7-tier dynamic stock signals & V3.1 market signals
+    evaluate_stock_signals(data)
+    data["dailySignals"] = build_daily_signals(
+        data, prev_state=prev_state, is_weekly_confirm=weekly_confirm
+    )
+
+    # 9. Detect event-driven alerts (respecting circuit breaker & weekly confirmation)
     ui_alerts, new_push_alerts, next_state = detect_alerts(
-        data, prev_state, catalyst_news or data.get("news", []), now_tw
+        data,
+        prev_state,
+        catalyst_news or data.get("news", []),
+        now_tw,
+        data_health=data_health,
+        is_weekly_confirm=weekly_confirm,
     )
     data["alerts"] = ui_alerts
 
@@ -1243,6 +1625,7 @@ def main() -> None:
         json.dumps(
             {
                 "generatedAtTaipei": data.get("updatedAtTaipei"),
+                "dataHealth": data_health,
                 "marketSignal": (data.get("dailySignals") or {}).get("market", {}).get("twSignal", {}),
                 "alerts": new_push_alerts,
                 "boardPreview": ui_alerts[:5],
@@ -1254,6 +1637,8 @@ def main() -> None:
     )
     print(
         f"Done. Source status: {data['sourceStatus']} | "
+        f"Health: {data_health['status']} (TW missed={data_health['tw']['missedTradingDays']}d, "
+        f"US missed={data_health['us']['missedTradingDays']}d, weeklyConfirm={weekly_confirm}) | "
         f"UI alerts: {len(ui_alerts)} | New push alerts: {len(new_push_alerts)}"
     )
 
