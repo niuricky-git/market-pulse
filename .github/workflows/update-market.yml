@@ -4,10 +4,15 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
   schedule:
-    # Mon-Fri 14:40 Taipei Time (06:40 UTC) — after TWSE/TAIFEX close & chips release
-    - cron: '40 6 * * 1-5'
-    # Tue-Sat 06:30 Taipei Time (Mon-Fri 22:30 UTC) — after US market close
+    # Mon-Fri 15:25 Taipei Time (07:25 UTC) — after TWSE BFI82U & TAIFEX futures release
+    - cron: '25 7 * * 1-5'
+    # Mon-Fri 21:15 Taipei Time (13:15 UTC) — after TWSE MI_MARGN margin balance release
+    - cron: '15 13 * * 1-5'
+    # Tue-Sat 06:30 Taipei Time (Mon-Fri 22:30 UTC) — after US market close (Sat AM completes weekly confirm)
     - cron: '30 22 * * 1-5'
   workflow_dispatch:
     inputs:
@@ -17,35 +22,36 @@ on:
         default: false
         type: boolean
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
+permissions: {}
 
 concurrency:
-  group: pages-deploy
-  cancel-in-progress: false
+  group: pages-deploy-${{ github.event_name == 'pull_request' && github.head_ref || 'main' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   update-data:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          fetch-depth: 1
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
-      - name: Fetch latest market data & evaluate signals
+      - name: Fetch latest market data & evaluate V3.2 signals
         run: python3 scripts/fetch_market_data.py
 
-      - name: Dispatch proactive alerts (Gmail & ntfy)
+      - name: Dispatch proactive alerts (Gmail & ntfy, atomic ack)
+        continue-on-error: true
         env:
+          MARKET_PULSE_URL: ${{ vars.MARKET_PULSE_URL || 'https://niuricky-git.github.io/market-pulse/' }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           ALERT_TO_EMAIL: ${{ secrets.ALERT_TO_EMAIL }}
@@ -59,50 +65,90 @@ jobs:
             python3 scripts/send_alerts.py
           fi
 
-      - name: Commit updated market data & alert state
+      - name: Commit & push updated market data and alert state (rebase-safe)
         run: |
           git config user.name "market-pulse-bot"
           git config user.email "market-pulse-bot@users.noreply.github.com"
           git add data/market_data.json data/alert_state.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(data): auto-update market quotes, signals & alerts"
-            git push
-          else
+          if git diff --cached --quiet; then
             echo "No market data changes to commit."
+            exit 0
           fi
+          git commit -m "chore(data): auto-update market quotes, signals & alerts"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push attempt ${attempt} rejected; rebasing onto latest origin/main..."
+            git fetch origin main --depth=5
+            git rebase origin/main
+          done
+          echo "::error::Failed to push market data after 3 rebase attempts."
+          exit 1
 
   build-pages:
     needs: [update-data]
     if: always() && (needs.update-data.result == 'success' || needs.update-data.result == 'skipped')
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
     steps:
-      - name: Checkout latest main
-        uses: actions/checkout@v4
+      - name: Checkout target commit
+        uses: actions/checkout@v7
         with:
-          ref: main
+          ref: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'main' || '' }}
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Validate scripts, JSON artifacts & frontend syntax
+        run: |
+          python3 -m py_compile scripts/fetch_market_data.py scripts/send_alerts.py scripts/weekly_review.py
+          python3 -m unittest discover -s tests -v
+          python3 -c "import json; json.load(open('data/market_data.json')); json.load(open('data/vault.enc.json')); json.load(open('data/alert_state.json'))"
+          node --check assets/app.js
+          node --check scripts/encrypt_vault.mjs
 
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v6
 
-      - name: Prepare public static bundle
+      - name: Prepare public static bundle (with cache-busting)
+        if: github.event_name != 'pull_request'
         run: |
           mkdir -p _site
           cp index.html manifest.json icon.svg .nojekyll _site/
           cp -r assets data _site/
+          SHORT_SHA="${GITHUB_SHA:0:8}"
+          python3 -c "
+          import pathlib
+          p = pathlib.Path('_site/index.html')
+          txt = p.read_text(encoding='utf-8')
+          txt = txt.replace('href=\"assets/style.css\"', 'href=\"assets/style.css?v=${SHORT_SHA}\"')
+          txt = txt.replace('src=\"assets/app.js\"', 'src=\"assets/app.js?v=${SHORT_SHA}\"')
+          p.write_text(txt, encoding='utf-8')
+          "
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
         with:
           path: '_site'
 
   deploy-pages:
     needs: [build-pages]
-    if: always() && needs.build-pages.result == 'success'
+    if: always() && needs.build-pages.result == 'success' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

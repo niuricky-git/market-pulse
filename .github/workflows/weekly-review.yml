@@ -1,0 +1,54 @@
+name: Weekly System & Strategy Review
+
+on:
+  schedule:
+    # Every Saturday 09:00 Taipei Time (01:00 UTC) — after Fri TW+US closes & Sat 06:30 weekly confirm
+    - cron: '0 1 * * 6'
+  workflow_dispatch:
+    inputs:
+      send_notification:
+        description: '將每週審查報告推送至已設定的 Gmail / ntfy'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  weekly-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Verify unit tests, scripts & static assets
+        run: |
+          python3 -m py_compile scripts/fetch_market_data.py scripts/send_alerts.py scripts/weekly_review.py
+          python3 -m unittest discover -s tests -v
+          node --check assets/app.js
+          node --check scripts/encrypt_vault.mjs
+
+      - name: Run Weekly Strict Review & Dispatch Digest
+        env:
+          REPO_VISIBILITY: ${{ github.event.repository.visibility }}
+          MARKET_PULSE_URL: ${{ vars.MARKET_PULSE_URL || 'https://niuricky-git.github.io/market-pulse/' }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          ALERT_TO_EMAIL: ${{ secrets.ALERT_TO_EMAIL }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_SERVER: ${{ secrets.NTFY_SERVER }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.send_notification }}" = "false" ]; then
+            python3 scripts/weekly_review.py --summary-out "$GITHUB_STEP_SUMMARY"
+          else
+            python3 scripts/weekly_review.py --summary-out "$GITHUB_STEP_SUMMARY" --notify
+          fi

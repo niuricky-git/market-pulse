@@ -442,7 +442,9 @@
           "below": 260,
           "belowMsg": "回測 $260 關鍵支撐下緣，估值極具吸引力！",
           "above": 310,
-          "aboveMsg": "反彈站上 $310 目標區，開啟分批換股／調節窗口！"
+          "aboveMsg": "反彈站上 $310 目標區，開啟分批換股／調節窗口！",
+          "belowSignal": "buy",
+          "aboveSignal": "trim_bounce"
         },
         "newsKeywords": [
           "Alphabet",
@@ -519,7 +521,9 @@
           "below": 3500,
           "belowMsg": "回測 3,500 整數大支撐，進入分批買進區！",
           "above": 4050,
-          "aboveMsg": "有效站上 4,050 頸線，確認波段轉強突破！"
+          "aboveMsg": "有效站上 4,050 頸線，確認波段轉強突破！",
+          "belowSignal": "buy",
+          "aboveSignal": "buy"
         },
         "newsKeywords": [
           "聯發科",
@@ -595,7 +599,10 @@
           "below": 12.6,
           "belowMsg": "回測 12.60 強力支撐區，觸發「強烈買進」機會！",
           "above": 15.0,
-          "aboveMsg": "站上 15.0 強勢修復，留意是否轉為續抱不追價"
+          "aboveMsg": "站上 15.0 強勢修復，留意是否轉為續抱不追價",
+          "belowSignal": "strong_buy",
+          "aboveSignal": "hold_bull",
+          "aboveRequireRsi": 68.0
         },
         "newsKeywords": [
           "009816",
@@ -670,7 +677,9 @@
           "below": 680,
           "belowMsg": "跌破 680 短線支撐，檢視籌碼停損是否出清",
           "above": 900,
-          "aboveMsg": "反彈站回 900 月線之上，進入分批降波動窗口！"
+          "aboveMsg": "反彈站回 900 月線之上，進入分批降波動窗口！",
+          "aboveSignal": "trim_bounce",
+          "belowSignal": null
         },
         "newsKeywords": [
           "台燿",
@@ -746,7 +755,9 @@
           "below": 300,
           "belowMsg": "跌破 300 恐慌前低，啟動風險檢視",
           "above": 410,
-          "aboveMsg": "反彈站上 410 修復月線，開啟分批減碼降波動窗口！"
+          "aboveMsg": "反彈站上 410 修復月線，開啟分批減碼降波動窗口！",
+          "aboveSignal": "trim_bounce",
+          "belowSignal": null
         },
         "newsKeywords": [
           "國巨",
@@ -822,7 +833,9 @@
           "below": 52.0,
           "belowMsg": "跌破 52 元 52 週低點，檢視基本面變化",
           "above": 60.0,
-          "aboveMsg": "站上 60 元壓力區，可評估逢高轉換核心部位"
+          "aboveMsg": "站上 60 元壓力區，可評估逢高轉換核心部位",
+          "aboveSignal": "trim_bounce",
+          "belowSignal": null
         },
         "newsKeywords": [
           "和潤",
@@ -897,7 +910,9 @@
           "below": 10.2,
           "belowMsg": "回測 10.2 前低支撐，留意營建族群賣壓",
           "above": 12.2,
-          "aboveMsg": "反彈突破 12.2 月線上緣，進入分批減碼落袋區！"
+          "aboveMsg": "反彈突破 12.2 月線上緣，進入分批減碼落袋區！",
+          "aboveSignal": "sell",
+          "belowSignal": null
         },
         "newsKeywords": [
           "新美齊",
@@ -973,7 +988,9 @@
           "below": 24.0,
           "belowMsg": "跌破 24.0 破底升級強烈賣出警示！",
           "above": 27.0,
-          "aboveMsg": "反彈站回 27.0 月線反壓，優先執行減碼換股！"
+          "aboveMsg": "反彈站回 27.0 月線反壓，優先執行減碼換股！",
+          "aboveSignal": "strong_sell",
+          "belowSignal": "strong_sell"
         },
         "newsKeywords": [
           "潤泰新",
@@ -1049,7 +1066,9 @@
           "below": 11.5,
           "belowMsg": "跌破 11.5 創 52 週新低，弱勢格局未改",
           "above": 12.8,
-          "aboveMsg": "反彈觸及 12.8 月線上緣，執行優先出清！"
+          "aboveMsg": "反彈觸及 12.8 月線上緣，執行優先出清！",
+          "aboveSignal": "strong_sell",
+          "belowSignal": null
         },
         "newsKeywords": [
           "全坤建",
@@ -1124,7 +1143,9 @@
           "below": 0.42,
           "belowMsg": "跌破 HK$0.42 創低，維持留待抵稅策略勿慌賣",
           "above": 0.62,
-          "aboveMsg": "反彈突破 HK$0.62，可檢視是否配合年度海外節稅同步處分"
+          "aboveMsg": "反彈突破 HK$0.62，可檢視是否配合年度海外節稅同步處分",
+          "aboveSignal": "tax_sell",
+          "belowSignal": "tax_sell"
         },
         "newsKeywords": [
           "協鑫科技",
@@ -1200,7 +1221,9 @@
           "below": 0.32,
           "belowMsg": "跌破 HK$0.32 低流動性提醒",
           "above": 0.55,
-          "aboveMsg": "異常急拉至 HK$0.55，可考慮趁流動性順手清理"
+          "aboveMsg": "異常急拉至 HK$0.55，可考慮趁流動性順手清理",
+          "aboveSignal": "tax_sell",
+          "belowSignal": "tax_sell"
         },
         "newsKeywords": [
           "時代數字",
@@ -1275,7 +1298,9 @@
           "below": 7.6,
           "belowMsg": "跌破 7.6 創 52 週新低，維持清理方針",
           "above": 8.6,
-          "aboveMsg": "反彈達 8.6 壓力區，趁紅盤打包出清！"
+          "aboveMsg": "反彈達 8.6 壓力區，趁紅盤打包出清！",
+          "aboveSignal": "strong_sell",
+          "belowSignal": null
         },
         "newsKeywords": [
           "上曜",
@@ -1350,7 +1375,9 @@
           "below": 28.5,
           "belowMsg": "跌破 28.5 創 52 週新低，留意流動性風險",
           "above": 32.0,
-          "aboveMsg": "反彈達 32.0 附近，把握紅盤出清窗口！"
+          "aboveMsg": "反彈達 32.0 附近，把握紅盤出清窗口！",
+          "aboveSignal": "strong_sell",
+          "belowSignal": null
         },
         "newsKeywords": [
           "欣巴巴",
@@ -1425,7 +1452,9 @@
           "below": 16.5,
           "belowMsg": "跌破 16.5 創 52 週新低，鋼市景氣未見翻轉",
           "above": 18.0,
-          "aboveMsg": "反彈接近 18.0 月線壓力，執行出清換核心！"
+          "aboveMsg": "反彈接近 18.0 月線壓力，執行出清換核心！",
+          "aboveSignal": "strong_sell",
+          "belowSignal": null
         },
         "newsKeywords": [
           "中鋼",
@@ -1500,7 +1529,10 @@
           "below": 750,
           "belowMsg": "回測 $750 關鍵支撐，觸發「強烈買進」累積點！",
           "above": 860,
-          "aboveMsg": "強勢站上 $860 接近前高，轉為續抱觀察"
+          "aboveMsg": "強勢站上 $860 接近前高，轉為續抱觀察",
+          "belowSignal": "strong_buy",
+          "aboveSignal": "hold_bull",
+          "aboveRequireRsi": 68.0
         },
         "newsKeywords": [
           "S&P 500",
@@ -1576,7 +1608,10 @@
           "below": 250,
           "belowMsg": "回測 $250 恐慌支撐帶，升級「強烈買進」！",
           "above": 305,
-          "aboveMsg": "突破 $305 逼近 52 週高點，轉為續抱不追高"
+          "aboveMsg": "突破 $305 逼近 52 週高點，轉為續抱不追高",
+          "belowSignal": "strong_buy",
+          "aboveSignal": "hold_bull",
+          "aboveRequireRsi": 68.0
         },
         "newsKeywords": [
           "那斯達克",
@@ -1652,7 +1687,9 @@
           "below": 32.0,
           "belowMsg": "跌破 $32 前低支撐，留意記憶體報價風向",
           "above": 45.0,
-          "aboveMsg": "反彈突破 $45，可評估逢高調節降低循環波動！"
+          "aboveMsg": "反彈突破 $45，可評估逢高調節降低循環波動！",
+          "aboveSignal": "trim_bounce",
+          "belowSignal": null
         },
         "newsKeywords": [
           "美光",
@@ -1730,7 +1767,9 @@
           "below": 70.0,
           "belowMsg": "回測 $70 季線下方支撐，留意成交量動向",
           "above": 90.0,
-          "aboveMsg": "逼近 $90 前高區間，可評估逢高獲利了結"
+          "aboveMsg": "逼近 $90 前高區間，可評估逢高獲利了結",
+          "aboveSignal": "trim_bounce",
+          "belowSignal": null
         },
         "newsKeywords": [
           "盈透",
@@ -1806,7 +1845,9 @@
           "below": 8.8,
           "belowMsg": "跌破 $8.8 耗損加速警報，嚴禁攤平！",
           "above": 11.8,
-          "aboveMsg": "急彈站上 $11.8！立刻把握反彈窗口分批出清降槓桿！"
+          "aboveMsg": "急彈站上 $11.8！立刻把握反彈窗口分批出清降槓桿！",
+          "aboveSignal": "strong_sell",
+          "belowSignal": "strong_sell"
         },
         "newsKeywords": [
           "美光",
@@ -1882,7 +1923,9 @@
           "below": 5.2,
           "belowMsg": "逼近 52 週新低 $4.77，極端耗損風險警戒！",
           "above": 7.4,
-          "aboveMsg": "急彈站上 $7.4！把握反彈窗口立刻降倉止血！"
+          "aboveMsg": "急彈站上 $7.4！把握反彈窗口立刻降倉止血！",
+          "aboveSignal": "strong_sell",
+          "belowSignal": "strong_sell"
         },
         "newsKeywords": [
           "Lumentum",
@@ -1959,7 +2002,9 @@
           "below": 6.8,
           "belowMsg": "跌破 $6.8 短線支撐，維持出清方向",
           "above": 7.9,
-          "aboveMsg": "反彈站上 $7.9 月線之上，優先出清簡化倉位！"
+          "aboveMsg": "反彈站上 $7.9 月線之上，優先出清簡化倉位！",
+          "aboveSignal": "strong_sell",
+          "belowSignal": null
         },
         "newsKeywords": [
           "Nokia",

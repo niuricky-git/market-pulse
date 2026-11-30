@@ -75,31 +75,40 @@ async function decryptVault(vaultObj, pin) {
 
 async function main() {
   const [cmd, arg1, arg2, arg3] = process.argv.slice(2);
+  const envPass = process.env.VAULT_PASSPHRASE || process.env.VAULT_PIN || '';
   if (cmd === 'encrypt') {
-    if (!arg1 || !arg2 || !arg3) {
-      console.error('Usage: node scripts/encrypt_vault.mjs encrypt <plain.json> <out.enc.json> <pin>');
+    const pin = arg3 || envPass;
+    if (!arg1 || !arg2 || !pin) {
+      console.error('Usage: VAULT_PASSPHRASE=... node scripts/encrypt_vault.mjs encrypt <plain.json> <out.enc.json>');
       process.exit(1);
+    }
+    if (arg3) {
+      console.warn('WARN: Passing passphrase via CLI argument exposes it to ps/shell history; prefer VAULT_PASSPHRASE env var.');
     }
     const raw = fs.readFileSync(arg1, 'utf8');
     // Validate JSON before encrypting
     const parsed = JSON.parse(raw);
-    const encObj = await encryptVault(JSON.stringify(parsed), arg3);
+    const encObj = await encryptVault(JSON.stringify(parsed), pin);
     fs.writeFileSync(arg2, JSON.stringify(encObj, null, 2) + '\n', 'utf8');
 
     // Immediate round-trip decryption verification
-    const checkStr = await decryptVault(encObj, arg3);
+    const checkStr = await decryptVault(encObj, pin);
     const checkObj = JSON.parse(checkStr);
     if (!checkObj || !Array.isArray(checkObj.holdings)) {
       throw new Error('Round-trip verification failed: holdings array missing');
     }
     console.log(`OK: Encrypted ${checkObj.holdings.length} holdings -> ${arg2} (verified round-trip AES-256-GCM).`);
   } else if (cmd === 'verify') {
-    if (!arg1 || !arg2) {
-      console.error('Usage: node scripts/encrypt_vault.mjs verify <in.enc.json> <pin>');
+    const pin = arg2 || envPass;
+    if (!arg1 || !pin) {
+      console.error('Usage: VAULT_PASSPHRASE=... node scripts/encrypt_vault.mjs verify <in.enc.json>');
       process.exit(1);
     }
+    if (arg2) {
+      console.warn('WARN: Passing passphrase via CLI argument exposes it to ps/shell history; prefer VAULT_PASSPHRASE env var.');
+    }
     const encObj = JSON.parse(fs.readFileSync(arg1, 'utf8'));
-    const plain = await decryptVault(encObj, arg2);
+    const plain = await decryptVault(encObj, pin);
     const parsed = JSON.parse(plain);
     console.log(`OK: Verified ${arg1} -> schema v${parsed.schemaVersion}, ${parsed.holdings?.length ?? 0} holdings, ${parsed.bonds?.length ?? 0} bonds.`);
   } else {
