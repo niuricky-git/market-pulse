@@ -1,10 +1,14 @@
 {
-  "schemaVersion": 2,
-  "lastRunAt": "2026-11-30T14:09:16+08:00",
+  "schemaVersion": 3,
+  "lastRunAt": "2026-11-30T15:30:26+08:00",
   "lastMarketSignal": "hold_wait",
   "lastConfirmedMarketSignal": "hold_wait",
+  "lastUsMarketSignal": "sell",
+  "lastConfirmedUsMarketSignal": "sell",
   "lastTwAboveMa240": true,
+  "lastTwiiPrice": 41119.55,
   "lastForeignFuturesNet": -107503,
+  "lastForeignFuturesDate": "2026-11-27",
   "lastStockSignals": {
     "GOOG": "hold_bull",
     "2454.TW": "hold_bull",
@@ -28,6 +32,29 @@
     "LITX": "strong_sell",
     "NOK": "sell"
   },
+  "lastStockPrices": {
+    "GOOG": 272.44,
+    "2454.TW": 3995.0,
+    "009816.TW": 14.21,
+    "6274.TWO": 800.0,
+    "2327.TW": 373.0,
+    "6592.TW": 54.0,
+    "2442.TW": 11.25,
+    "9945.TW": 25.7,
+    "2509.TW": 12.15,
+    "3800.HK": 0.52,
+    "0451.HK": 0.385,
+    "1316.TW": 8.15,
+    "9906.TW": 29.7,
+    "2002.TW": 18.45,
+    "CSPX.L": 786.42,
+    "QQQM": 268.05,
+    "DRAM": 37.57,
+    "IBKR": 78.23,
+    "MUU": 10.82,
+    "LITX": 6.88,
+    "NOK": 7.58
+  },
   "sentKeys": [
     "2026-11-30:sharp_move:3800.HK:up",
     "2026-11-30:extreme_sig:MUU:strong_sell",
@@ -49,5 +76,34 @@
     "2026-11-30:sig_flip:2002.TW:sell->strong_sell",
     "2026-11-30:price_above:2002.TW:18.0",
     "news:5cc1d7751b"
-  ]
+  ],
+  "alertCooldowns": {},
+  "twHolidaysCache": {
+    "2026": [
+      "2026-01-01",
+      "2026-02-12",
+      "2026-02-13",
+      "2026-02-15",
+      "2026-02-16",
+      "2026-02-17",
+      "2026-02-18",
+      "2026-02-19",
+      "2026-02-20",
+      "2026-02-27",
+      "2026-02-28",
+      "2026-04-03",
+      "2026-04-04",
+      "2026-04-05",
+      "2026-04-06",
+      "2026-05-01",
+      "2026-06-19",
+      "2026-09-25",
+      "2026-09-28",
+      "2026-10-09",
+      "2026-10-10",
+      "2026-10-25",
+      "2026-10-26",
+      "2026-12-25"
+    ]
+  }
 }
