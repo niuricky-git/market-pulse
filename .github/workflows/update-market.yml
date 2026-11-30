@@ -51,6 +51,7 @@ jobs:
       - name: Dispatch proactive alerts (Gmail & ntfy, atomic ack)
         continue-on-error: true
         env:
+          MARKET_PULSE_URL: ${{ vars.MARKET_PULSE_URL || 'https://niuricky-git.github.io/market-pulse/' }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           ALERT_TO_EMAIL: ${{ secrets.ALERT_TO_EMAIL }}
@@ -105,7 +106,7 @@ jobs:
 
       - name: Validate scripts, JSON artifacts & frontend syntax
         run: |
-          python3 -m py_compile scripts/fetch_market_data.py scripts/send_alerts.py
+          python3 -m py_compile scripts/fetch_market_data.py scripts/send_alerts.py scripts/weekly_review.py
           python3 -m unittest discover -s tests -v
           python3 -c "import json; json.load(open('data/market_data.json')); json.load(open('data/vault.enc.json')); json.load(open('data/alert_state.json'))"
           node --check assets/app.js

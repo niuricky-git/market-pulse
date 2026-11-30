@@ -443,5 +443,51 @@ class TestMarketPulseV32(unittest.TestCase):
         self.assertFalse(any(a.get("symbol") == "MUU" for a in new_push))
 
 
+class TestWeeklyReview(unittest.TestCase):
+    def test_weekly_review_catches_rot_drift_missing_secret_and_plaintext_leak(self) -> None:
+        import weekly_review as wr  # noqa: E402
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / "data").mkdir()
+            d = _make_base_data()
+            d["updatedAt"] = "2026-12-05T06:30:00+08:00"
+            d["updatedAtTaipei"] = "2026/12/05 06:30 台北時間"
+            d["dataHealth"] = {"status": "healthy", "issues": [], "staleStocks": [], "anomalyStocks": []}
+            d["sourceStatus"] = {"yahoo": "ok (30/30)", "twse": "ok", "taifex": "ok", "news": "ok (8)"}
+            # Inject stale commentary (>14d old date & drifted MA240) and drifted stock trigger (>+15%)
+            d["taiwan"]["chips"]["techSummary"] = "自 11/10 反彈重返年線（約 38,000）附近"
+            d["stocks"][0]["price"] = 15.0  # >15% above alertTriggers.above (11.8)
+            d["dailySignals"] = fmd.build_daily_signals(d, prev_state={}, is_weekly_confirm=True)
+            (root / "data" / "market_data.json").write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+            (root / "data" / "alert_state.json").write_text(
+                json.dumps({"schemaVersion": 3, "alertCooldowns": {}}), encoding="utf-8"
+            )
+            (root / "data" / "vault.enc.json").write_text(
+                json.dumps({"v": 1, "cipher": "AES-256-GCM", "iterations": 200000, "salt": "a", "iv": "b", "ct": "c"}),
+                encoding="utf-8",
+            )
+            (root / "index.html").write_text("<html><body>6 位數 PIN & GSU</body></html>", encoding="utf-8")
+            (root / "vault.plain.json").write_text("{}", encoding="utf-8")
+
+            now_sat = dt.datetime(2026, 12, 5, 9, 0, tzinfo=fmd.TZ_TAIPEI)
+            res = wr.run_audit(
+                root=root,
+                now_tw=now_sat,
+                env={"GMAIL_USER": "test@example.com", "NTFY_TOPIC": "demo", "REPO_VISIBILITY": "PUBLIC"},
+            )
+            titles = [f["title"] for f in res["findings"]]
+            self.assertGreaterEqual(res["snapshot"]["counts"]["P0"], 2)  # plaintext file + public PII
+            self.assertTrue(any("GMAIL_APP_PASSWORD" in t for t in titles))
+            self.assertTrue(any("未來 30 天內已無任何排定市場事件" in t for t in titles))
+            self.assertTrue(any("人工靜態評論已過時" in t for t in titles))
+            self.assertTrue(any("觸發價已顯著偏離" in t for t in titles))
+
+            safe_md = wr.render_markdown_report(res, sanitized=True)
+            full_md = wr.render_markdown_report(res, sanitized=False)
+            self.assertNotIn("個股行動佇列覆核", safe_md)
+            self.assertIn("個股行動佇列覆核", full_md)
+
+
 if __name__ == "__main__":
     unittest.main()
