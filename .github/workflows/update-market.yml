@@ -8,12 +8,12 @@ on:
     branches:
       - main
   schedule:
-    # Mon-Fri 15:25 Taipei Time (07:25 UTC) — after TWSE BFI82U & TAIFEX futures release
-    - cron: '25 7 * * 1-5'
-    # Mon-Fri 21:15 Taipei Time (13:15 UTC) — after TWSE MI_MARGN margin balance release
-    - cron: '15 13 * * 1-5'
-    # Tue-Sat 06:30 Taipei Time (Mon-Fri 22:30 UTC) — after US market close (Sat AM completes weekly confirm)
-    - cron: '30 22 * * 1-5'
+    # Mon-Fri 15:27 Taipei Time (07:27 UTC) — off-peak minute after TWSE BFI82U & TAIFEX futures release
+    - cron: '27 7 * * 1-5'
+    # Mon-Fri 21:17 Taipei Time (13:17 UTC) — off-peak minute after TWSE MI_MARGN margin balance release
+    - cron: '17 13 * * 1-5'
+    # Tue-Sat 06:37 Taipei Time (Mon-Fri 22:37 UTC) — off-peak minute after US market close (Sat AM completes weekly confirm)
+    - cron: '37 22 * * 1-5'
   workflow_dispatch:
     inputs:
       send_test_alert:
