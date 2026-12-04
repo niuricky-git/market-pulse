@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "lastRunAt": "2026-12-05T00:15:03+08:00",
+  "lastRunAt": "2026-12-05T05:30:34+08:00",
   "lastMarketSignal": "hold_wait",
   "lastConfirmedMarketSignal": "hold_bull",
   "lastUsMarketSignal": "sell",
@@ -33,7 +33,7 @@
     "NOK": "strong_sell"
   },
   "lastStockPrices": {
-    "GOOG": 284.28,
+    "GOOG": 281.75,
     "2454.TW": 3850.0,
     "009816.TW": 14.15,
     "6274.TWO": 828.0,
@@ -47,12 +47,12 @@
     "1316.TW": 8.54,
     "9906.TW": 30.2,
     "2002.TW": 17.4,
-    "CSPX.L": 790.5,
-    "QQQM": 270.6,
-    "DRAM": 42.14,
-    "IBKR": 75.87,
-    "MUU": 13.26,
-    "LITX": 8.61,
+    "CSPX.L": 791.26,
+    "QQQM": 269.52,
+    "DRAM": 42.23,
+    "IBKR": 75.04,
+    "MUU": 13.49,
+    "LITX": 8.54,
     "NOK": 7.92
   },
   "sentKeys": [
@@ -122,7 +122,8 @@
     "news:8888518c68",
     "news:b6f0b06b4d",
     "news:5ce4da2f3c",
-    "news:91d3442621"
+    "news:91d3442621",
+    "news:aab8534e8a"
   ],
   "alertCooldowns": {
     "sig_flip:2454.TW:hold_bull->buy": "2026-12-01",
