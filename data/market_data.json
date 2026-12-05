@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05T05:30:34+08:00",
-  "updatedAtTaipei": "2026/12/05 05:30 台北時間",
+  "updatedAt": "2026-12-05T11:46:52+08:00",
+  "updatedAtTaipei": "2026/12/05 11:46 台北時間",
   "sourceStatus": {
     "yahoo": "ok (30/30)",
     "twse": "ok",
-    "taifex": "ok",
+    "taifex": "fallback",
     "news": "ok (8)"
   },
   "fx": {
@@ -14,7 +14,7 @@
     "USD_TWD_pct": 0.23,
     "HKD_TWD": 4.223,
     "HKD_TWD_pct": 0.38,
-    "USD_JPY": 160.68
+    "USD_JPY": 160.71
   },
   "indices": [
     {
@@ -327,60 +327,60 @@
   ],
   "news": [
     {
-      "title": "川普、魏哲家、黃仁勳同台在即？台積電美國擴廠動土，黃仁勳現身與否成最大看點｜豐雲學堂2026 年 12 月",
-      "source": "永豐金證券",
-      "published": "12/04 19:37",
-      "tag": "台股",
-      "link": "https://news.google.com/rss/articles/CBMijgRBVV95cUxPekNVMWFpZGVfY3N1dmwweW5GZmxZQW9nMnBoZEFMTkRmaDd6RXRSWlVabko5NkRxVkpiT0FhWmNBSUNHWHJva0hybFFQdHppdGFzcmo4dHcxa1I1QU1ickptS1lDbXRSOUFWQzFtUkRTa0VwVTV4ZVBvZzJGOXZrTkNBNFlOODQ1eDcxTVVvQ1VNcDdGUjlyRkxoRkpxaHNPX2ZyMThVTXVkOHNrN1ZKNzM5V0tqRXQ2UWt1Qy1JTXMzUVpnS0pMakZRaEZORGJUYlpkc0FJMEJTN2Q1US1Jcy1fYkhRM0pjNmY2TkZoRktlZ2xoZlpuOUsyazNnM3lkaHFTNEpDOVRqQUlXYVcyUVJHaEk4NHlUb1lOdm85ODRfZjlVNWJMWlZRRU83YjlWNUtLeWFSV1dFNGtDU3Z2UmFxUDdQLVQtS2tocDlvRC1MRDJUV3Q1NW1vT2l6SGJreE1uYlNfVkl3YlQyR29OVGhhT2FtN3BxS1JJQjhKelk1MlRrQ2pNUHVwWGE1cXZiNjJoZlVPS0t3YXB6NGtVcGlsVVhLcXNFVW5Pak14MnpTSHNRMUI4akRmR2hJQkVsczNyRjZwejdXcDhlZTVQMEtodl8tU2QyX0xoclVSSkdmYmVrc2NacjFvbzZBanUyWnV2YTV5WXhXeWc2MlY0RFNoWFlEVVRpQUVnbFJR?oc=5"
-    },
-    {
-      "title": "台積電11月營收下周出爐！2大分析師最高喊到5890億元 年增逾6成",
-      "source": "Yahoo股市",
-      "published": "12/04 12:26",
-      "tag": "台股",
-      "link": "https://news.google.com/rss/articles/CBMikwNBVV95cUxQMDl2VkVWa2ZZVGYyY0xVTW1FNVZzc3pCNFREOTN3LXgwcWxOOWJSdWcwY1RqRUxZQmtlSlRma01JR0JJZFpfZ3VRcjlDY2Y4QjFvTm5BMktFaW94YXpkODkyYzRGR1c0ZmpMS3lLSnY4cFA1RUlWVjFZWWxOeEhieVpDR0dSdzJLNXJrTjJnSEh4bUJDZXhSWTluXzI4UWptbldJM2V4ZlZqbkZSYm9nbXhwQW9qUWx5VEJSOEp2RC1JcENlYmFTeUtLQ0VHYl9MWTdDV181Tl9wMzlVUGk1a2R1MWdpYXFhYXlxcUFPMzZFVEdMdkZXWHBIa0lmbkF1cVNWYm50UUM3UGZJbTZtZ0xRRGZPd3RRWlRoRWJqQkNaYW9DNUNOSzRZbUJKbkpGZkptMG5PZ2lacXQ1U3UwQ0UxblFwVGpGbDNHd0xaZGNBd1EyNF9lTkotaU82bUxXNkNQdThqeTlMZlpSejlMOWpjbkd5OWNoMDg3UDJOX0tNMHJocWg2UFJEZnpaSVFPbFVv?oc=5"
-    },
-    {
-      "title": "台積電鳳凰城P5新廠動土 蘋果、超微、博通大咖齊喊要更多產能",
-      "source": "UDN",
-      "published": "12/05 03:34",
-      "tag": "台股",
-      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9wN3FZaWMxX2xZeXJPOHd1SXdXd2NFZ1V1Mnp1THNWejFjYVF4cVRUdE5SU0JETmtiZWhzS2Z1Q3NUOHdRaFVUV2cwTndwVXpB?oc=5"
-    },
-    {
-      "title": "川普參與台積電亞利桑那新廠動土典禮 傳黃仁勳將缺席",
-      "source": "自由財經",
-      "published": "12/04 21:42",
-      "tag": "台股",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE55Q29qc3FqckpqQ1JXdUtKNXYzUzYzcXpuWkFLQWs2SUExc3UwbFRJSGJ4cXJ2aWJyVkpyc3hnX25iRkxDSlNKMjMyT2FoUktQRHcyc3JFclFKaXNTSlNr0gFkQVVfeXFMTXU0aVc3QjV4eDRYN0xpYS16YkJnWXltd3c3bUdYc3VsbFpUQnpoS3M1UUtDUmJzMUNXaXJDa0NfV01Pa0lyZldDaFBRcV9UcTFYYTE2aWp4TFZxOWJEY1VweDBFbQ?oc=5"
-    },
-    {
-      "title": "【輝達開盤「暴跌逾7％」AI股倒一片】\n（#起啵）",
-      "source": "Facebook",
-      "published": "12/05 04:38",
-      "tag": "美股",
-      "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxOZm4wV0M5UUpsMk9ndlZUOHVqWlMyQTJQRHA5TEFOYVp3VmFpR1BneXR4QUJWekw5R2tiZWtNWlVSWlVZdHVfbTNJdldPSk9fNkJRM0dHVVVCQUhsRWl2TG1ZdklLSHFZRXhiR2xaVjNVbFlMeHl5b3BHaEx0NjNqNGJ3WndpOV9JUmI3MXdjX0MxRXJWQXBVRFFrbTQ5R2RyZVpEZG9OTURzemk3YWV2Z3l3UFNKZWM4bHlPUkNaWDU4b1BHdVlNRm9DLWlGQVpEZjJwUTZKOHNUZTJFZW9vb0xzLW4yLUFxTGNzNnJ4YkJPZnFsNU8wSi1qcXROZlExYmJma3RIakM?oc=5"
-    },
-    {
-      "title": "輝達可能延後提交季度財報 開盤重挫逾7%",
-      "source": "Yahoo股市",
-      "published": "12/04 22:51",
-      "tag": "美股",
-      "link": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxOc003NFRURmhhOTBVdnB5VjBCT0N1NkN6OVFvYUY1RU1ZZHRUdTAwN1RzTjhYTmNaaXRIUUFaVXFaemV1RHY3QmNuaGZ4MjJKVUYxWXFUcUxMUDF5aDlMRHMyVlYwOTB4ZXMyWkRRZTY1SVpNX2F4Zm9OcDFRODJ0endfUUJfak56b2szd0JnM3BSZzg5RVFiQXM1eGRIb3FhYzBaa3Z6U0dOakhYRWV1MTZ4RTRXYW42bWxuSWhQNDZwYzNiRk5ESEZia3pxdkxnWTdoSHpCa0lwU3AwZmh1elh3YmdsMU9nanJrT1hvejdfTER5YkhDYS16dVpxcmhTSnV0VWR5dUNhTnp4amxlTzJSV0lKbmN6WU52blFkaTltTllyanc0Y2Nn?oc=5"
-    },
-    {
-      "title": "【即時新聞】輝達(NVDA)等3檔貢獻標普500近半獲利成長！小心AI放緩成美股殺手",
-      "source": "CMoney投資網誌",
-      "published": "12/05 04:59",
-      "tag": "美股",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQZjhxNUd0MXRlS2RySmJqUUVtaTBMWkFMVGVSdk5DMDlfVGFfOXI3Y3BXa2VjOS04MTdhOTZQX20xeTYyRE9wSTVmeldkcnBYRnFOU2NMblBWaHlLR2x5V0VLSlBSSDdTTS1zbkVGb01uX19BaFE3RVZlVllhSGpiV0hKVDNQZWVlUENHdk9SMzI?oc=5"
-    },
-    {
-      "title": "黃仁勳缺席台積電美廠動土！魏哲家：他派輝達團隊來了",
+      "title": "台積電美廠動土變「搶產能」現場！蘇姿丰、陳福陽齊喊「要更多晶圓」",
       "source": "鉅亨網",
-      "published": "12/05 04:11",
+      "published": "12/05 08:10",
+      "tag": "台股",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1iUndQckpkQkdqR09aWE1uaVIyQ3VVRVlJWkdyb2NGbWotaUN0MENOMkpQQUU2ZElYaF9palBaRk44Qnczck1XVlBzcjh1YzQ?oc=5"
+    },
+    {
+      "title": "台積電再砸3兆元投資美國！ 總規模衝破8兆元",
+      "source": "Yahoo股市",
+      "published": "12/05 09:07",
+      "tag": "台股",
+      "link": "https://news.google.com/rss/articles/CBMiwwJBVV95cUxQUktVOUZMRWV6VnpiSnE3Y3F5NjMtWnVQVDBGS1RJUDdqUVN3bnYzWEl3RHJpeG1ubDVVVWd3aEJtWUhtTEpybXMtcngxX1NIRTZFeWlkQjRJaVBzUWNEUDhjMlN4SngxdHhBRFVtUDM4VGlPNkR1TlZXcUhEVDhfX090MmhyLVlpbkpodVl6bEN6WVc4cXIzakFzX3QxZHNlcFVpUmZMcm4yN1Q5MC1VUEd6ZUF4bVMzY0NfNHNhOVpGV19UZHNlUDZER1ktM3Y2VkM1aVBiTVNnZGFyUjZXMlNYWWVDWkg4dTdDRmhVUGZ2MjJGemdCdW40dlItbUVnbk1mT1pKbWNTNzRoZm1CVm5OTjhZNzBZeHNUNzdmRkY3LS1jZDN1QUlpNTBtb2RQd2RVbEtESlRsWlJ4MDJyU2VaNA?oc=5"
+    },
+    {
+      "title": "川普出席台積電擴廠典禮 魏哲家承諾在美打造最先進生態系",
+      "source": "自由財經",
+      "published": "12/05 05:54",
+      "tag": "台股",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE8ydW9IU0lacjQ1TFZXcUpLTVkwNW9jN3UxZWVZYlU1SkNGNGtsZW42WUxPbU5YMllHX2lpZUtGaWhaTUJZM0ZaVUFVaGVCOGRDX0RWa0NZT0s5Tld0MHNJ0gFkQVVfeXFMT05pUnNELUJnOGxaYl9WekFFM0c3RTRCYUp5NVUyYVJ3ZHJtM3oydVEwQ3RRLWJUMy1Lb0xKbWY3aTRVMXd0Qi1mNGxpekZaM19FbGhJZ1ZUZTAwbWJ1X0V5dVNrNw?oc=5"
+    },
+    {
+      "title": "川普兩度喊台積電投資3,650億美元公司澄清：未加碼| 全球財經| 全球",
+      "source": "UDN",
+      "published": "12/05 10:12",
+      "tag": "台股",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5KZC01dGl2NnNMX09PQ2VaTjFSbHpZWG1wWURFaXVpVW5McGIwOVVlN0MzczI2dkxFVFgtdFU0RlBVdDJrTW4xQW8wU0VWVkp3?oc=5"
+    },
+    {
+      "title": "輝達延交季報重挫7.8%！美股四大指數全收黑、費半崩6.4% 台指期夜盤逆勢翻紅16點",
+      "source": "Yahoo股市",
+      "published": "12/05 10:37",
       "tag": "美股",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFA2SHNLS044VWVkSTFVUFRSYnoxXzE3QUQwYlJhRnNOX0lrTHV5b0FfWGJIWTM0QTNYaVMyTFZuS3hvTmJBa0Z4Mzc1eXlHdFk?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMi1gJBVV95cUxPTWZPR0FNRENDZzR5b2taQzN6MlhwcEI5S2lOQWxURk9BZFhLb1hYWUExMDg1RUQtNjNJc1FONFdpbnJoN2NVN0xhUnZ0WXV6cGF6VENTVzh3T3pySGo1dzdCZE5ualdwQmtTTGFIemxTVmtpUzYyQWtMelVuOXNsV1hUS1hkVFhMWGpLTDlhNVpWd0RjT2RMM19vLW05TEUwQ1RwcEZLVTlMVzFEbDNhczAtNS03cjNzd0licHRqRmphb0Q4UDdiVWNuNUdkNlJpWkYyVU01Z3JlR0U3X1JJNDlVTDdld0F3eUVuNngtMDMwQVBNS19abENUa005a0NHYzVSUWNqcVNSX1N0REZCVnREOUN0bktBQ1BrTVA0ZmZESDJidS1Bc3RSY0xHM3QtWkxzR1FpbXBwZ1ZjSDlMVldCOFJLMnVSLVhQZFpvdHRaOUdOeWc?oc=5"
+    },
+    {
+      "title": "輝達延後向美證管會提季度財報 股價重挫近8%",
+      "source": "UDN",
+      "published": "12/05 09:02",
+      "tag": "美股",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5Xb2VPeVhnRmJEQU1tZW9jcVRreUtmNU45T25FZUJKMDc0d3NJLXl1MU91OVRyeDA5VzNpZ3R1RHRxR0x1M004R0NYNUlFeHJF?oc=5"
+    },
+    {
+      "title": "輝達狂瀉近 8% 抹平美股週線漲幅 AI 概念股爆拋售潮",
+      "source": "商傳媒",
+      "published": "12/05 07:50",
+      "tag": "美股",
+      "link": "https://news.google.com/rss/articles/CBMi5wJBVV95cUxPeVZ0V3Q0bjlzMEFucUlpdWJ1Z21sZ3RBTk53bHlhc3dIcldRaTUwbHFZUXpNdG1HUzNmZTVPXzdNRWphMFJLRm1uTnI1YjhLVHhpM0NDWGU5bk5kQ1d4bU1NOVg2d1llZFFrOGVTZ2ZYWlI3bVYzcFExc1d2OGlmejBXZGZydHNpSTJUdVR1MGN0UGxqb2piR3lzcU9zMlN1RS1oU1QxNFg3MENvblFGalNCUnJOQmJSYXFkNVF6TmNVcHFZMU1JQ0ZtZ2VUNEVtM1praW9DZko3R2lkb1FQbk5fZjVHVTNPc2hadjN0QXJ2MjVCb2hCa2JYX3hyaGp5UFlxMW5NSzQ1U1o5MXpNSy04eUhoQUNoaHdKQkhxNHlOUUdpRHZZUzI3dFhvSGIwMjNLaV9tZW5MY2pneTJYazk1QmR2eWh6TnFJa0VRTFVNOXZ4M2FJTFkySWU4OFhKNjJPY3k0bw?oc=5"
+    },
+    {
+      "title": "OpenAI營收踩煞車 輝達內控爆雷 AI概念股掀拋售潮",
+      "source": "鉅亨網",
+      "published": "12/05 10:14",
+      "tag": "美股",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9BRjZMUTYtRjBXT255YjJranlyVUxLbDE3cjJyQVhaSUZQM2RudlB0azVlV3JObkhrUzFCR1A2YUQtdHZYVFZ6Ulo4dWJxMDg?oc=5"
     }
   ],
   "stocks": [
@@ -2160,7 +2160,7 @@
       "effectiveScore": -2,
       "chipsWeightNote": "籌碼採極端折半加權(-1)",
       "twAboveMa240": true,
-      "weeklyConfirmDay": false,
+      "weeklyConfirmDay": true,
       "disciplineNote": "V3.2 核心底倉紀律（有效分 -2｜籌碼採極端折半加權(-1)）：建議水位＝股票佔「股票＋現金可投資池」比例；僅於每週台美收盤確認後正式調整底倉，週中波動僅供觀察不雙巴。",
       "twSignal": {
         "signalKey": "hold_wait",
@@ -2171,10 +2171,10 @@
         "conviction": 2
       },
       "confirmedTwSignal": {
-        "signalKey": "hold_bull",
-        "signalScore": 1,
-        "signalLabel": "偏多續抱",
-        "signalTone": "hold-bull"
+        "signalKey": "hold_wait",
+        "signalScore": 0,
+        "signalLabel": "觀望不殺低",
+        "signalTone": "wait"
       },
       "usSignal": {
         "signalKey": "sell",
@@ -2184,10 +2184,10 @@
         "suggestedEquityPct": "50%–60%"
       },
       "confirmedUsSignal": {
-        "signalKey": "hold_bull",
-        "signalScore": 1,
-        "signalLabel": "偏多續抱",
-        "signalTone": "hold-bull"
+        "signalKey": "sell",
+        "signalScore": -2,
+        "signalLabel": "建議賣出",
+        "signalTone": "sell"
       },
       "dimensions": [
         {
@@ -2251,6 +2251,28 @@
   },
   "alerts": [
     {
+      "id": "2026-12-05:mkt_flip:hold_bull->hold_wait",
+      "dedupKey": "2026-12-05:mkt_flip:hold_bull->hold_wait",
+      "cooldownDays": 0,
+      "severity": "high",
+      "category": "signal_flip",
+      "categoryLabel": "台股大盤評級轉換（週線確認）",
+      "title": "台股大盤建議轉換：偏多續抱 → 觀望不殺低（建議水位 75%–85%）",
+      "detail": "尚在年線之上但短線逆風升高；嚴禁追高與加槓桿，保留部分現金彈性，等待週線收盤確認是否有效守穩年線。",
+      "time": "12/05 11:46"
+    },
+    {
+      "id": "2026-12-05:us_mkt_flip:hold_bull->sell",
+      "dedupKey": "2026-12-05:us_mkt_flip:hold_bull->sell",
+      "cooldownDays": 0,
+      "severity": "high",
+      "category": "signal_flip",
+      "categoryLabel": "美股大盤評級轉換（週線確認）",
+      "title": "美股大盤建議轉換：偏多續抱 → 建議賣出（建議水位 50%–60%）",
+      "detail": "美股費半同步跌破年線（S&P 500 距 200MA -1.0%）：費半 -6.40%、那指 -2.37%、標普 -1.47%；S&P 500 落於 200MA 下方，留意科技權值波動與防禦節奏。",
+      "time": "12/05 11:46"
+    },
+    {
       "id": "2026-12-04:sharp_move:3800.HK:down",
       "dedupKey": "sharp_move:3800.HK:2026-12-04:down",
       "cooldownDays": 0,
@@ -2259,7 +2281,7 @@
       "categoryLabel": "單日劇烈波動",
       "title": "3800.HK 協鑫科技 單日重挫 -6.25%（現 0.45）",
       "detail": "目前建議：留待抵稅賣出。切勿單獨亂賣浪費稅務額度！留待大額實現海外獲利同一年度配對出清。",
-      "time": "12/05 05:30",
+      "time": "12/05 11:46",
       "symbol": "3800.HK"
     },
     {
@@ -2271,7 +2293,7 @@
       "categoryLabel": "強烈訊號警戒",
       "title": "MUU 美光 2 倍做多 ETF 處於「強烈建議賣出」（13.49｜日 -8.73%）",
       "detail": "嚴禁攤平！趁單日大彈（如漲逾 +10% 或反彈觸及 $11.5–$14）果斷分批賣出降槓桿止血。",
-      "time": "12/05 05:30",
+      "time": "12/05 11:46",
       "symbol": "MUU"
     },
     {
@@ -2283,7 +2305,7 @@
       "categoryLabel": "關鍵價位觸發",
       "title": "MUU 美光 2 倍做多 ETF 觸及上檔觸發價 11.8（現 13.49）",
       "detail": "急彈站上 $11.8！立刻把握反彈窗口分批出清降槓桿！",
-      "time": "12/05 05:30",
+      "time": "12/05 11:46",
       "symbol": "MUU"
     },
     {
@@ -2295,7 +2317,7 @@
       "categoryLabel": "強烈訊號警戒",
       "title": "LITX LITE 2 倍做多 ETF 處於「強烈建議賣出」（8.54｜日 -11.59%）",
       "detail": "絕不攤平、絕不長抱！趁大幅反彈（$7.4 以上或急漲紅盤）立刻果斷出清降倉。",
-      "time": "12/05 05:30",
+      "time": "12/05 11:46",
       "symbol": "LITX"
     },
     {
@@ -2307,7 +2329,7 @@
       "categoryLabel": "關鍵價位觸發",
       "title": "LITX LITE 2 倍做多 ETF 觸及上檔觸發價 7.4（現 8.54）",
       "detail": "急彈站上 $7.4！把握反彈窗口立刻降倉止血！",
-      "time": "12/05 05:30",
+      "time": "12/05 11:46",
       "symbol": "LITX"
     },
     {
@@ -2319,7 +2341,7 @@
       "categoryLabel": "強烈訊號警戒",
       "title": "NOK 諾基亞 Nokia 處於「強烈建議賣出」（7.92｜日 -3.88%）",
       "detail": "趁反彈紅盤優先出清，簡化帳戶並優先回補現金或轉進核心指數。",
-      "time": "12/05 05:30",
+      "time": "12/05 11:46",
       "symbol": "NOK"
     },
     {
@@ -2331,7 +2353,7 @@
       "categoryLabel": "關鍵價位觸發",
       "title": "NOK 諾基亞 Nokia 觸及上檔觸發價 7.9（現 7.92）",
       "detail": "反彈站上 $7.9 月線之上，優先出清簡化倉位！",
-      "time": "12/05 05:30",
+      "time": "12/05 11:46",
       "symbol": "NOK"
     },
     {
@@ -2343,7 +2365,7 @@
       "categoryLabel": "外資籌碼異動",
       "title": "外資現貨單日大舉賣超 -412.2 億（期貨淨額 -106,688 口）",
       "detail": "外資現貨 -412.2 億（佔量 -4.7%）、台指期未平倉淨額 -106,688 口；投信 +74.0 億、自營 -49.2 億；上市融資 -9.1 億。外資期貨空單偏高屬短線干擾，不因單日籌碼砍掉核心指數，但反彈優先調節弱勢股。",
-      "time": "12/05 05:30"
+      "time": "12/05 11:46"
     },
     {
       "id": "news:8888518c68",
@@ -2354,7 +2376,7 @@
       "categoryLabel": "總經重大消息",
       "title": "美國非農就業人數減少帶動英鎊反彈，聯準會升息預期未受動搖",
       "detail": "www.tmgm.com ・ 12/04 23:18（催化詞：升息、非農）",
-      "time": "12/05 05:30",
+      "time": "12/05 11:46",
       "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNVjItR01lRXhSZGlKNnVzNTNrMVhpS0h2NHZ4WHdmMDNLWjdWZy1KWVEtSlI1SlFTRVBWOUZfNDB4ZDhJTVBlcGpmaXBPMnp4cllPMUY2YnNBVTNkMFpEQlpkTVJjSDVOUkEwWTlIU2ljUXBFRmtlbkpPZ1R4TkthaHNDX3Z2LXZiTWI3c0J1cE83THYyaWs5SzNvazFVTkkyS3JreHhpaGgtTTFsaXJZNzV1cFFvS2pYRjA0d3ZjTTZSb3pVd213aw?oc=5"
     },
     {
@@ -2366,38 +2388,14 @@
       "categoryLabel": "總經重大消息",
       "title": "美國非農就業數據即將出爐 將考驗美債殖利率波動及聯準會利率預期 | 國際焦點 | 國際",
       "detail": "經濟日報 ・ 12/04 19:49（催化詞：非農、殖利率）",
-      "time": "12/05 05:30",
+      "time": "12/05 11:46",
       "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE11MVRHR08xaU9aYUZpSWxrUzk5WndEb1NGU3JJUmZmdkxMSER4VFpubE5aRDIzaE5GY0tvbS1oSVpJVWctQnA4TlpiU1VKMXl2ZENtSkp6NDQ0Zw?oc=5"
-    },
-    {
-      "id": "news:aab8534e8a",
-      "dedupKey": "news:aab8534e8a",
-      "cooldownDays": 0,
-      "severity": "high",
-      "category": "breaking_news",
-      "categoryLabel": "總經重大消息",
-      "title": "〈財經週報-國際展望〉注定不平靜的Q4 輝達人事風波、聯準會升息機率高",
-      "detail": "自由時報 ・ 12/04 22:37（催化詞：升息）",
-      "time": "12/05 05:30",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBja3pLQnVfcTZGd21HbUh0MDQ2dm12bnkyTXFIbm5ybDFFRTg2VUFVNS0wcmx6TGdfNFdnUG1KMnR3bnFBZUNhemY5UzhGazNwdk1kakJxd2E?oc=5"
-    },
-    {
-      "id": "news:5ce4da2f3c",
-      "dedupKey": "news:5ce4da2f3c",
-      "cooldownDays": 0,
-      "severity": "high",
-      "category": "breaking_news",
-      "categoryLabel": "總經重大消息",
-      "title": "美國非農意外爆冷、就業減少 6,000 人！比特幣回升至 5.2 萬美元附近",
-      "detail": "區塊客 ・ 12/04 21:59（催化詞：非農）",
-      "time": "12/05 05:30",
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOaUtQRkY3Q1JvUDNCS0M5NjN1YzAzQm40bFh4b1BZZC1nRWh4aGdDdVZiS3R0VF85bjFwVjI3ejFUem0xZGNmZlBtbEU0dEExWEUtY0hnWDlwd0tTMXVJcWk4QXpOSGs5a2FSdkNISEdVdVphM0g1bzM1RVRGbFVJMXM2bW5Zbnd4QW4yZXlHQUp1cHJSYmxxdXFreXFnQ1dmYnhtbg?oc=5"
     }
   ],
   "dataHealth": {
-    "status": "healthy",
-    "label": "資料正常（台／美假日校正）",
-    "checkedAtTaipei": "2026/12/05 05:30 台北時間",
+    "status": "degraded",
+    "label": "部分來源延遲（已啟動快取保護）",
+    "checkedAtTaipei": "2026/12/05 11:46 台北時間",
     "holidayAware": true,
     "signalsFrozen": false,
     "tw": {
@@ -2408,7 +2406,7 @@
     },
     "us": {
       "lastDate": "2026-12-04",
-      "expectedDate": "2026-12-03",
+      "expectedDate": "2026-12-04",
       "missedTradingDays": 0,
       "isTodayHoliday": false
     },
@@ -2418,6 +2416,8 @@
     "chipsMissedTradingDays": 0,
     "staleStocks": [],
     "anomalyStocks": [],
-    "issues": []
+    "issues": [
+      "TAIFEX 期貨未平倉暫用上期快取"
+    ]
   }
 }

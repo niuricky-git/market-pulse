@@ -1,10 +1,10 @@
 {
   "schemaVersion": 3,
-  "lastRunAt": "2026-12-05T05:30:34+08:00",
+  "lastRunAt": "2026-12-05T11:46:52+08:00",
   "lastMarketSignal": "hold_wait",
-  "lastConfirmedMarketSignal": "hold_bull",
+  "lastConfirmedMarketSignal": "hold_wait",
   "lastUsMarketSignal": "sell",
-  "lastConfirmedUsMarketSignal": "hold_bull",
+  "lastConfirmedUsMarketSignal": "sell",
   "lastTwAboveMa240": true,
   "lastTwiiPrice": 40963.46,
   "lastForeignFuturesNet": -106688,
@@ -123,7 +123,9 @@
     "news:b6f0b06b4d",
     "news:5ce4da2f3c",
     "news:91d3442621",
-    "news:aab8534e8a"
+    "news:aab8534e8a",
+    "2026-12-05:mkt_flip:hold_bull->hold_wait",
+    "2026-12-05:us_mkt_flip:hold_bull->sell"
   ],
   "alertCooldowns": {
     "sig_flip:2454.TW:hold_bull->buy": "2026-12-01",
