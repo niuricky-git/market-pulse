@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "lastRunAt": "2026-12-08T15:51:05+08:00",
+  "lastRunAt": "2026-12-09T03:39:49+08:00",
   "lastMarketSignal": "strong_sell",
   "lastConfirmedMarketSignal": "hold_wait",
   "lastUsMarketSignal": "sell",
@@ -33,7 +33,7 @@
     "NOK": "sell"
   },
   "lastStockPrices": {
-    "GOOG": 283.98,
+    "GOOG": 282.49,
     "2454.TW": 3775.0,
     "009816.TW": 13.47,
     "6274.TWO": 693.0,
@@ -47,13 +47,13 @@
     "1316.TW": 8.41,
     "9906.TW": 29.8,
     "2002.TW": 17.5,
-    "CSPX.L": 779.88,
-    "QQQM": 265.27,
-    "DRAM": 39.56,
-    "IBKR": 75.76,
-    "MUU": 11.62,
-    "LITX": 7.78,
-    "NOK": 7.75
+    "CSPX.L": 779.31,
+    "QQQM": 267.23,
+    "DRAM": 39.8,
+    "IBKR": 77.78,
+    "MUU": 11.3,
+    "LITX": 7.95,
+    "NOK": 7.87
   },
   "sentKeys": [
     "2026-11-30:sharp_move:3800.HK:up",
@@ -142,17 +142,21 @@
     "news:986f073cc5",
     "news:a3d99b270e",
     "news:44f01c4c5f",
-    "news:ac35f1ba42"
+    "news:ac35f1ba42",
+    "2026-12-09:event_d0:2026-12-09:Fed FOMC 利率決議＆點陣圖",
+    "2026-12-09:event_d1:2026-12-10:台股 11 月上市櫃營收全數公布 ＆",
+    "news:6a39a266e8",
+    "news:d410440c6e"
   ],
   "alertCooldowns": {
     "sig_flip:2454.TW:hold_bull->buy": "2026-12-01",
     "sig_flip:NOK:sell->strong_sell": "2026-12-01",
     "sig_flip:2454.TW:buy->hold_bull": "2026-12-02",
     "rsi:9906.TW:low": "2026-12-02",
-    "extreme_sig:MUU:strong_sell": "2026-12-02",
+    "extreme_sig:MUU:strong_sell": "2026-12-09",
     "price_above:MUU:11.8": "2026-12-02",
-    "extreme_sig:LITX:strong_sell": "2026-12-02",
-    "price_above:LITX:7.4": "2026-12-02",
+    "extreme_sig:LITX:strong_sell": "2026-12-09",
+    "price_above:LITX:7.4": "2026-12-09",
     "extreme_sig:NOK:strong_sell": "2026-12-02",
     "price_above:NOK:7.9": "2026-12-02",
     "sig_flip:NOK:strong_sell->sell": "2026-12-08",
