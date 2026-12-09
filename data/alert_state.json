@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "lastRunAt": "2026-12-09T15:02:10+08:00",
+  "lastRunAt": "2026-12-10T06:40:14+08:00",
   "lastMarketSignal": "strong_sell",
   "lastConfirmedMarketSignal": "hold_wait",
   "lastUsMarketSignal": "sell",
@@ -30,10 +30,10 @@
     "IBKR": "hold_wait",
     "MUU": "strong_sell",
     "LITX": "strong_sell",
-    "NOK": "sell"
+    "NOK": "strong_sell"
   },
   "lastStockPrices": {
-    "GOOG": 280.06,
+    "GOOG": 278.59,
     "2454.TW": 3605.0,
     "009816.TW": 13.31,
     "6274.TWO": 651.0,
@@ -43,17 +43,17 @@
     "9945.TW": 25.65,
     "2509.TW": 12.45,
     "3800.HK": 0.445,
-    "0451.HK": 0.405,
+    "0451.HK": 0.415,
     "1316.TW": 8.45,
     "9906.TW": 29.7,
     "2002.TW": 17.55,
-    "CSPX.L": 779.31,
-    "QQQM": 267.53,
-    "DRAM": 39.82,
-    "IBKR": 77.98,
-    "MUU": 11.22,
-    "LITX": 7.93,
-    "NOK": 7.84
+    "CSPX.L": 784.6,
+    "QQQM": 269.17,
+    "DRAM": 42.08,
+    "IBKR": 79.73,
+    "MUU": 13.64,
+    "LITX": 8.64,
+    "NOK": 7.99
   },
   "sentKeys": [
     "2026-11-30:sharp_move:3800.HK:up",
@@ -153,11 +153,17 @@
     "2026-12-09:chips_foreign_spot:sell",
     "news:ff9c5351d2",
     "news:ec7d093205",
-    "news:f8f1faf183"
+    "news:f8f1faf183",
+    "sharp_extreme:MUU:2026-12-09",
+    "2026-12-10:event_d0:2026-12-10:台股 11 月上市櫃營收全數公布 ＆",
+    "news:2860e2cb08",
+    "news:5b4b8c077a",
+    "news:ec6c65330b",
+    "news:84b410a903"
   ],
   "alertCooldowns": {
     "sig_flip:2454.TW:hold_bull->buy": "2026-12-01",
-    "sig_flip:NOK:sell->strong_sell": "2026-12-01",
+    "sig_flip:NOK:sell->strong_sell": "2026-12-10",
     "sig_flip:2454.TW:buy->hold_bull": "2026-12-02",
     "rsi:9906.TW:low": "2026-12-02",
     "extreme_sig:MUU:strong_sell": "2026-12-09",
@@ -167,7 +173,8 @@
     "extreme_sig:NOK:strong_sell": "2026-12-02",
     "price_above:NOK:7.9": "2026-12-02",
     "sig_flip:NOK:strong_sell->sell": "2026-12-08",
-    "mkt_midweek_extreme:strong_sell": "2026-12-08"
+    "mkt_midweek_extreme:strong_sell": "2026-12-08",
+    "price_below:6274.TWO:680": "2026-12-10"
   },
   "twHolidaysCache": {
     "2026": [
