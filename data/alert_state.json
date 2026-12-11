@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "lastRunAt": "2026-12-11T14:38:37+08:00",
+  "lastRunAt": "2026-12-11T19:43:57+08:00",
   "lastMarketSignal": "strong_sell",
   "lastConfirmedMarketSignal": "strong_sell",
   "lastUsMarketSignal": "sell",
@@ -42,12 +42,12 @@
     "2442.TW": 11.25,
     "9945.TW": 24.9,
     "2509.TW": 12.05,
-    "3800.HK": 0.465,
+    "3800.HK": 0.47,
     "0451.HK": 0.385,
     "1316.TW": 8.34,
     "9906.TW": 28.35,
     "2002.TW": 17.1,
-    "CSPX.L": 770.84,
+    "CSPX.L": 762.18,
     "QQQM": 260.51,
     "DRAM": 39.62,
     "IBKR": 77.33,
@@ -179,7 +179,11 @@
     "sharp_move:2327.TW:2026-12-11:down",
     "price_below:6592.TW:52.0",
     "price_below:9906.TW:28.5",
-    "news:f22b838104"
+    "news:f22b838104",
+    "sharp_move:2454.TW:2026-12-11:down",
+    "2026-12-11:chips_foreign_spot:sell",
+    "news:571e351673",
+    "news:a5e1bbb253"
   ],
   "alertCooldowns": {
     "sig_flip:2454.TW:hold_bull->buy": "2026-12-11",
@@ -198,7 +202,10 @@
     "sig_flip:1316.TW:sell->strong_sell": "2026-12-10",
     "extreme_sig:1316.TW:strong_sell": "2026-12-10",
     "price_above:1316.TW:8.6": "2026-12-10",
-    "sig_flip:1316.TW:strong_sell->sell": "2026-12-11"
+    "sig_flip:1316.TW:strong_sell->sell": "2026-12-11",
+    "price_below:2454.TW:3500": "2026-12-11",
+    "price_below:6592.TW:52.0": "2026-12-11",
+    "price_below:9906.TW:28.5": "2026-12-11"
   },
   "twHolidaysCache": {
     "2026": [
