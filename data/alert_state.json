@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "lastRunAt": "2026-12-12T08:42:31+08:00",
+  "lastRunAt": "2026-12-12T14:35:33+08:00",
   "lastMarketSignal": "strong_sell",
   "lastConfirmedMarketSignal": "strong_sell",
   "lastUsMarketSignal": "sell",
@@ -184,7 +184,10 @@
     "2026-12-11:chips_foreign_spot:sell",
     "news:571e351673",
     "news:a5e1bbb253",
-    "sharp_extreme:MUU:2026-12-11"
+    "sharp_extreme:MUU:2026-12-11",
+    "news:eaab6d485a",
+    "news:cfbef07c88",
+    "news:cdafb9ab6b"
   ],
   "alertCooldowns": {
     "sig_flip:2454.TW:hold_bull->buy": "2026-12-11",
