@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "lastRunAt": "2026-12-16T17:56:41+08:00",
+  "lastRunAt": "2026-12-17T02:11:51+08:00",
   "lastMarketSignal": "strong_sell",
   "lastConfirmedMarketSignal": "strong_sell",
   "lastUsMarketSignal": "sell",
@@ -24,7 +24,7 @@
     "1316.TW": "sell",
     "9906.TW": "sell",
     "2002.TW": "sell",
-    "CSPX.L": "buy",
+    "CSPX.L": "strong_buy",
     "QQQM": "buy",
     "DRAM": "hold_wait",
     "IBKR": "hold_wait",
@@ -33,7 +33,7 @@
     "NOK": "sell"
   },
   "lastStockPrices": {
-    "GOOG": 258.92,
+    "GOOG": 259.83,
     "2454.TW": 3510.0,
     "009816.TW": 12.75,
     "6274.TWO": 570.0,
@@ -47,13 +47,13 @@
     "1316.TW": 8.13,
     "9906.TW": 26.2,
     "2002.TW": 16.95,
-    "CSPX.L": 751.44,
-    "QQQM": 257.95,
-    "DRAM": 38.5,
-    "IBKR": 75.14,
-    "MUU": 13.2,
-    "LITX": 8.65,
-    "NOK": 7.45
+    "CSPX.L": 746.16,
+    "QQQM": 261.21,
+    "DRAM": 40.35,
+    "IBKR": 76.11,
+    "MUU": 14.68,
+    "LITX": 9.44,
+    "NOK": 7.57
   },
   "sentKeys": [
     "2026-11-30:sharp_move:3800.HK:up",
@@ -218,7 +218,9 @@
     "news:d15a47e357",
     "news:1b51fe621d",
     "news:adadbd9ceb",
-    "news:c904e1f336"
+    "news:c904e1f336",
+    "price_below:CSPX.L:750",
+    "2026-12-17:event_d0:2026-12-17:台灣央行 Q4 理監事會 ＆ 美光"
   ],
   "alertCooldowns": {
     "sig_flip:2454.TW:hold_bull->buy": "2026-12-11",
@@ -226,14 +228,14 @@
     "sig_flip:2454.TW:buy->hold_bull": "2026-12-16",
     "rsi:9906.TW:low": "2026-12-16",
     "extreme_sig:MUU:strong_sell": "2026-12-16",
-    "price_above:MUU:11.8": "2026-12-10",
+    "price_above:MUU:11.8": "2026-12-17",
     "extreme_sig:LITX:strong_sell": "2026-12-16",
     "price_above:LITX:7.4": "2026-12-16",
     "extreme_sig:NOK:strong_sell": "2026-12-10",
     "price_above:NOK:7.9": "2026-12-10",
     "sig_flip:NOK:strong_sell->sell": "2026-12-11",
     "mkt_midweek_extreme:strong_sell": "2026-12-08",
-    "price_below:6274.TWO:680": "2026-12-10",
+    "price_below:6274.TWO:680": "2026-12-17",
     "sig_flip:1316.TW:sell->strong_sell": "2026-12-10",
     "extreme_sig:1316.TW:strong_sell": "2026-12-10",
     "price_above:1316.TW:8.6": "2026-12-10",
@@ -250,7 +252,8 @@
     "price_below:GOOG:260": "2026-12-16",
     "sig_flip:009816.TW:strong_buy->buy": "2026-12-16",
     "price_below:3800.HK:0.42": "2026-12-16",
-    "price_below:0451.HK:0.32": "2026-12-16"
+    "price_below:0451.HK:0.32": "2026-12-16",
+    "sig_flip:CSPX.L:buy->strong_buy": "2026-12-17"
   },
   "twHolidaysCache": {
     "2026": [
