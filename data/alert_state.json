@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "lastRunAt": "2026-12-17T02:11:51+08:00",
+  "lastRunAt": "2026-12-17T05:46:42+08:00",
   "lastMarketSignal": "strong_sell",
   "lastConfirmedMarketSignal": "strong_sell",
   "lastUsMarketSignal": "sell",
@@ -10,7 +10,7 @@
   "lastForeignFuturesNet": -93429,
   "lastForeignFuturesDate": "2026-12-15",
   "lastStockSignals": {
-    "GOOG": "buy",
+    "GOOG": "hold_bull",
     "2454.TW": "hold_bull",
     "009816.TW": "buy",
     "6274.TWO": "hold_wait",
@@ -33,7 +33,7 @@
     "NOK": "sell"
   },
   "lastStockPrices": {
-    "GOOG": 259.83,
+    "GOOG": 261.96,
     "2454.TW": 3510.0,
     "009816.TW": 12.75,
     "6274.TWO": 570.0,
@@ -48,12 +48,12 @@
     "9906.TW": 26.2,
     "2002.TW": 16.95,
     "CSPX.L": 746.16,
-    "QQQM": 261.21,
-    "DRAM": 40.35,
-    "IBKR": 76.11,
-    "MUU": 14.68,
-    "LITX": 9.44,
-    "NOK": 7.57
+    "QQQM": 263.01,
+    "DRAM": 41.4,
+    "IBKR": 76.15,
+    "MUU": 15.22,
+    "LITX": 10.0,
+    "NOK": 7.69
   },
   "sentKeys": [
     "2026-11-30:sharp_move:3800.HK:up",
@@ -220,7 +220,11 @@
     "news:adadbd9ceb",
     "news:c904e1f336",
     "price_below:CSPX.L:750",
-    "2026-12-17:event_d0:2026-12-17:台灣央行 Q4 理監事會 ＆ 美光"
+    "2026-12-17:event_d0:2026-12-17:台灣央行 Q4 理監事會 ＆ 美光",
+    "sharp_extreme:MUU:2026-12-16",
+    "sharp_extreme:LITX:2026-12-16",
+    "sharp_move:DRAM:2026-12-16:up",
+    "news:b05b67699a"
   ],
   "alertCooldowns": {
     "sig_flip:2454.TW:hold_bull->buy": "2026-12-11",
@@ -253,7 +257,10 @@
     "sig_flip:009816.TW:strong_buy->buy": "2026-12-16",
     "price_below:3800.HK:0.42": "2026-12-16",
     "price_below:0451.HK:0.32": "2026-12-16",
-    "sig_flip:CSPX.L:buy->strong_buy": "2026-12-17"
+    "sig_flip:CSPX.L:buy->strong_buy": "2026-12-17",
+    "sig_flip:GOOG:buy->hold_bull": "2026-12-17",
+    "extreme_sig:CSPX.L:strong_buy": "2026-12-17",
+    "price_below:CSPX.L:750": "2026-12-17"
   },
   "twHolidaysCache": {
     "2026": [
