@@ -1,14 +1,14 @@
 {
   "schemaVersion": 3,
-  "lastRunAt": "2026-12-19T02:09:57+08:00",
+  "lastRunAt": "2026-12-19T09:34:29+08:00",
   "lastMarketSignal": "trim_bounce",
   "lastConfirmedMarketSignal": "trim_bounce",
   "lastUsMarketSignal": "hold_wait",
   "lastConfirmedUsMarketSignal": "hold_wait",
   "lastTwAboveMa240": false,
   "lastTwiiPrice": 38437.38,
-  "lastForeignFuturesNet": -101935,
-  "lastForeignFuturesDate": "2026-12-17",
+  "lastForeignFuturesNet": -104631,
+  "lastForeignFuturesDate": "2026-12-18",
   "lastStockSignals": {
     "GOOG": "hold_bull",
     "2454.TW": "hold_bull",
@@ -33,7 +33,7 @@
     "NOK": "strong_sell"
   },
   "lastStockPrices": {
-    "GOOG": 278.01,
+    "GOOG": 278.61,
     "2454.TW": 3630.0,
     "009816.TW": 13.2,
     "6274.TWO": 576.0,
@@ -48,17 +48,14 @@
     "9906.TW": 29.7,
     "2002.TW": 17.5,
     "CSPX.L": 789.23,
-    "QQQM": 277.9,
-    "DRAM": 41.7,
-    "IBKR": 81.77,
-    "MUU": 14.89,
-    "LITX": 11.78,
-    "NOK": 8.29
+    "QQQM": 279.05,
+    "DRAM": 41.96,
+    "IBKR": 81.37,
+    "MUU": 15.25,
+    "LITX": 11.87,
+    "NOK": 8.35
   },
   "sentKeys": [
-    "2026-11-30:extreme_sig:LITX:strong_sell",
-    "2026-11-30:sharp_move:DRAM:up",
-    "news:75cdc00945",
     "news:c0acf45604",
     "news:db10d802d8",
     "news:609e657d21",
@@ -255,7 +252,10 @@
     "sharp_extreme:MUU:2026-12-18",
     "sharp_move:DRAM:2026-12-18:down",
     "news:0f558ee889",
-    "news:016c1766bd"
+    "news:016c1766bd",
+    "news:e38193c5ed",
+    "news:4c17ef2384",
+    "news:a1147b89b8"
   ],
   "alertCooldowns": {
     "sig_flip:2454.TW:hold_bull->buy": "2026-12-11",
