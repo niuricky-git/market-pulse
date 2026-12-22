@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "lastRunAt": "2026-12-22T23:12:48+08:00",
+  "lastRunAt": "2026-12-23T03:55:52+08:00",
   "lastMarketSignal": "trim_bounce",
   "lastConfirmedMarketSignal": "trim_bounce",
   "lastUsMarketSignal": "hold_wait",
@@ -33,7 +33,7 @@
     "NOK": "strong_sell"
   },
   "lastStockPrices": {
-    "GOOG": 283.57,
+    "GOOG": 285.28,
     "2454.TW": 3730.0,
     "009816.TW": 13.23,
     "6274.TWO": 565.0,
@@ -47,17 +47,15 @@
     "1316.TW": 8.42,
     "9906.TW": 28.6,
     "2002.TW": 17.4,
-    "CSPX.L": 789.98,
-    "QQQM": 274.3,
-    "DRAM": 39.81,
-    "IBKR": 82.31,
-    "MUU": 13.65,
-    "LITX": 8.14,
-    "NOK": 8.1
+    "CSPX.L": 788.77,
+    "QQQM": 274.73,
+    "DRAM": 40.05,
+    "IBKR": 82.16,
+    "MUU": 13.78,
+    "LITX": 8.27,
+    "NOK": 8.14
   },
   "sentKeys": [
-    "2026-11-30:rsi:9906.TW:low",
-    "news:683cab126c",
     "news:3347203cf5",
     "news:28b3010620",
     "news:119b50a4f8",
@@ -255,17 +253,19 @@
     "news:9b4d1d9180",
     "news:9f51ab4663",
     "sharp_extreme:LITX:2026-12-22",
-    "news:b71d3d4afd"
+    "news:b71d3d4afd",
+    "news:befcbdd321",
+    "news:09e82c0ffe"
   ],
   "alertCooldowns": {
     "sig_flip:2454.TW:hold_bull->buy": "2026-12-11",
     "sig_flip:NOK:sell->strong_sell": "2026-12-17",
     "sig_flip:2454.TW:buy->hold_bull": "2026-12-16",
     "rsi:9906.TW:low": "2026-12-16",
-    "extreme_sig:MUU:strong_sell": "2026-12-16",
+    "extreme_sig:MUU:strong_sell": "2026-12-23",
     "price_above:MUU:11.8": "2026-12-17",
     "extreme_sig:LITX:strong_sell": "2026-12-16",
-    "price_above:LITX:7.4": "2026-12-16",
+    "price_above:LITX:7.4": "2026-12-23",
     "extreme_sig:NOK:strong_sell": "2026-12-18",
     "price_above:NOK:7.9": "2026-12-18",
     "sig_flip:NOK:strong_sell->sell": "2026-12-11",
@@ -286,7 +286,7 @@
     "rsi:0451.HK:low": "2026-12-16",
     "price_below:GOOG:260": "2026-12-16",
     "sig_flip:009816.TW:strong_buy->buy": "2026-12-16",
-    "price_below:3800.HK:0.42": "2026-12-16",
+    "price_below:3800.HK:0.42": "2026-12-23",
     "price_below:0451.HK:0.32": "2026-12-16",
     "sig_flip:CSPX.L:buy->strong_buy": "2026-12-17",
     "sig_flip:GOOG:buy->hold_bull": "2026-12-17",
