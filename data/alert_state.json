@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "lastRunAt": "2026-12-23T23:01:49+08:00",
+  "lastRunAt": "2026-12-24T03:36:56+08:00",
   "lastMarketSignal": "sell",
   "lastConfirmedMarketSignal": "trim_bounce",
   "lastUsMarketSignal": "hold_wait",
@@ -33,7 +33,7 @@
     "NOK": "strong_sell"
   },
   "lastStockPrices": {
-    "GOOG": 285.94,
+    "GOOG": 285.29,
     "2454.TW": 3510.0,
     "009816.TW": 12.75,
     "6274.TWO": 509.0,
@@ -47,18 +47,15 @@
     "1316.TW": 8.14,
     "9906.TW": 26.7,
     "2002.TW": 17.35,
-    "CSPX.L": 794.18,
-    "QQQM": 277.36,
-    "DRAM": 40.55,
-    "IBKR": 82.25,
-    "MUU": 14.15,
-    "LITX": 8.42,
-    "NOK": 8.23
+    "CSPX.L": 792.88,
+    "QQQM": 277.91,
+    "DRAM": 40.58,
+    "IBKR": 81.92,
+    "MUU": 13.83,
+    "LITX": 8.48,
+    "NOK": 8.25
   },
   "sentKeys": [
-    "sharp_extreme:MUU:2026-11-30",
-    "price_above:MUU:11.8",
-    "sharp_extreme:LITX:2026-11-30",
     "price_above:LITX:7.4",
     "price_above:NOK:7.9",
     "sharp_move:GOOG:2026-11-30:up",
@@ -255,7 +252,10 @@
     "sharp_extreme:LITX:2026-12-23",
     "sharp_move:9906.TW:2026-12-23:down",
     "news:bedd9dec8c",
-    "news:ebdee3b925"
+    "news:ebdee3b925",
+    "news:7b3aabd293",
+    "news:0cd9648ad3",
+    "news:681d851cc5"
   ],
   "alertCooldowns": {
     "sig_flip:2454.TW:hold_bull->buy": "2026-12-11",
@@ -263,14 +263,14 @@
     "sig_flip:2454.TW:buy->hold_bull": "2026-12-16",
     "rsi:9906.TW:low": "2026-12-16",
     "extreme_sig:MUU:strong_sell": "2026-12-23",
-    "price_above:MUU:11.8": "2026-12-17",
+    "price_above:MUU:11.8": "2026-12-24",
     "extreme_sig:LITX:strong_sell": "2026-12-16",
     "price_above:LITX:7.4": "2026-12-23",
     "extreme_sig:NOK:strong_sell": "2026-12-18",
     "price_above:NOK:7.9": "2026-12-18",
     "sig_flip:NOK:strong_sell->sell": "2026-12-11",
     "mkt_midweek_extreme:strong_sell": "2026-12-08",
-    "price_below:6274.TWO:680": "2026-12-17",
+    "price_below:6274.TWO:680": "2026-12-24",
     "sig_flip:1316.TW:sell->strong_sell": "2026-12-22",
     "extreme_sig:1316.TW:strong_sell": "2026-12-10",
     "price_above:1316.TW:8.6": "2026-12-18",
