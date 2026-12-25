@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "lastRunAt": "2026-12-25T10:44:13+08:00",
+  "lastRunAt": "2026-12-25T22:58:58+08:00",
   "lastMarketSignal": "trim_bounce",
   "lastConfirmedMarketSignal": "trim_bounce",
   "lastUsMarketSignal": "hold_bull",
@@ -56,10 +56,6 @@
     "NOK": 8.28
   },
   "sentKeys": [
-    "news:e572959fcd",
-    "2026-12-03:event_d0:2026-12-03:NVIDIA GTC 華府大會 ＆",
-    "2026-12-03:event_d1:2026-12-04:美國 11 月非農就業報告（NFP）",
-    "news:08948a5ee4",
     "news:9d40a85431",
     "news:b9d08d5adb",
     "sharp_move:6274.TWO:2026-12-03:up",
@@ -255,7 +251,11 @@
     "news:70af4d5e74",
     "news:9327c67c02",
     "news:f512c66a5e",
-    "news:6752dcafa1"
+    "news:6752dcafa1",
+    "news:df8e0ab3ff",
+    "news:2226708775",
+    "news:5bb9997bce",
+    "news:ca0b7b0a43"
   ],
   "alertCooldowns": {
     "sig_flip:2454.TW:hold_bull->buy": "2026-12-11",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T10:44:13+08:00",
-  "updatedAtTaipei": "2026/12/25 10:44 台北時間",
+  "updatedAt": "2026-12-25T22:58:58+08:00",
+  "updatedAtTaipei": "2026/12/25 22:58 台北時間",
   "sourceStatus": {
     "yahoo": "ok (30/30)",
     "twse": "ok",
@@ -9,12 +9,12 @@
     "news": "ok (8)"
   },
   "fx": {
-    "USD_TWD": 32.98,
-    "USD_TWD_chg": -0.07,
-    "USD_TWD_pct": -0.21,
-    "HKD_TWD": 4.214,
-    "HKD_TWD_pct": -0.11,
-    "USD_JPY": 161.87
+    "USD_TWD": 32.99,
+    "USD_TWD_chg": -0.06,
+    "USD_TWD_pct": -0.2,
+    "HKD_TWD": 4.215,
+    "HKD_TWD_pct": -0.09,
+    "USD_JPY": 161.8
   },
   "indices": [
     {
@@ -327,6 +327,13 @@
   ],
   "news": [
     {
+      "title": "【1224台股盤前】急殺1,396點外資反手買超約略104億！盤面動能猶存蓄勢反彈，動能排行鎖定【中華資安】【安碁資訊】【浩鼎】｜豐雲學堂2026 年 12 月",
+      "source": "永豐金證券",
+      "published": "12/25 17:11",
+      "tag": "台股",
+      "link": "https://news.google.com/rss/articles/CBMilwVBVV95cUxNMlZxUDg0VkU1MG5sSmt1Y0drcUxHNW9UNHg1ZE04UHlXVlAwcEE2cUFzTV91Q3V4UWpXa3ExU3d2ZUFEOURlcDYzbzZkMGhQZ1VuVEFKbGZVa1VmRWlzN3RrRHo4a2pRWnZSV1FjajlnSzBkU2VVMnNDVGtJNFBDdURhVXRoNmtkaTA3eFhKV3dDZDhSRURVRzNWaVpRenUyQmRiWWw5aTlyUjZhSWlqSl96Qmk3ZUptZnZQeXgyVnlTNXAtQUtLWGdJNnlMTEFPTmtWR3g2eldRQ1JMaFE3VWFWNzhscGpUSXJMRktGczU2cmVCSkI2TFBWb180YW10M256SWVjVkpTdkNZOUo4RTA1RWtwOTQyWWRWZU5ZNzhBcmQ1SEQxRjkwbWRucUIyZU94T3hJNW9XTUZ5Z3pTbnBuYXZUTnRpWmZJbEFpam9vbllRZnNfSGVGTVhaeGhmTlNMdmlMVVI3eGU3R3FSRlJad0YxVjRZSDFSSEc3WFpGUkdTb21lal9JS2tQOEZQTi1JS1NCeTFnR280dy1zS1NaRnZPWmpIOUFKT2gxMWdORzNUWnRHbmlvRkdwODAxS2hIU1hkVS0zbW4yNlRuWm9TbVl2c3ZPdnZ2NG1tQWZWU2xWWkhmSC1QVHBDY2xCU1VVenFHWGJVNHQtSlZzUlZVa0J1ZjJLU3o0RVBIdnl6c1JtVWI2bVd5X3lCSFBsd0FyUVFoNHBITWpXVGFfamNxZ2lWUWQyX3Z2SXBMRXRjblhnQUFlR2dNVFdZeUVQMkRRemd1SWlnVDgxQzZ3Rm01VHFsdHN4UThUSVZWbXNkV09nYVNsa3hTUTRwSWxKLUNDUGFiQTZoYWpEUEtnOWpvQW40c2c?oc=5"
+    },
+    {
       "title": "阮慕驊點出AI最大隱憂！台積電訂單滿到2027年 小心供應鏈從缺貨走向過剩",
       "source": "Yahoo股市",
       "published": "12/25 07:45",
@@ -334,53 +341,46 @@
       "link": "https://news.google.com/rss/articles/CBMiwgNBVV95cUxQd2JIaF9WdGhfYWhQZjI3UnBHSE8zT2dOMUlEU1JsLWllOVJBTi00TG9tdEtITW5HUl9yMDB0RG1FQnpmSFFMdVFJRk1YMHNGWF9GT1pHc3BRTk5oRkNZZ0lGWVV5dTdvWE01emNIdG14Vnd1ZTFkc0hjblZYTWQtQUdXZ3V0X3N4dENsZEtTVExZOGVzbFhFbHl6TGNweEJnYi1KVFJ0ZmYtVU54aERtel9WeF93ZFg4YVdBNFZNY2RZbGExVWNSbTJjY0lWaHprUU14ZGd6ejYtbGk3Qjh1WEljbVdmVTJyWjVSUzNtY1EwZzVndm9BaXlYdG9QbXVPQnRLc1B4N1Vod1ZIYlpKTW9YWERpX1l2c2RrTzJxWElmXzJyRTA2NFhSbTlBbEJ6WU1QSnRJb2FqREFlTWc3ZVdQYjJCWlVQOEF4Z3h5dExVTTVwYlQ2NEJoMVpQRGd4aGdJNEt1dnJwU1VHQWxWTkVnQ3RZU2s4d2JMR180NEdQU0trX045WVktYnJyTHBoWE9QdVhVTlhRalgtQzBTV0diODV2V3VXYmgwSmdBX1l5c1lkZHJjaVV3eUdQWHYyWVE?oc=5"
     },
     {
-      "title": "今日漲停股｜AI散熱與機器人強勢反彈，奇鋐、所羅門、浩鼎強攻漲停，台股量縮勁揚768點 1224｜豐雲學堂2026 年 12 月",
-      "source": "永豐金證券",
-      "published": "12/25 05:56",
+      "title": "台積電明年產能傳早已賣光！專家示警「不敢太樂觀」：2028年恐迎AI新考驗- 上市櫃",
+      "source": "旺得富理財網",
+      "published": "12/25 06:39",
       "tag": "台股",
-      "link": "https://news.google.com/rss/articles/CBMiogRBVV95cUxObkh3SkJJWUtCRHktQjlkVWpYS1hLdXNtLXFYYWpCcFJnc2FnUEgyNEFqUVh4SVNkejdLMWpYWWIwWnFwbVk5ZXJ6SHRUS2NORWoxNEpMeHRIUzZzYlhwdlZjTVB3dXppYkg2d1JtU0ZfMHdfaGZGTm5hVHZzOVVfZTRrV0F5WnVySGkxTnQwS0Y2ODZkazNtYjJFM2pPSUh1c1N5VHdEWHJBdGZrWmk5VVVqNFdZYzdRUmM5TTYydV9KdmVXRTFxRWNqTGZTRGpiMTdfOGtBWmVENWNHUFMyVFRMSk9qSXVfOXpudGZ5LXRLd25jbGJud0JCSW1zdE1KUjhlU0hGWmdyMjR6dUQ3dm4wVlhDRGhrVFMxRUttUzdaQXlzaFVDaHE0eHVCMkRQRVhwNDUteHJUN2NzeUl2YVFoUW1na0xKQnNGNzV5aGdpNXg1SzdOOG1aOFdtNjdUX0VSX25TZzRKMFpoendrWjJYalBNQWxHeUdOd09kTUhVY0JXVWlkalBkUWVyUmdHTjhHd0paM3hYLVdNOFJmWEN2dlZGd1NXUjFuQ2FITi10QmpQd0JqcFVfcVFCcklGZFlhcGhtSUduWG9ZdWUxdng4OVdhd0NPem5PeUk4TDhxMzQwVEQzTl8xSEUzaDJTdE5IZF9rTFVQclZvQU1KRmRQVEZKV1c5X0o0Um55bEZ4T25TNVJVSl9QbDBLLTZjZHc?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBDdko1TmFZWVR1dDVOeUI2aDVrc3RZZVpWR3QtVWRWeWx2eGg0NWdRMUN6b1ROeGxjM053SEprQzFNWndlU0pCMTdBQmhaYW5MbUp1TDlmdVJONHZfZU04VnRMcTR0NXRvMWc?oc=5"
     },
     {
-      "title": "1／14登場！台積電法說3焦點受矚- 日報",
-      "source": "工商時報",
-      "published": "12/25 03:00",
+      "title": "台積電還能再擴張？龔明鑫曝魏哲家「吃光桌上食物」超狂策略：對手永遠追不上",
+      "source": "鉅亨網",
+      "published": "12/25 21:35",
       "tag": "台股",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE05Mkt6YjFXSHVkblc3Z0NYekF5ZHhVLS1ENTg3XzI1MjNnZndYU1VaeE5VRGZxUzVTMWpibTRUNzVLWUo0OTNYTFZOOU9vb2JRM3BQTG1aRDk4LTJSVXhN?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5RalBHZU92clR5SkRJQ3p6eUpJT3pLXzRzVDh5aEZTeTdJbEhiN0RyQTVGeEZ5LVc3SmI2bmUwMEowRjRNUEFGUEV1WWYzTjg?oc=5"
     },
     {
-      "title": "台股拚重返40K 先過「升息、美債、晶片法」三關",
-      "source": "經濟日報",
-      "published": "12/25 04:17",
-      "tag": "台股",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9CbklMeGcyU2tFTmxudFNqZUp0eHlBclVYVWRrZmFMczRUVlJqbnNjbjltbVVRU1hma2FWeEEyY2NubkQ4WVlTQjd6aXZHV0xFX05KM3FsMGIxUdIBX0FVX3lxTFA2eDdjM3hPMTVFaGR6VWxqckZrVE5OSy13ZTl5TW40ZlVPLXg2cF9QRzhBNHJ6YklIM2hiZkxmYVpvakdxaTNmUHRid1JLQXJiMXZ6WTB4TExlLVZUYjZz?oc=5"
-    },
-    {
-      "title": "美國擴大晶片出口管制，輝達中國業務添變數",
-      "source": "TechNews 科技新報",
-      "published": "12/25 08:52",
+      "title": "AI晶片戰打翻天！輝達、博通搶破頭 外媒直指台積電是「通吃」最大贏家",
+      "source": "自由財經",
+      "published": "12/25 15:15",
       "tag": "美股",
-      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPQkx0REdscFQyN285X3pDOGxfMk83cVB5aGpiamZnSUJJTl9xY2JfeWxxX1V4bkNDdTgzZ0tPa0dadWFpdzFqSEJUV0hLZ2dsZl9RU20zQ2xrbkpvUXFmR0padklXWUpFYllQNGdTRTM2dmJYazZNYkNrZWVRUXV2VjRhVlBTT3c?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5WeGRJM0JxaFc1dVN4OFoxYVMxRktMcjdkeVZjTmF3dE1FbVBvV2Ria2Z5UjQ4b041Zy1VS1RvQi1KNXE4M2k1U19xNG5uRS1tQ1NRWUhDVEZwZmc1YlF30gFkQVVfeXFMT2I3cnNOMC1iSUhKMi1oVmprQ2I4RDRPQlI5aTk5TXYxRjdDcFF5Wlc4Wmpad0xPaEVHUGhUNGFUMWFUUi15MnNveVhyeGh2a3lfbE1GNmQ0ZnBDclJPOVNLR0lfWg?oc=5"
     },
     {
-      "title": "整理包／川普將簽晶片管制法案！輝達會受惠？四大措施一次看| 全球財經| 全球",
-      "source": "UDN",
-      "published": "12/25 07:49",
+      "title": "《大賣空》貝瑞看好博通接棒輝達！押注AI晶片市場洗牌 空頭布局仍未撤",
+      "source": "Yahoo股市",
+      "published": "12/25 16:20",
       "tag": "美股",
-      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9vTTJRSFRGc0hIa0FJM21PdGNjMTR5Qmp5UU5KY25ONjJ6WGt5SG8wTEVFMHRZbUUwcjJZTk5fdnFaTml3cmJFLWdIOWxVZ1hC?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMisgNBVV95cUxQbnF1SVpZM0dUZlZVRE1wd09vWVJRdi1oNHoxX3dLVXhuMFNRSUpQY1Q5UDI4R1RrYjVoZTVwX1BMeGUwZEhjZzhJT2JHSnRIQXRuMjlIc0lCclM2eFZRenZCNU8zdlJCUEc2V2s2RlpnMVAzQVhwR3EwUG5aeHJrTEk0elAyeFMxX18zOWtsSnNyMnBuZXRFa0gyc3QzQ25sRE5iR1JqRktFeUFGdW56LVRmSTAzUUl6U2dXd014eW42NFdNRFVTMmxpQkdtTXNjZXRFZGdXNjVFOE9sdUIwNHVjSjAtckRoX0xRRTlKZFJoTDNYX3RXdExZemNuTUk1ZEx0dGc4a2oxWEpacFJxeFpuZTNEUnlZTVlRX2UyODJwQ0kwY0hJMllBcnRobG53cExkZDUwQjJvUFBaZnZSY2hRWWl5eDFKZ29tQzhOY29zV1ZtenlZcjhuaERXQTFKWjhlUWZmYVc0VnBfaG1qQ3ZpTlNxZEVOWUdXdUdaSVJZWFdUMzZ1TnBHYmRxNlFNTjA5SnJ6Q2hQZHhlWmRUaGxLUkJZbVdXaTRuMXZPOFBBUQ?oc=5"
     },
     {
-      "title": "輝達撒2.3兆台幣成「AI央行」 明年出手卻恐縮水",
-      "source": "三立新聞",
-      "published": "12/25 03:18",
+      "title": "SpaceX傳砸2500億美元買輝達晶片！從「算力荒」到「天際線」 馬斯克、黃仁勳牽動台廠5大投資賽道",
+      "source": "財訊",
+      "published": "12/25 13:10",
       "tag": "美股",
-      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE85akctMFdPODVoay01RjF1OUVBMnZ3VnhuWVg1V292Zm8tMjBsVzdldGZVZjExdE9TamExZ0ktdEF5RFJsTk1OX0tpNA?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBPMVZkX2ZjT3BKZHRwS2Ezc3FsbUJucGJKM1NwcjlLV1lpXzN6UGxtWGJ2Sk5TaWFMendCcjdVSDlsS0VJYnNtSkxEQmtSU0xUbmdJeUNCOUZ4dVREUG1DcmxkZDNMSV9BQkJpUmtzWVB5cVdnSXN1N0ZGVQ?oc=5"
     },
     {
-      "title": "輝達最新薪資曝光！軟體工程師、業務底薪上看1,400萬元，賣AI和做AI一樣值錢",
-      "source": "數位時代",
-      "published": "12/25 08:18",
+      "title": "約2年間25億美元伺服器與輝達受管制晶片疑流入中國！《紐時》揭走私網絡，台灣2名美超微員工與1 名輝達經理遭起訴",
+      "source": "風傳媒",
+      "published": "12/25 19:10",
       "tag": "美股",
-      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5MelREeEpZUlFiekF1cjNPcE9hNEhfdWMtQkxLSVlRWng1NFFOUlZnNzJ4cU5NaVF6ZFZsS25tY1ZPOW9ULVFINERVNlZqRjctQjZBejRJd1ZXbFF2VVdjc3hmRVJfQ1hlOWdXeHJBM0FzN3dwSHNTVQ?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5qdXZHSHVYRzB3UUhTNjFyVVY2UG5vdWVZMno5alJRRUVqbHlPNDJ0N2Yyby1aaWlBTnViSjg5NEF2X1F6YkpIUGhoQUpCZw?oc=5"
     }
   ],
   "stocks": [
@@ -2224,7 +2224,7 @@
     "macro": {
       "badge": "利率鈍化・相對中性",
       "tone": "watch",
-      "summary": "美債 10Y 殖利率 5.03%（半年線 120MA=4.90%，偏離 +13 bps）、USD/TWD 32.98、USD/JPY 161.9。市場已逐步適應目前利率區間（相對半年線未見失控急飆），高利率常態下配置重現金流與核心龍頭、避開高槓桿與營建。",
+      "summary": "美債 10Y 殖利率 5.03%（半年線 120MA=4.90%，偏離 +13 bps）、USD/TWD 32.99、USD/JPY 161.8。市場已逐步適應目前利率區間（相對半年線未見失控急飆），高利率常態下配置重現金流與核心龍頭、避開高槓桿與營建。",
       "tnxMa120": 4.9,
       "tnxShockBps": 13
     }
@@ -2239,7 +2239,7 @@
       "categoryLabel": "關鍵價位觸發",
       "title": "6274 台燿 觸及下檔觸發價 680（現 520.0）",
       "detail": "跌破 680 短線支撐，檢視籌碼停損是否出清",
-      "time": "12/25 10:44",
+      "time": "12/25 22:58",
       "symbol": "6274.TWO"
     },
     {
@@ -2251,7 +2251,7 @@
       "categoryLabel": "關鍵價位觸發",
       "title": "3800.HK 協鑫科技 觸及下檔觸發價 0.42（現 0.4）",
       "detail": "跌破 HK$0.42 創低，維持留待抵稅策略勿慌賣",
-      "time": "12/25 10:44",
+      "time": "12/25 22:58",
       "symbol": "3800.HK"
     },
     {
@@ -2263,7 +2263,7 @@
       "categoryLabel": "關鍵價位觸發",
       "title": "0451.HK 時代數字 觸及下檔觸發價 0.32（現 0.31）",
       "detail": "跌破 HK$0.32 低流動性提醒",
-      "time": "12/25 10:44",
+      "time": "12/25 22:58",
       "symbol": "0451.HK"
     },
     {
@@ -2275,7 +2275,7 @@
       "categoryLabel": "關鍵價位觸發",
       "title": "9906 欣巴巴 觸及下檔觸發價 28.5（現 26.15）",
       "detail": "跌破 28.5 創 52 週新低，留意流動性風險",
-      "time": "12/25 10:44",
+      "time": "12/25 22:58",
       "symbol": "9906.TW"
     },
     {
@@ -2287,7 +2287,7 @@
       "categoryLabel": "強烈訊號警戒",
       "title": "MUU 美光 2 倍做多 ETF 處於「強烈建議賣出」（13.49｜日 -2.67%）",
       "detail": "嚴禁攤平！趁單日大彈（如漲逾 +10% 或反彈觸及 $11.5–$14）果斷分批賣出降槓桿止血。",
-      "time": "12/25 10:44",
+      "time": "12/25 22:58",
       "symbol": "MUU"
     },
     {
@@ -2299,7 +2299,7 @@
       "categoryLabel": "關鍵價位觸發",
       "title": "MUU 美光 2 倍做多 ETF 觸及上檔觸發價 11.8（現 13.49）",
       "detail": "急彈站上 $11.8！立刻把握反彈窗口分批出清降槓桿！",
-      "time": "12/25 10:44",
+      "time": "12/25 22:58",
       "symbol": "MUU"
     },
     {
@@ -2311,7 +2311,7 @@
       "categoryLabel": "強烈訊號警戒",
       "title": "LITX LITE 2 倍做多 ETF 處於「強烈建議賣出」（8.36｜日 -3.91%）",
       "detail": "絕不攤平、絕不長抱！趁大幅反彈（$7.4 以上或急漲紅盤）立刻果斷出清降倉。",
-      "time": "12/25 10:44",
+      "time": "12/25 22:58",
       "symbol": "LITX"
     },
     {
@@ -2323,7 +2323,7 @@
       "categoryLabel": "關鍵價位觸發",
       "title": "LITX LITE 2 倍做多 ETF 觸及上檔觸發價 7.4（現 8.36）",
       "detail": "急彈站上 $7.4！把握反彈窗口立刻降倉止血！",
-      "time": "12/25 10:44",
+      "time": "12/25 22:58",
       "symbol": "LITX"
     },
     {
@@ -2335,7 +2335,7 @@
       "categoryLabel": "強烈訊號警戒",
       "title": "NOK 諾基亞 Nokia 處於「強烈建議賣出」（8.28｜日 -0.12%）",
       "detail": "趁反彈紅盤優先出清，簡化帳戶並優先回補現金或轉進核心指數。",
-      "time": "12/25 10:44",
+      "time": "12/25 22:58",
       "symbol": "NOK"
     },
     {
@@ -2347,7 +2347,7 @@
       "categoryLabel": "關鍵價位觸發",
       "title": "NOK 諾基亞 Nokia 觸及上檔觸發價 7.9（現 8.28）",
       "detail": "反彈站上 $7.9 月線之上，優先出清簡化倉位！",
-      "time": "12/25 10:44",
+      "time": "12/25 22:58",
       "symbol": "NOK"
     },
     {
@@ -2359,25 +2359,26 @@
       "categoryLabel": "外資籌碼異動",
       "title": "外資現貨單日大舉買超 +253.0 億（期貨淨額 -99,484 口）",
       "detail": "外資現貨 +253.0 億（佔量 +4.3%）、台指期未平倉淨額 -99,484 口；投信 -49.9 億、自營 +20.7 億；上市融資 +1.6 億。外資期貨空單偏高屬短線干擾，不因單日籌碼砍掉核心指數，但反彈優先調節弱勢股。",
-      "time": "12/25 10:44"
+      "time": "12/25 22:58"
     },
     {
-      "id": "news:f512c66a5e",
-      "dedupKey": "news:f512c66a5e",
+      "id": "news:df8e0ab3ff",
+      "dedupKey": "news:df8e0ab3ff",
       "cooldownDays": 0,
       "severity": "high",
       "category": "breaking_news",
-      "categoryLabel": "總經重大消息",
-      "title": "今日漲停股｜AI散熱與機器人強勢反彈，奇鋐、所羅門、浩鼎強攻漲停，台股量縮勁揚768點 1224｜豐雲學堂2026 年 12 月",
-      "detail": "永豐金證券 ・ 12/25 05:56（催化詞：漲停）",
-      "time": "12/25 10:44",
-      "link": "https://news.google.com/rss/articles/CBMiogRBVV95cUxObkh3SkJJWUtCRHktQjlkVWpYS1hLdXNtLXFYYWpCcFJnc2FnUEgyNEFqUVh4SVNkejdLMWpYWWIwWnFwbVk5ZXJ6SHRUS2NORWoxNEpMeHRIUzZzYlhwdlZjTVB3dXppYkg2d1JtU0ZfMHdfaGZGTm5hVHZzOVVfZTRrV0F5WnVySGkxTnQwS0Y2ODZkazNtYjJFM2pPSUh1c1N5VHdEWHJBdGZrWmk5VVVqNFdZYzdRUmM5TTYydV9KdmVXRTFxRWNqTGZTRGpiMTdfOGtBWmVENWNHUFMyVFRMSk9qSXVfOXpudGZ5LXRLd25jbGJud0JCSW1zdE1KUjhlU0hGWmdyMjR6dUQ3dm4wVlhDRGhrVFMxRUttUzdaQXlzaFVDaHE0eHVCMkRQRVhwNDUteHJUN2NzeUl2YVFoUW1na0xKQnNGNzV5aGdpNXg1SzdOOG1aOFdtNjdUX0VSX25TZzRKMFpoendrWjJYalBNQWxHeUdOd09kTUhVY0JXVWlkalBkUWVyUmdHTjhHd0paM3hYLVdNOFJmWEN2dlZGd1NXUjFuQ2FITi10QmpQd0JqcFVfcVFCcklGZFlhcGhtSUduWG9ZdWUxdng4OVdhd0NPem5PeUk4TDhxMzQwVEQzTl8xSEUzaDJTdE5IZF9rTFVQclZvQU1KRmRQVEZKV1c5X0o0Um55bEZ4T25TNVJVSl9QbDBLLTZjZHc?oc=5"
+      "categoryLabel": "個股重大消息",
+      "title": "美光（MU）股價走勢：2026 下半年怎麼走？2027-2030 目標價一次看",
+      "detail": "Mitrade ・ 12/25 17:28（催化詞：目標價）",
+      "time": "12/25 22:58",
+      "symbol": "DRAM",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOekFqRV9pMkszU0J4RG5LdXc2Ri1XWTkzdHFIWDlFYm5DdTFsZVBWdTVlWVpZcXYzbFBqRXZHQ3lNUVp1c1N5c2RSakFOQnV3ZXR1LWJkUEIySzA3TU9VRlQ3MjBDTDNxeGhXeUdtZzdPMkxBUlVfb05LLUVuVUJTaExCS1h2dEt4dHp4dnlYdDA?oc=5"
     }
   ],
   "dataHealth": {
     "status": "healthy",
     "label": "資料正常（台／美假日校正）",
-    "checkedAtTaipei": "2026/12/25 10:44 台北時間",
+    "checkedAtTaipei": "2026/12/25 22:58 台北時間",
     "holidayAware": true,
     "signalsFrozen": false,
     "tw": {
