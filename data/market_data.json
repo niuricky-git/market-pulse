@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26T03:20:28+08:00",
-  "updatedAtTaipei": "2026/12/26 03:20 台北時間",
+  "updatedAt": "2026-12-26T10:34:10+08:00",
+  "updatedAtTaipei": "2026/12/26 10:34 台北時間",
   "sourceStatus": {
     "yahoo": "ok (30/30)",
     "twse": "ok",
@@ -327,60 +327,60 @@
   ],
   "news": [
     {
-      "title": "【1224台股盤前】急殺1,396點外資反手買超約略104億！盤面動能猶存蓄勢反彈，動能排行鎖定【中華資安】【安碁資訊】【浩鼎】｜豐雲學堂2026 年 12 月",
-      "source": "永豐金證券",
-      "published": "12/25 17:11",
-      "tag": "台股",
-      "link": "https://news.google.com/rss/articles/CBMilwVBVV95cUxNMlZxUDg0VkU1MG5sSmt1Y0drcUxHNW9UNHg1ZE04UHlXVlAwcEE2cUFzTV91Q3V4UWpXa3ExU3d2ZUFEOURlcDYzbzZkMGhQZ1VuVEFKbGZVa1VmRWlzN3RrRHo4a2pRWnZSV1FjajlnSzBkU2VVMnNDVGtJNFBDdURhVXRoNmtkaTA3eFhKV3dDZDhSRURVRzNWaVpRenUyQmRiWWw5aTlyUjZhSWlqSl96Qmk3ZUptZnZQeXgyVnlTNXAtQUtLWGdJNnlMTEFPTmtWR3g2eldRQ1JMaFE3VWFWNzhscGpUSXJMRktGczU2cmVCSkI2TFBWb180YW10M256SWVjVkpTdkNZOUo4RTA1RWtwOTQyWWRWZU5ZNzhBcmQ1SEQxRjkwbWRucUIyZU94T3hJNW9XTUZ5Z3pTbnBuYXZUTnRpWmZJbEFpam9vbllRZnNfSGVGTVhaeGhmTlNMdmlMVVI3eGU3R3FSRlJad0YxVjRZSDFSSEc3WFpGUkdTb21lal9JS2tQOEZQTi1JS1NCeTFnR280dy1zS1NaRnZPWmpIOUFKT2gxMWdORzNUWnRHbmlvRkdwODAxS2hIU1hkVS0zbW4yNlRuWm9TbVl2c3ZPdnZ2NG1tQWZWU2xWWkhmSC1QVHBDY2xCU1VVenFHWGJVNHQtSlZzUlZVa0J1ZjJLU3o0RVBIdnl6c1JtVWI2bVd5X3lCSFBsd0FyUVFoNHBITWpXVGFfamNxZ2lWUWQyX3Z2SXBMRXRjblhnQUFlR2dNVFdZeUVQMkRRemd1SWlnVDgxQzZ3Rm01VHFsdHN4UThUSVZWbXNkV09nYVNsa3hTUTRwSWxKLUNDUGFiQTZoYWpEUEtnOWpvQW40c2c?oc=5"
-    },
-    {
-      "title": "阮慕驊點出AI最大隱憂！台積電訂單滿到2027年 小心供應鏈從缺貨走向過剩",
+      "title": "台積電2027年產能傳全被搶光！AI伺服器增速恐驟降至8％ 專家示警：2028年恐迎產能過剩考驗",
       "source": "Yahoo股市",
-      "published": "12/25 07:45",
+      "published": "12/26 06:50",
       "tag": "台股",
-      "link": "https://news.google.com/rss/articles/CBMiwgNBVV95cUxQd2JIaF9WdGhfYWhQZjI3UnBHSE8zT2dOMUlEU1JsLWllOVJBTi00TG9tdEtITW5HUl9yMDB0RG1FQnpmSFFMdVFJRk1YMHNGWF9GT1pHc3BRTk5oRkNZZ0lGWVV5dTdvWE01emNIdG14Vnd1ZTFkc0hjblZYTWQtQUdXZ3V0X3N4dENsZEtTVExZOGVzbFhFbHl6TGNweEJnYi1KVFJ0ZmYtVU54aERtel9WeF93ZFg4YVdBNFZNY2RZbGExVWNSbTJjY0lWaHprUU14ZGd6ejYtbGk3Qjh1WEljbVdmVTJyWjVSUzNtY1EwZzVndm9BaXlYdG9QbXVPQnRLc1B4N1Vod1ZIYlpKTW9YWERpX1l2c2RrTzJxWElmXzJyRTA2NFhSbTlBbEJ6WU1QSnRJb2FqREFlTWc3ZVdQYjJCWlVQOEF4Z3h5dExVTTVwYlQ2NEJoMVpQRGd4aGdJNEt1dnJwU1VHQWxWTkVnQ3RZU2s4d2JMR180NEdQU0trX045WVktYnJyTHBoWE9QdVhVTlhRalgtQzBTV0diODV2V3VXYmgwSmdBX1l5c1lkZHJjaVV3eUdQWHYyWVE?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMi-gNBVV95cUxNQ3YzeThWM3Nwa0otTEJKNU9XLWtfTjhPUGtzemNMbkcwWlBkQUczQzZhYkpjaU41THJGUElpQlhVZXdiaWFQaFNFNXc1ckE5OEVNOHpvaXY0TVJhaXBGTFBIamZMNjBxVDZhanB0ZlRmS3NrbXFfd1M0MldLS1VlV3ktemNyRzJEYmVxU280TXJLN0JTSFJLZ1dMdXpkdkV5d3pJcV9oZnhJYjFZckhiSGtoVjFMSFBlaFJRQ2cxTGF4bGJSeTMtWXVSa3I5dl9Mb1NjTGhlWlo0R1NFb1Z1dDQ0eVNHNmpkNWtGRkxBeng1SkU0VTdIaGtqUW1YMG9pSFZ4R1NVN3RlZDZrNEZJSkJTMlI5a09tVzRvcWFSaHUyVjhUMWdMUVFCQUxzU0oyZENWaERrOXludFhWRlUzRDJYMF9ESm5FZWdnWEdESG5lazRoeDh5WU00cTFoUUplMFBJVXhWUWV6bVlPZlBtb3l1QVcxTmk2cUs1enpoaEVLMnY2aDg0dzZhZmZkMmZMdWRoREpSa1d1ZzV6cER2ZkFVSXEzOFFJUTE4MzM5UGtRdWs3bW15UnM3YktwY0dkeGFYN0ViZmFQbk5zdUotOEQ1ZEcxLXpZTUZaZWR1WU0yOFI1a2FWSWF0bTRzR0ZjU3JWaXpURHNJZw?oc=5"
     },
     {
-      "title": "台股年漲三成！拚擴大戰果六利多助威| 股市要聞| 股市",
+      "title": "【1224台股盤後】外資回補強彈逾768點，台股重返38,000大關！明日台股休市，外本比鎖定【材料-KY】、【瑞祺電通】、【中磊】",
+      "source": "永豐金證券",
+      "published": "12/26 08:39",
+      "tag": "台股",
+      "link": "https://news.google.com/rss/articles/CBMi5ARBVV95cUxOaklHR0dFZzRrMkhGZUhkYlpXQi1OLUJyN21WN0Z5YkY5dERnR01uNU85UnpJMEJWOF9fdENESnNEbnVReEU4YjU0MmM2SDVCalN6V1A2b2kta210MXZXRjVfbTR2WExyNnd6VWFrRy1rV0ZPRG83ZDdQS0ZaUDZFQTZDNDlucGZsMklUeGxmVVFMd292WUVHVGxqRk9QUHAxM25qYU10bHVJVVg3SmlNcFZPd1ZKMVUxcnFJNUt3SUFWMnBDaXVWZzJxQnpLTnBoTHVUMWFUMkhjcUdpcXFidF9pdFdZVFJvdUNGbk1Id29LMTVKWFc2R3dqTE5YbWFJRnMwMTZ2Y3E3d0lhcm5RazNOaHlyOFExeTh2SFNMWEJNV3k4MXpTX0hlcVpMQ0dQNE5UWkl2azd6eTd0ZFJKN3hyUGxjbXEtTlVYWVduNy1PaU02QWNOSnV4QkRhNXV5YVpVVmtiVHNJSUV5cktFNUlHRGt1NXRNcG1Ddk9GTUFtRlFKM1dSNnludm5VMlN0aWVSUF9KVUdGZ01yQkYxSEpNdDN4Rjg1bG9UTkNLbTE2cTBaNkE1MjYzQTh5YjBwbktxYUVWYzFPaFROb1VVUmUxcW5RQnBBRzFCTjc1WFlOVHEwTmlxeHdzdXJyeHhsTXZacXB0VnBwd2VIaDJKcFkwNFRoREFFRERMUWJEcTZDaWNnQ1B2TkswRTdtVXF6Rk10RFEwVHJuR0FISFJGZzdMOGtuc2VTVVVGQ0M2WFJaMk45Sy1sN0hzZV95Y0JDMWxnbHJhSUEyWDN6NTZFcWhISTg?oc=5"
+    },
+    {
+      "title": "美AI政策生變！台股恐慌性殺盤近尾聲　鎖定國安基金護盤3族群",
+      "source": "ETtoday財經雲",
+      "published": "12/26 09:24",
+      "tag": "台股",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1HZy1kTGVRT1Utbzk4czg2cEI0Z2Vpbjc2SGFzWkIzby1wSDgyWG9OVS1neHpfYjVsM3ZCSDBwdUNaMklZdTJFM09HNkhtZjVfaGfSAVBBVV95cUxQQ1ZRZnFfRGxSSDM2UFlLUHpUNEVna09nbGYyeGNad0pjX0lSZEJTQ2lMZWU3RVUxeW4xckVCUzBqWmR1OTZ3S1RCRi16elZFMQ?oc=5"
+    },
+    {
+      "title": "AI鬧錢荒》點名台股12檔指標股 央行示警：AI榮景缺現金",
+      "source": "自由財經",
+      "published": "12/26 07:30",
+      "tag": "台股",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFAxRi1ISDFCV3NSLVA2X0hEMlBCa094cHZpbzJSSFpxNjJHUDA1V1F3OWdROVByTm4wQ1prRHRISnN2VHR0Nm5mSnVpeGQ5TXpzcEg4SWdZbUhMOFJIeVA40gFkQVVfeXFMTmt2NU5WazBDamw5UFJ1SUo3ZVN3S3Y0Tk1ONVpvMUdLTGFIbDBURDRzLXg1MnhLd0N2ZTVVc0FIRjFYa3A2dV9YeVVJRkc3cmU4dEwyY2lmMGpKVFFraWh1bVloYw?oc=5"
+    },
+    {
+      "title": "輝達、英特爾、超微搶載板！日本大廠產能幾乎被訂光 欣興、景碩明年開新產能",
+      "source": "Yahoo股市",
+      "published": "12/26 08:26",
+      "tag": "美股",
+      "link": "https://news.google.com/rss/articles/CBMi9AJBVV95cUxORERfT1d6V0FBU0V2MElFVG94dGdScnIyNXVYZGczZ1puZG0wTnIwR19KTGE2T05qZk5TU3BPanNvSFRVMU4zUjhtal9QdkdiWEtwOE44X0VWRi1Za1IxcElBWkk4bVo4cHpfNWkzQ3RKSTA2c1ZtQUVIbDZkSTk4Q19UcTYyV3dsSHBuREdtVzV2TGlVeWFkWXpPZVBjNFlvd0xhdlpTQTl3SzlFMEFjQUxfcUZWUGZsbFVGUk5LNnl6VjJLUDZSTzJCTDR2YWNQSzZ6ZlZXeXpKZHUybncxQTRVNzVON3FBd1BieUswVUszRGkwMGVteU54TXJodG8zMzZYaWlQZXJTQzJITjM4SlpFZTU5bFpUVkt6V1FtTmR6Um5MMVhBb1dOclJjWWhUWTY2Z3JRWXVodDNYNVNvVUtUYnA5QlI5aURMTjJQRDZ4YXk0VXpjZ2pKNTV0YjFtNVNfX2lzWXJ2aEV4X2dmT2RGN3I?oc=5"
+    },
+    {
+      "title": "輝達開源 AI 工具 nano-code2video 寫程式直接生成可編輯 3D 場景 - 商傳媒",
+      "source": "商傳媒 - SUN MEDIA",
+      "published": "12/26 09:23",
+      "tag": "美股",
+      "link": "https://news.google.com/rss/articles/CBMi7AJBVV95cUxOWmduWi1IczJXaXU4WHdSdkFYWlhkWHVNSXRienpXMXVxUGtXM1ZvM241aFZ2SU9PNVpEamdoNlZPTFBnRkMtZm5GNWttMjdpaWxySmZHN0FOQjE3U3JWSFRJX2VlVGpHR0I5cTZwbUVJNnhsM3FWc0NpRkM2c3QwMkU0aUlhTy1jTlZJVXMyQ2VDc2FnWWNNNWxkMTd2Q0dRZjJMWFhNalEzUFRvVjY4ai1fRHBrTUFhOEJEZVNfdWtlZV9UdEl6aHpvQmp4Y2gwc2FUT203bVNPMTFYWHRPUWpaVncwc0VuSzFyRWJpTmpDUHFDbE1OY1d5dmk0WjhmME1vSExDaHdab2I1RWdDR0U5T0dEWld5aU1jSXFkMThQLWxPMzJpZnVXUnN6cTVTUWxTUnh5aGlpWmxENy13M3plY0ktZHlUdi05cExOOUlJZEFsMDVMTkhfV1dtY1o5akRKV1JCSXptZ2RG?oc=5"
+    },
+    {
+      "title": "「女股神」買台積ADR 大砍輝達| 全球財經| 全球",
       "source": "UDN",
-      "published": "12/26 02:37",
-      "tag": "台股",
-      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9aZTh6b05VQVVYSGNISGkteFM1OXJuN0p4U1d5TldXUWVWZ29BWFk0WGwtYnVpMHlIaFFRbmlqdm14RDVLTHkyWU1xZW95QkNv?oc=5"
-    },
-    {
-      "title": "台積電還能再擴張？龔明鑫曝魏哲家「吃光桌上食物」超狂策略：對手永遠追不上",
-      "source": "鉅亨網",
-      "published": "12/25 21:35",
-      "tag": "台股",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5RalBHZU92clR5SkRJQ3p6eUpJT3pLXzRzVDh5aEZTeTdJbEhiN0RyQTVGeEZ5LVc3SmI2bmUwMEowRjRNUEFGUEV1WWYzTjg?oc=5"
-    },
-    {
-      "title": "「女股神」買台積ADR 大砍輝達",
-      "source": "經濟日報",
       "published": "12/26 02:04",
       "tag": "美股",
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE0ySmNwZTB4a0FXc1AwMHhsODFPNndNb3RscXgzMXloTGdaaF9VYlZzdlJZMGEzbjlmWlZRc3Nid1AxZGF5NnJVSFo4bWlUWF9EWG9ETWU0dmNyUW9O0gFiQVVfeXFMT2dtZlhkZFNuVXoyZDBCcmFicXlKZ2hxaXB3T3I0Qmo0aGViVlV2YUxEdnZ0c1k5dlA0ZUVwU0pxQy1jWDBzUXJrQ2xsbzZqWkg0UG9nYm9vaEM2RG5kY09fd2c?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE12RVIwSzBnTzJEZWJGR2s5S1RNTnlVWVQxSHpqcEVXQmpDZHp1amowSTdMMUZiMlA3dkpZdkJLZWFfU2V1QnpLTy1Ddl9SSVU2?oc=5"
     },
     {
-      "title": "【即時新聞】輝達(NVDA)股價自高點跌約40%，解析高管爭議對基本面影響！",
-      "source": "CMoney投資網誌",
-      "published": "12/25 23:06",
+      "title": "方舟ARKK大砍輝達持股近五成，砸近2千萬美元加碼台積電ADR",
+      "source": "鏈新聞 ABMedia",
+      "published": "12/26 10:21",
       "tag": "美股",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPeE1qT04xekdzcXJVQ2l3aTJrRDFReHd3N19saFNLT3dTLXZ2SXJYeUxsVW4zSFN6eEZmVFkweWhicldpOWpySldIQ1I5STVsUUZaalNhTzd4NnNGZUswT0xiWVQtMDM1Mmk3dU16UDdDMWFMWG11bEZzNHlINXZ0dHhISXd6ZUp3Y3BmVWxlUEg?oc=5"
-    },
-    {
-      "title": "AI晶片戰打翻天！輝達、博通搶破頭 外媒直指台積電是「通吃」最大贏家",
-      "source": "自由財經",
-      "published": "12/25 15:15",
-      "tag": "美股",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5WeGRJM0JxaFc1dVN4OFoxYVMxRktMcjdkeVZjTmF3dE1FbVBvV2Ria2Z5UjQ4b041Zy1VS1RvQi1KNXE4M2k1U19xNG5uRS1tQ1NRWUhDVEZwZmc1YlF30gFkQVVfeXFMT2I3cnNOMC1iSUhKMi1oVmprQ2I4RDRPQlI5aTk5TXYxRjdDcFF5Wlc4Wmpad0xPaEVHUGhUNGFUMWFUUi15MnNveVhyeGh2a3lfbE1GNmQ0ZnBDclJPOVNLR0lfWg?oc=5"
-    },
-    {
-      "title": "《大賣空》貝瑞看好博通接棒輝達！押注AI晶片市場洗牌 空頭布局仍未撤",
-      "source": "Yahoo股市",
-      "published": "12/25 16:20",
-      "tag": "美股",
-      "link": "https://news.google.com/rss/articles/CBMisgNBVV95cUxQbnF1SVpZM0dUZlZVRE1wd09vWVJRdi1oNHoxX3dLVXhuMFNRSUpQY1Q5UDI4R1RrYjVoZTVwX1BMeGUwZEhjZzhJT2JHSnRIQXRuMjlIc0lCclM2eFZRenZCNU8zdlJCUEc2V2s2RlpnMVAzQVhwR3EwUG5aeHJrTEk0elAyeFMxX18zOWtsSnNyMnBuZXRFa0gyc3QzQ25sRE5iR1JqRktFeUFGdW56LVRmSTAzUUl6U2dXd014eW42NFdNRFVTMmxpQkdtTXNjZXRFZGdXNjVFOE9sdUIwNHVjSjAtckRoX0xRRTlKZFJoTDNYX3RXdExZemNuTUk1ZEx0dGc4a2oxWEpacFJxeFpuZTNEUnlZTVlRX2UyODJwQ0kwY0hJMllBcnRobG53cExkZDUwQjJvUFBaZnZSY2hRWWl5eDFKZ29tQzhOY29zV1ZtenlZcjhuaERXQTFKWjhlUWZmYVc0VnBfaG1qQ3ZpTlNxZEVOWUdXdUdaSVJZWFdUMzZ1TnBHYmRxNlFNTjA5SnJ6Q2hQZHhlWmRUaGxLUkJZbVdXaTRuMXZPOFBBUQ?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1rYnN4MFpMd1hjbWhnb0V3RVBrRnpXbzBxVzhRUkJnTWRucXZ3b193OEZnY3Ewc1ZkN1NhOHFpTk5iY1VTV3VCWlctOFk5Vi1Yd1NTVGpzUEt6YWtmblhNcGdR?oc=5"
     }
   ],
   "stocks": [
@@ -2239,7 +2239,7 @@
       "categoryLabel": "關鍵價位觸發",
       "title": "6274 台燿 觸及下檔觸發價 680（現 520.0）",
       "detail": "跌破 680 短線支撐，檢視籌碼停損是否出清",
-      "time": "12/26 03:20",
+      "time": "12/26 10:34",
       "symbol": "6274.TWO"
     },
     {
@@ -2251,7 +2251,7 @@
       "categoryLabel": "關鍵價位觸發",
       "title": "3800.HK 協鑫科技 觸及下檔觸發價 0.42（現 0.4）",
       "detail": "跌破 HK$0.42 創低，維持留待抵稅策略勿慌賣",
-      "time": "12/26 03:20",
+      "time": "12/26 10:34",
       "symbol": "3800.HK"
     },
     {
@@ -2263,7 +2263,7 @@
       "categoryLabel": "關鍵價位觸發",
       "title": "0451.HK 時代數字 觸及下檔觸發價 0.32（現 0.31）",
       "detail": "跌破 HK$0.32 低流動性提醒",
-      "time": "12/26 03:20",
+      "time": "12/26 10:34",
       "symbol": "0451.HK"
     },
     {
@@ -2275,7 +2275,7 @@
       "categoryLabel": "關鍵價位觸發",
       "title": "9906 欣巴巴 觸及下檔觸發價 28.5（現 26.15）",
       "detail": "跌破 28.5 創 52 週新低，留意流動性風險",
-      "time": "12/26 03:20",
+      "time": "12/26 10:34",
       "symbol": "9906.TW"
     },
     {
@@ -2287,7 +2287,7 @@
       "categoryLabel": "強烈訊號警戒",
       "title": "MUU 美光 2 倍做多 ETF 處於「強烈建議賣出」（13.49｜日 -2.67%）",
       "detail": "嚴禁攤平！趁單日大彈（如漲逾 +10% 或反彈觸及 $11.5–$14）果斷分批賣出降槓桿止血。",
-      "time": "12/26 03:20",
+      "time": "12/26 10:34",
       "symbol": "MUU"
     },
     {
@@ -2299,7 +2299,7 @@
       "categoryLabel": "關鍵價位觸發",
       "title": "MUU 美光 2 倍做多 ETF 觸及上檔觸發價 11.8（現 13.49）",
       "detail": "急彈站上 $11.8！立刻把握反彈窗口分批出清降槓桿！",
-      "time": "12/26 03:20",
+      "time": "12/26 10:34",
       "symbol": "MUU"
     },
     {
@@ -2311,7 +2311,7 @@
       "categoryLabel": "強烈訊號警戒",
       "title": "LITX LITE 2 倍做多 ETF 處於「強烈建議賣出」（8.36｜日 -3.91%）",
       "detail": "絕不攤平、絕不長抱！趁大幅反彈（$7.4 以上或急漲紅盤）立刻果斷出清降倉。",
-      "time": "12/26 03:20",
+      "time": "12/26 10:34",
       "symbol": "LITX"
     },
     {
@@ -2323,7 +2323,7 @@
       "categoryLabel": "關鍵價位觸發",
       "title": "LITX LITE 2 倍做多 ETF 觸及上檔觸發價 7.4（現 8.36）",
       "detail": "急彈站上 $7.4！把握反彈窗口立刻降倉止血！",
-      "time": "12/26 03:20",
+      "time": "12/26 10:34",
       "symbol": "LITX"
     },
     {
@@ -2335,7 +2335,7 @@
       "categoryLabel": "強烈訊號警戒",
       "title": "NOK 諾基亞 Nokia 處於「強烈建議賣出」（8.28｜日 -0.12%）",
       "detail": "趁反彈紅盤優先出清，簡化帳戶並優先回補現金或轉進核心指數。",
-      "time": "12/26 03:20",
+      "time": "12/26 10:34",
       "symbol": "NOK"
     },
     {
@@ -2347,7 +2347,7 @@
       "categoryLabel": "關鍵價位觸發",
       "title": "NOK 諾基亞 Nokia 觸及上檔觸發價 7.9（現 8.28）",
       "detail": "反彈站上 $7.9 月線之上，優先出清簡化倉位！",
-      "time": "12/26 03:20",
+      "time": "12/26 10:34",
       "symbol": "NOK"
     },
     {
@@ -2359,26 +2359,26 @@
       "categoryLabel": "外資籌碼異動",
       "title": "外資現貨單日大舉買超 +253.0 億（期貨淨額 -99,484 口）",
       "detail": "外資現貨 +253.0 億（佔量 +4.3%）、台指期未平倉淨額 -99,484 口；投信 -49.9 億、自營 +20.7 億；上市融資 +1.6 億。外資期貨空單偏高屬短線干擾，不因單日籌碼砍掉核心指數，但反彈優先調節弱勢股。",
-      "time": "12/26 03:20"
+      "time": "12/26 10:34"
     },
     {
-      "id": "news:df8e0ab3ff",
-      "dedupKey": "news:df8e0ab3ff",
+      "id": "news:295d166656",
+      "dedupKey": "news:295d166656",
       "cooldownDays": 0,
       "severity": "high",
       "category": "breaking_news",
       "categoryLabel": "個股重大消息",
-      "title": "美光（MU）股價走勢：2026 下半年怎麼走？2027-2030 目標價一次看",
-      "detail": "Mitrade ・ 12/25 17:28（催化詞：目標價）",
-      "time": "12/26 03:20",
-      "symbol": "DRAM",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOekFqRV9pMkszU0J4RG5LdXc2Ri1XWTkzdHFIWDlFYm5DdTFsZVBWdTVlWVpZcXYzbFBqRXZHQ3lNUVp1c1N5c2RSakFOQnV3ZXR1LWJkUEIySzA3TU9VRlQ3MjBDTDNxeGhXeUdtZzdPMkxBUlVfb05LLUVuVUJTaExCS1h2dEt4dHp4dnlYdDA?oc=5"
+      "title": "光通訊營收明年拚暴增200％！這「聯發科小金雞」連2月營收狂飆逾5成 全年EPS估上看23.39元",
+      "detail": "Yahoo股市 ・ 12/26 10:26（催化詞：狂飆）",
+      "time": "12/26 10:34",
+      "symbol": "2454.TW",
+      "link": "https://news.google.com/rss/articles/CBMi1gNBVV95cUxNVDhUX19lWXRxSFhTVUp1X0tFMWliWlZzaVo3ZnBWMUJEUENsVmtFdWQyWFBONTBFT2d6aUVYaktnc2t3V0VkY0xTX3ZQWE5iZDFSd0V4SHp6ZE0yclhyZFdjWUhIdGpEdDZnTU1ZdEdmSnZQZFFuSkNyc1hmbWs1NTB1QmphU2IyMXNzZjBqVDdMdU5BMGp6eFlRcHc2UVVBRTBfdDdNcVVNc3pNcU5jWEkydVhfQ0FPdDJ0UC11NFFlbW9UVUd2WVU3Z2ZkbnpnczFPVTE4OXZoNGJCS19NNml2Y0I3cXRob3ZjUUJMMTFCWU15VXZDeDFuWUItMWNnQjlOdmhVNUx0azhzRGV0clVBNVJucm5BNlNnTG41bXh3dTI0ZUNJZ1FNbmJJZWVoWlVnUTU3LUFEMk1lb1RBOGlOMng3Q0VWMjdsMjNqRGJOVDFjQUJWUUNibmlkT3p6alFkNk5tTllkTG9hemc3aDRnQW1xMnVxQTl5QllvaE90OG1KQkQzc1hFcnVwUG5aVlRnbGVIdU5qUE4wX3lGZ1h2TUZNc1BhdjliQVNtNm8xTndhVnMtWXVBNmR0ZjUwUS1teXRQMW1rTG1OWXFFQzhPUnFRZw?oc=5"
     }
   ],
   "dataHealth": {
     "status": "healthy",
     "label": "資料正常（台／美假日校正）",
-    "checkedAtTaipei": "2026/12/26 03:20 台北時間",
+    "checkedAtTaipei": "2026/12/26 10:34 台北時間",
     "holidayAware": true,
     "signalsFrozen": false,
     "tw": {
@@ -2391,7 +2391,7 @@
       "lastDate": "2026-12-24",
       "expectedDate": "2026-12-24",
       "missedTradingDays": 0,
-      "isTodayHoliday": false
+      "isTodayHoliday": true
     },
     "chipsDate": "2026-12-24",
     "futuresDate": "2026-12-24",
