@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T23:35:06+08:00",
-  "updatedAtTaipei": "2026/12/31 23:35 台北時間",
+  "updatedAt": "2027-01-01T04:33:59+08:00",
+  "updatedAtTaipei": "2027/01/01 04:33 台北時間",
   "sourceStatus": {
     "yahoo": "ok (30/30)",
     "twse": "ok",
@@ -9,12 +9,12 @@
     "news": "ok (8)"
   },
   "fx": {
-    "USD_TWD": 33.09,
-    "USD_TWD_chg": 0.08,
-    "USD_TWD_pct": 0.24,
-    "HKD_TWD": 4.223,
-    "HKD_TWD_pct": 0.31,
-    "USD_JPY": 162.75
+    "USD_TWD": 33.12,
+    "USD_TWD_chg": 0.11,
+    "USD_TWD_pct": 0.33,
+    "HKD_TWD": 4.229,
+    "HKD_TWD_pct": 0.43,
+    "USD_JPY": 162.94
   },
   "indices": [
     {
@@ -65,15 +65,15 @@
       "name": "費城半導體 SOX",
       "short": "SOX",
       "region": "US",
-      "price": 9378.87,
-      "change": -112.48,
-      "changePct": -1.19,
-      "weekPct": -4.6,
-      "ma5": 9614.67,
-      "ma20": 9482.24,
-      "ma60": 10195.72,
-      "ma240": 10596.14,
-      "rsi14": 46.3,
+      "price": 9325.56,
+      "change": -165.79,
+      "changePct": -1.75,
+      "weekPct": -5.14,
+      "ma5": 9604.01,
+      "ma20": 9479.58,
+      "ma60": 10194.83,
+      "ma240": 10595.92,
+      "rsi14": 45.6,
       "high52w": 14655.29,
       "low52w": 7084.13,
       "sparkline": [
@@ -96,11 +96,11 @@
         9825.07,
         9634.8,
         9491.35,
-        9378.87
+        9325.56
       ],
       "note": "感恩節半日市強彈，距 10 月高點 11,482 仍有修復空間",
-      "ma120": 11086.72,
-      "ma200": 11113.14,
+      "ma120": 11086.27,
+      "ma200": 11112.87,
       "lastDate": "2026-12-31"
     },
     {
@@ -108,14 +108,14 @@
       "name": "那斯達克 Nasdaq",
       "short": "IXIC",
       "region": "US",
-      "price": 24477.52,
-      "change": -252.3,
-      "changePct": -1.02,
-      "weekPct": -2.2,
-      "ma5": 24884.29,
-      "ma20": 24309.17,
-      "ma60": 25089.1,
-      "ma240": 24962.56,
+      "price": 24481.42,
+      "change": -248.4,
+      "changePct": -1.0,
+      "weekPct": -2.19,
+      "ma5": 24885.07,
+      "ma20": 24309.36,
+      "ma60": 25089.16,
+      "ma240": 24962.58,
       "rsi14": 49.1,
       "high52w": 27722.75,
       "low52w": 20690.25,
@@ -139,11 +139,11 @@
         25090.63,
         24936.33,
         24729.82,
-        24477.52
+        24481.42
       ],
       "note": "單週大漲 +6.7%，重回季線之上",
-      "ma120": 25680.82,
-      "ma200": 25369.6,
+      "ma120": 25680.86,
+      "ma200": 25369.62,
       "lastDate": "2026-12-31"
     },
     {
@@ -151,15 +151,15 @@
       "name": "標普 S&P 500",
       "short": "SPX",
       "region": "US",
-      "price": 7272.31,
-      "change": -59.13,
-      "changePct": -0.81,
-      "weekPct": -1.44,
-      "ma5": 7369.41,
-      "ma20": 7239.81,
-      "ma60": 7440.18,
-      "ma240": 7314.47,
-      "rsi14": 48.4,
+      "price": 7261.5,
+      "change": -69.94,
+      "changePct": -0.95,
+      "weekPct": -1.58,
+      "ma5": 7367.25,
+      "ma20": 7239.27,
+      "ma60": 7440.0,
+      "ma240": 7314.42,
+      "rsi14": 47.8,
       "high52w": 7844.52,
       "low52w": 6316.91,
       "sparkline": [
@@ -182,11 +182,11 @@
         7418.97,
         7393.4,
         7331.44,
-        7272.31
+        7261.5
       ],
       "note": "創近 19 個月最強單週反彈 (+5.6%)",
-      "ma120": 7540.44,
-      "ma200": 7404.81,
+      "ma120": 7540.35,
+      "ma200": 7404.76,
       "lastDate": "2026-12-31"
     },
     {
@@ -194,15 +194,15 @@
       "name": "道瓊工業 Dow",
       "short": "DJI",
       "region": "US",
-      "price": 49575.62,
-      "change": -386.89,
-      "changePct": -0.77,
-      "weekPct": -1.06,
-      "ma5": 50203.03,
-      "ma20": 49766.76,
-      "ma60": 50958.98,
-      "ma240": 50594.62,
-      "rsi14": 45.2,
+      "price": 49484.17,
+      "change": -478.34,
+      "changePct": -0.96,
+      "weekPct": -1.24,
+      "ma5": 50184.74,
+      "ma20": 49762.19,
+      "ma60": 50957.46,
+      "ma240": 50594.24,
+      "rsi14": 44.5,
       "high52w": 54744.33,
       "low52w": 45057.28,
       "sparkline": [
@@ -225,11 +225,11 @@
         50481.92,
         50455.94,
         49962.51,
-        49575.62
+        49484.17
       ],
       "note": "重返 50,700 大關，傳產與金融回神",
-      "ma120": 51780.97,
-      "ma200": 50944.47,
+      "ma120": 51780.21,
+      "ma200": 50944.01,
       "lastDate": "2026-12-31"
     },
     {
@@ -237,15 +237,15 @@
       "name": "美國 10Y 公債殖利率",
       "short": "US10Y",
       "region": "RATES",
-      "price": 5.17,
-      "change": 0.12,
-      "changePct": 2.35,
-      "weekPct": 2.92,
-      "ma5": 5.07,
+      "price": 5.2,
+      "change": 0.14,
+      "changePct": 2.85,
+      "weekPct": 3.42,
+      "ma5": 5.08,
       "ma20": 4.99,
       "ma60": 5.02,
       "ma240": 4.63,
-      "rsi14": 68.3,
+      "rsi14": 69.8,
       "high52w": 5.36,
       "low52w": 3.96,
       "sparkline": [
@@ -268,7 +268,7 @@
         5.04,
         5.06,
         5.06,
-        5.17
+        5.2
       ],
       "note": "定價 12/9 FOMC 升息 1 碼，高檔壓抑長債與壽險股",
       "ma120": 4.92,
@@ -327,6 +327,13 @@
   ],
   "news": [
     {
+      "title": "權值股續帶頭衝台積電、聯發科是功臣- 日報",
+      "source": "工商時報",
+      "published": "01/01 03:00",
+      "tag": "台股",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9hZmJGcE1hdEJ1M2FmR09lM3RxZUI0ZThKQXZRdEVVVXp2SU90VDRJdHc2X2hHaU56TkJ4WGd1OFpvUWlMUFVJVXl5MFhPd2N0NHJ1MFRUdVVuNmJsVTZR?oc=5"
+    },
+    {
       "title": "【1231台股盤後】加權守穩月線上震盪、櫃買創高表態！強勢動能鎖定【中華資安】【大世科】【瑞祺電通】",
       "source": "永豐金證券",
       "published": "12/31 23:03",
@@ -341,18 +348,25 @@
       "link": "https://news.google.com/rss/articles/CBMimwNBVV95cUxPYUxTdUE0Zm1BM0Z3UE9XcXBBN2FoMFJTOThHdkhxcnhVX1hQZ2pnT3NCc2VMUWlrTVJ1QVZZUWYtdHk4aXVsY2FUbnQydmxUTzRrMkFMTnNoRlFqVVNKTmU5QUt0dm5NTWZHUFJPOFNhdHh1WnY3dkNHMnV4RXhuVm80OVRwemRsSFRERlVqSDB0NFdpZHZMdmhIN1ZNUmdISFc4aGpFRERFQmN6Tk9TMG1ZTXZyNUtOZ0tKc2s3enRuUGZPM05nb29sRjJpNVZxcGIxdlpicURGMkdOMmtjM1ZKS0ZjWDZuMHNhSjQwTUFoZ1paYm83UlExMUQwd1hLVDdNZWYzX012ZXdObkRCOE5vY1BCSVhFeDZyaDFudVBwaEhFVFF6UUhGRnRwdUNEbjlRLTVaYmpNYlpVelB1MmhiTU92SlNZT3VxU3RYNi1vczh5N1ZyeTFFX1h0akdmZHVIblMyLWNoWDdNZVp6RWhZQTdZQlM2Z3pxZUlVbnRCUkFzcHI1djFZakFlUFpoUHVIZWd6bkx3bnM?oc=5"
     },
     {
-      "title": "台股封關日外資大舉調節金融股 由買轉賣台積電3617張",
-      "source": "鉅亨網",
-      "published": "12/31 20:49",
+      "title": "法人：台股今年倒吃甘蔗",
+      "source": "UDN",
+      "published": "01/01 03:38",
       "tag": "台股",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5NZmNSSkhjNmJ0ekZnMWJQYVBMUS1lX3lIZ2NtVWNfbmJiZzY3bmNfb1JaM3hGampkbGM2SjI3c0dlTHhkVlFOU3d1WmduRms?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE02Q0Z2cDMwTWppYTQ0QmFSUkRyMlJNRUhjNG5yRU14cWVmd2xHb0FOTDFBVl9TNGozZHV0VzloN0RGQTBXdWhrU2NENkI5QXpy0gFWQVVfeXFMTS1DU2F5ZGFIT21iN0M0QnQ5TEl6NWxjZ0hGMVR1aWMwcExOX19paFRueWpMQk1Md0xRa3EyeW1uMDg3dHJidkJKa1U3eVlYYUNfYmpGYWc?oc=5"
     },
     {
-      "title": "台股2026全年漲34.08％衝亞洲第一 大贏上海、香港股市",
-      "source": "自由財經",
-      "published": "12/31 21:36",
-      "tag": "台股",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBGNXk3QWxEdTN6SmVpazVpVjlmVWlNZG1FU1g1NjN5ay1NYUNFRXFEeDh3cm9NYUUxNnM2dXB1cXg0eFZTdFB4Vkw5ODRSbG94dFhuMWhKLTJQdTlLVmVj0gFkQVVfeXFMTWhIOTRreU9GaFhfSEU5V3JaeU1YcnVXSmJMdUxockV6RTRvY3lqZFBmTXktU1Z6WTFiR3c2elJ0NFVSMThaVm9sc1I3MlJYMGktX055X2NoNUUtdzR5Y2p5Si1qTw?oc=5"
+      "title": "鎖定2029年產能...輝達傳投資三星電機 加大AI基板量能",
+      "source": "經濟日報",
+      "published": "01/01 02:42",
+      "tag": "美股",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9zTnVMXzIyaU1Oc015am5wMXFOdWFPbUMwN1RQSEROMGx5NkVPMWp1eUtQY21yQlM4d0lZX0RIanBiQi1BeFVfZXA1OXZnNVdiOHlfX3lNbzNkd9IBX0FVX3lxTE1NNVkzY1ZKY3AxVnZ2RjRSR2R3NUg5Z2tYWUFDWGhoMlgzR1ZybENKb1EyaFRHcHZKMFVhMjc1Yk5oaXdsdHlZdFRoWXZIcTJUSWFBUnRoY1NOU09MNUdZ?oc=5"
+    },
+    {
+      "title": "輝達2027年新武器？專家看好自家免費AI模型叫板OpenAI、Anthropic",
+      "source": "鉅亨網",
+      "published": "01/01 03:00",
+      "tag": "美股",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9MUEZoYUJUYmtsb1BpcGoyZnBnWHpXc3Rlek5lekYtWldOLTU0UG05Q2F5U1lzQW9FcmM5bXNlWjRDMEEyTUUtTlpwQkpPbVE?oc=5"
     },
     {
       "title": "美超微晶片走私傳案外案！輝達員工疑遭收買 放水晶片流向中國",
@@ -362,25 +376,11 @@
       "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1zYXRmUWNpQ1JzanNqeGRHX09SWDVkX0xxa1FjWWExalNLenpDUFpJTjI5X1NZbUs4ZWtjUnRZR3NjekJVNHpYeG5aOEItcUpZRG9pSkkxdXVZRmhDTkpN0gFkQVVfeXFMT25FQ1pPSV9sNGZLR2RESVZlSnVIdGl2UTZSQWhWS0JEeF9WTmt1SDJmdnloajNBOVhxLW9KaWh0VWFOekwyMXhZa0E5bkk0ZTItX2ppQjJhVTdWSjFrakN0bmFRRA?oc=5"
     },
     {
-      "title": "年底大調倉！「木頭姐」大砍輝達掃貨台積電 14天砸6億狂敲近6萬股",
+      "title": "雲端積壓訂單暴增2.6倍 分析指Alphabet有望2027年超越大盤",
       "source": "Yahoo股市",
-      "published": "12/31 23:00",
+      "published": "01/01 04:13",
       "tag": "美股",
-      "link": "https://news.google.com/rss/articles/CBMikANBVV95cUxQQ05PdTdaa2k1V2lGU2k0SEJKWlU0V0NpOHdPeG1QanpBLVRQWWo1SjlUa2w2S0ZIdFROYUZpZ3draEhiMV9TUXNRNmZFck80ekZ0OUQzc2sxeHR4N1UyNWRNLTFhdEhZb2podC1EdFVLbHpDQXcxaktmdFFERlloVGlRUUh6WWpSdUt2eXlVZFZCaGNfb2xVOVpCbWJiYXRwUnJGbFEzSC1hVlVfc19oMll0ek5qSXNPUUY1UXpnSDBycllRV285WUl3OEhPbTZLRjBINTluUTd2MkNkZGIxLTNXQWZVdnU3eDB2QURQZVdHaVpVUFNRWTNkaldIMXVnLVZDalY1TkN1UTBnaEJuRTJGNWhhRElyOU5ySjBhanFBbzRwbHZYUElpRmRFdHhGbXQ1a1lJdzQtNVlSVjVzcGtYV0Vja0dmOEtueVJZMzJHRWNQVmF4elp3c0dsZ0o2aG5Eb2oxVC10cUhLUmYxMjRQeXB3cDlDeHlEX2k4MmxUMTdEb0NERUYtZ04tbE5z?oc=5"
-    },
-    {
-      "title": "輝達傳斥67.45億美元投資三星電機擴大高階載板產能- 國際",
-      "source": "工商時報",
-      "published": "12/31 22:36",
-      "tag": "美股",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9YWi12ZG5ITjhHdjlIZ19COGlZMDhncWZIQ2dqZGtiR0l0QlFrOFg1aUR6VmFYbFZURzNMS2wwdE9jQ0ZjVTRQM0w1bXVnV05GWVVVbS1tUVpGSEl4Q0VR?oc=5"
-    },
-    {
-      "title": "【即時新聞】輝達(NVDA)領軍AI成長股遭逆襲！價值股估贏逾20%，專家警告別輕易拋售",
-      "source": "CMoney投資網誌",
-      "published": "12/31 22:09",
-      "tag": "美股",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOUzExSjJ2TnpPY3JHcy1mR1FoeE5ZdUJpRmhMSlhodEpPOG8yb2cyeFZWUVF6RFpiajM5X3ViYTBXbjAzMUlxcWthaWxIdk9sYnU5OXRQcW9EQXZkUXgxMXNvMjBMNld5Skd4eFI3bVV6My01cDhEc2lWcDl1YnlFd3BzTTViTVM2T0VybTFzVXQ?oc=5"
+      "link": "https://news.google.com/rss/articles/CBMi1AJBVV95cUxPZkxnV3pYbUtsU3NHcko2YkNUMF9HUmNBcml6UF8xS0FNd2JDUkhqQUZxaDZnTjBEcWNTVXFwUXV1UlNqdEd0TzhUZ0FHNjZQb0UwVDUyTWFudmdEZ1I1c1VnbHNFdVo3LVMtZ1RiYlZibXFUU3NZcW1oSFR5OEhaX2pKa2tqd2pKakJRaVA5eW5NbEdndFF6UUNreXM1V3Nhb0tXd0RkRGZkOEdqOUdPbHNRRUdNdlVCS24wM1ZPdVNjOFdmc19GWEtGcXF4UktxQnRvYnpSR09yZHRCU1hRVDVIcVQ2R2Z2VDFBZjNPZEJIRVhIaF9ocDk0TDFJQXNucVRwakY0ZWRQZ1prUHhlbndGU3h6cXg4dUVBNlByTnVIVjB0TVFyaklPM2xfUHRuWmNvTXFNQ1BKRzE4N2kzdXlNSF8yNktZcUowWl9UU0tUSEhG?oc=5"
     }
   ],
   "stocks": [
@@ -392,15 +392,15 @@
       "currency": "USD",
       "rating": "core",
       "ratingLabel": "核心觀察",
-      "price": 276.62,
+      "price": 277.35,
       "prevClose": 278.39,
-      "change": -1.77,
-      "changePct": -0.64,
-      "momPct": -6.66,
-      "ma5": 282.34,
-      "ma20": 277.59,
-      "ma60": 294.56,
-      "rsi14": 45.9,
+      "change": -1.04,
+      "changePct": -0.37,
+      "momPct": -6.42,
+      "ma5": 282.49,
+      "ma20": 277.62,
+      "ma60": 294.57,
+      "rsi14": 46.4,
       "high52w": 404.47,
       "low52w": 255.82,
       "sparkline": [
@@ -423,7 +423,7 @@
         285.76,
         281.75,
         278.39,
-        276.62
+        277.35
       ],
       "techNote": "回測 52 週低檔區間，$260 具強支撐，上檔反壓先看 $290～$310。",
       "chipsNote": "Q3 Cloud 營收年增 +102.7%（營益率 36.2%），華爾街共識目標價約 $352；短線估值受 AI 資本支出壓力壓抑。",
@@ -1558,15 +1558,15 @@
       "currency": "USD",
       "rating": "core",
       "ratingLabel": "核心觀察",
-      "price": 272.98,
+      "price": 272.84,
       "prevClose": 275.75,
-      "change": -2.77,
-      "changePct": -1.0,
-      "momPct": -0.86,
-      "ma5": 277.29,
-      "ma20": 271.11,
+      "change": -2.91,
+      "changePct": -1.06,
+      "momPct": -0.92,
+      "ma5": 277.26,
+      "ma20": 271.1,
       "ma60": 279.61,
-      "rsi14": 49.4,
+      "rsi14": 49.2,
       "high52w": 314.12,
       "low52w": 228.75,
       "sparkline": [
@@ -1589,7 +1589,7 @@
         279.49,
         277.83,
         275.75,
-        272.98
+        272.84
       ],
       "techNote": "隨 Nasdaq 100 強勢反彈，逐步收復短期均線。",
       "chipsNote": "費用率僅 0.15%（低於 QQQ 0.20%），涵蓋美國前 100 大非金融科技龍頭。",
@@ -1637,15 +1637,15 @@
       "currency": "USD",
       "rating": "watch",
       "ratingLabel": "超跌留意",
-      "price": 37.6,
+      "price": 37.24,
       "prevClose": 37.69,
-      "change": -0.09,
-      "changePct": -0.24,
-      "momPct": -10.74,
-      "ma5": 38.5,
-      "ma20": 39.94,
+      "change": -0.44,
+      "changePct": -1.18,
+      "momPct": -11.58,
+      "ma5": 38.43,
+      "ma20": 39.92,
       "ma60": 42.94,
-      "rsi14": 43.4,
+      "rsi14": 42.6,
       "high52w": 81.34,
       "low52w": 26.14,
       "sparkline": [
@@ -1668,7 +1668,7 @@
         39.27,
         38.28,
         37.69,
-        37.6
+        37.24
       ],
       "techNote": "自 52 週高點 81.34 腰斬逾半，短線隨費半強彈展開跌深反攻。",
       "chipsNote": "聚焦 HBM 與記憶體週期（非單日槓桿重置型，無槓桿耗損風險），惟景氣循環波動劇烈。",
@@ -1717,15 +1717,15 @@
       "currency": "USD",
       "rating": "watch",
       "ratingLabel": "穩健觀察",
-      "price": 78.93,
+      "price": 77.5,
       "prevClose": 80.19,
-      "change": -1.26,
-      "changePct": -1.57,
-      "momPct": 3.86,
-      "ma5": 81.09,
-      "ma20": 79.18,
-      "ma60": 79.65,
-      "rsi14": 48.5,
+      "change": -2.69,
+      "changePct": -3.35,
+      "momPct": 1.97,
+      "ma5": 80.81,
+      "ma20": 79.11,
+      "ma60": 79.62,
+      "rsi14": 45.3,
       "high52w": 98.75,
       "low52w": 63.02,
       "sparkline": [
@@ -1748,7 +1748,7 @@
         81.82,
         81.66,
         80.19,
-        78.93
+        77.5
       ],
       "techNote": "高檔回測季線整理，波動較半導體族群溫和。",
       "chipsNote": "高利率環境有利券商客戶保證金與利息淨收益，基本面獲利穩健。",
@@ -1795,15 +1795,15 @@
       "currency": "USD",
       "rating": "trim",
       "ratingLabel": "高風險警戒",
-      "price": 10.91,
+      "price": 10.64,
       "prevClose": 11.2,
-      "change": -0.29,
-      "changePct": -2.6,
-      "momPct": -16.75,
-      "ma5": 11.99,
-      "ma20": 13.16,
+      "change": -0.56,
+      "changePct": -5.0,
+      "momPct": -18.8,
+      "ma5": 11.93,
+      "ma20": 13.14,
       "ma60": 17.49,
-      "rsi14": 40.3,
+      "rsi14": 39.6,
       "high52w": 62.64,
       "low52w": 5.12,
       "sparkline": [
@@ -1826,7 +1826,7 @@
         12.82,
         11.65,
         11.2,
-        10.91
+        10.64
       ],
       "techNote": "自 52 週高點 62.64 崩跌逾 82%，高波動日重置結構極易侵蝕淨值。",
       "chipsNote": "單日 2 倍槓桿追蹤 Micron (MU)，震盪盤中存在顯著波動耗損（Volatility Decay），不宜長期死抱。",
@@ -1873,15 +1873,15 @@
       "currency": "USD",
       "rating": "trim",
       "ratingLabel": "高風險警戒",
-      "price": 7.75,
+      "price": 7.73,
       "prevClose": 8.04,
-      "change": -0.29,
-      "changePct": -3.61,
-      "momPct": -10.92,
+      "change": -0.31,
+      "changePct": -3.81,
+      "momPct": -11.1,
       "ma5": 8.15,
       "ma20": 8.88,
       "ma60": 14.8,
-      "rsi14": 41.3,
+      "rsi14": 41.2,
       "high52w": 62.79,
       "low52w": 4.77,
       "sparkline": [
@@ -1904,7 +1904,7 @@
         8.39,
         8.23,
         8.04,
-        7.75
+        7.73
       ],
       "techNote": "自 52 週高點 62.79 重挫近 89%，淨值遭高波動嚴重壓縮。",
       "chipsNote": "單日 2 倍槓桿追蹤光通訊股 Lumentum (LITE)，長期持有面臨劇烈波動耗損與反分割風險。",
@@ -1952,15 +1952,15 @@
       "currency": "USD",
       "rating": "trim",
       "ratingLabel": "弱勢警戒",
-      "price": 8.15,
+      "price": 8.14,
       "prevClose": 8.26,
-      "change": -0.11,
-      "changePct": -1.27,
-      "momPct": 0.18,
+      "change": -0.12,
+      "changePct": -1.45,
+      "momPct": -0.0,
       "ma5": 8.23,
       "ma20": 7.99,
       "ma60": 8.32,
-      "rsi14": 51.9,
+      "rsi14": 51.6,
       "high52w": 17.45,
       "low52w": 6.06,
       "sparkline": [
@@ -1983,7 +1983,7 @@
         8.23,
         8.24,
         8.26,
-        8.15
+        8.14
       ],
       "techNote": "自高點 17.45 明顯回落，短期均線偏弱。",
       "chipsNote": "電信設備需求成長溫和，資金關注度低於主流雲端與指數標的。",
@@ -2047,16 +2047,6 @@
     }
   ],
   "events": [
-    {
-      "date": "2026-12-17",
-      "dateLabel": "12/17 (四)",
-      "timeTaipei": "16:00 台灣央行 / 美股盤後",
-      "market": "TW",
-      "marketLabel": "台股・央行 / 記憶體",
-      "impact": "high",
-      "title": "台灣央行 Q4 理監事會 ＆ 美光 Micron (MU) 財報",
-      "summary": "關注台灣央行利率決議與房市管制走向（影響營建與房貸）；美光財報主導 HBM 記憶體循環與半導體族群氣勢。"
-    },
     {
       "date": "2026-12-18",
       "dateLabel": "12/18 (五)",
@@ -2125,12 +2115,12 @@
       "tone": "watch",
       "stance": "週線確認落於年線下方，利用反彈逐步將非核心弱勢股與高波動部位降檔至 65%–75%，拉高現金防禦力。",
       "twLine": "加權收 38,835（2026-12-31｜日 -0.62%、週 +4.20%），站上 5MA(38,519)、距月線 +0.9%、距年線 -4.5%，RSI(14)=48.6。",
-      "usLine": "美股年線下反彈修復（S&P 500 距 200MA -1.8%）：費半 -1.19%、那指 -1.02%、標普 -0.81%；S&P 500 落於 200MA 下方，留意科技權值波動與防禦節奏。",
+      "usLine": "美股年線下反彈修復（S&P 500 距 200MA -1.9%）：費半 -1.75%、那指 -1.00%、標普 -0.95%；S&P 500 落於 200MA 下方，留意科技權值波動與防禦節奏。",
       "rawScore": -2,
       "effectiveScore": -1,
       "chipsWeightNote": "籌碼採極端折半加權(-1)",
       "twAboveMa240": false,
-      "weeklyConfirmDay": true,
+      "weeklyConfirmDay": false,
       "disciplineNote": "V3.2 核心底倉紀律（有效分 -1｜籌碼採極端折半加權(-1)）：建議水位＝股票佔「股票＋現金可投資池」比例；僅於每週台美收盤確認後正式調整底倉，週中波動僅供觀察不雙巴。",
       "twSignal": {
         "signalKey": "trim_bounce",
@@ -2181,7 +2171,7 @@
         {
           "name": "利率衝擊(vs半年線)",
           "score": 0,
-          "status": "美債 5.17%（相對半年線 +25 bps 鈍化）",
+          "status": "美債 5.20%（相對半年線 +28 bps 鈍化）",
           "tone": "wait"
         }
       ],
@@ -2214,25 +2204,14 @@
     "macro": {
       "badge": "利率鈍化・相對中性",
       "tone": "watch",
-      "summary": "美債 10Y 殖利率 5.17%（半年線 120MA=4.92%，偏離 +25 bps）、USD/TWD 33.09、USD/JPY 162.8。市場已逐步適應目前利率區間（相對半年線未見失控急飆），高利率常態下配置重現金流與核心龍頭、避開高槓桿與營建。",
+      "summary": "美債 10Y 殖利率 5.20%（半年線 120MA=4.92%，偏離 +28 bps）、USD/TWD 33.12、USD/JPY 162.9。市場已逐步適應目前利率區間（相對半年線未見失控急飆），高利率常態下配置重現金流與核心龍頭、避開高槓桿與營建。",
       "tnxMa120": 4.92,
-      "tnxShockBps": 25
+      "tnxShockBps": 28
     }
   },
   "alerts": [
     {
-      "id": "2026-12-31:us_mkt_flip:hold_bull->hold_wait",
-      "dedupKey": "2026-12-31:us_mkt_flip:hold_bull->hold_wait",
-      "cooldownDays": 0,
-      "severity": "high",
-      "category": "signal_flip",
-      "categoryLabel": "美股大盤評級轉換（週線確認）",
-      "title": "美股大盤建議轉換：偏多續抱 → 觀望不殺低（建議水位 65%–75%）",
-      "detail": "美股年線下反彈修復（S&P 500 距 200MA -1.8%）：費半 -1.19%、那指 -1.02%、標普 -0.81%；S&P 500 落於 200MA 下方，留意科技權值波動與防禦節奏。",
-      "time": "12/31 23:35"
-    },
-    {
-      "id": "2026-12-31:price_below:6274.TWO:680",
+      "id": "2027-01-01:price_below:6274.TWO:680",
       "dedupKey": "price_below:6274.TWO:680",
       "cooldownDays": 7,
       "severity": "high",
@@ -2240,23 +2219,11 @@
       "categoryLabel": "關鍵價位觸發",
       "title": "6274 台燿 觸及下檔觸發價 680（現 552.0）",
       "detail": "跌破 680 短線支撐，檢視籌碼停損是否出清",
-      "time": "12/31 23:35",
+      "time": "01/01 04:33",
       "symbol": "6274.TWO"
     },
     {
-      "id": "2026-12-31:sig_flip:9945.TW:strong_sell->sell",
-      "dedupKey": "sig_flip:9945.TW:strong_sell->sell",
-      "cooldownDays": 3,
-      "severity": "high",
-      "category": "signal_flip",
-      "categoryLabel": "個股評級轉換",
-      "title": "9945 潤泰新 建議轉換：強烈建議賣出 → 建議賣出",
-      "detail": "最新報價 26.25（日 -1.32%）。缺乏主流資金青睞，利用反彈至 26.5–28.5 區間分批賣出換入核心指數。",
-      "time": "12/31 23:35",
-      "symbol": "9945.TW"
-    },
-    {
-      "id": "2026-12-31:price_below:3800.HK:0.42",
+      "id": "2027-01-01:price_below:3800.HK:0.42",
       "dedupKey": "price_below:3800.HK:0.42",
       "cooldownDays": 7,
       "severity": "high",
@@ -2264,11 +2231,11 @@
       "categoryLabel": "關鍵價位觸發",
       "title": "3800.HK 協鑫科技 觸及下檔觸發價 0.42（現 0.385）",
       "detail": "跌破 HK$0.42 創低，維持留待抵稅策略勿慌賣",
-      "time": "12/31 23:35",
+      "time": "01/01 04:33",
       "symbol": "3800.HK"
     },
     {
-      "id": "2026-12-31:price_below:0451.HK:0.32",
+      "id": "2027-01-01:price_below:0451.HK:0.32",
       "dedupKey": "price_below:0451.HK:0.32",
       "cooldownDays": 7,
       "severity": "high",
@@ -2276,11 +2243,11 @@
       "categoryLabel": "關鍵價位觸發",
       "title": "0451.HK 時代數字 觸及下檔觸發價 0.32（現 0.29）",
       "detail": "跌破 HK$0.32 低流動性提醒",
-      "time": "12/31 23:35",
+      "time": "01/01 04:33",
       "symbol": "0451.HK"
     },
     {
-      "id": "2026-12-31:rsi:0451.HK:low",
+      "id": "2027-01-01:rsi:0451.HK:low",
       "dedupKey": "rsi:0451.HK:low",
       "cooldownDays": 5,
       "severity": "high",
@@ -2288,11 +2255,11 @@
       "categoryLabel": "技術指標極度超賣",
       "title": "0451.HK 時代數字 RSI(14)=26.3（極度超賣）",
       "detail": "目前建議：留待抵稅賣出。若異常爆量急拉上 HK$0.55 → 觸發提醒可順勢先清理。",
-      "time": "12/31 23:35",
+      "time": "01/01 04:33",
       "symbol": "0451.HK"
     },
     {
-      "id": "2026-12-31:price_below:9906.TW:28.5",
+      "id": "2027-01-01:price_below:9906.TW:28.5",
       "dedupKey": "price_below:9906.TW:28.5",
       "cooldownDays": 7,
       "severity": "high",
@@ -2300,7 +2267,7 @@
       "categoryLabel": "關鍵價位觸發",
       "title": "9906 欣巴巴 觸及下檔觸發價 28.5（現 24.7）",
       "detail": "跌破 28.5 創 52 週新低，留意流動性風險",
-      "time": "12/31 23:35",
+      "time": "01/01 04:33",
       "symbol": "9906.TW"
     },
     {
@@ -2310,9 +2277,9 @@
       "severity": "high",
       "category": "signal_flip",
       "categoryLabel": "強烈訊號警戒",
-      "title": "MUU 美光 2 倍做多 ETF 處於「強烈建議賣出」（10.91｜日 -2.60%）",
+      "title": "MUU 美光 2 倍做多 ETF 處於「強烈建議賣出」（10.64｜日 -5.00%）",
       "detail": "嚴禁攤平！趁單日大彈（如漲逾 +10% 或反彈觸及 $11.5–$14）果斷分批賣出降槓桿止血。",
-      "time": "12/31 23:35",
+      "time": "01/01 04:33",
       "symbol": "MUU"
     },
     {
@@ -2322,21 +2289,21 @@
       "severity": "high",
       "category": "signal_flip",
       "categoryLabel": "強烈訊號警戒",
-      "title": "LITX LITE 2 倍做多 ETF 處於「強烈建議賣出」（7.75｜日 -3.61%）",
+      "title": "LITX LITE 2 倍做多 ETF 處於「強烈建議賣出」（7.73｜日 -3.81%）",
       "detail": "絕不攤平、絕不長抱！趁大幅反彈（$7.4 以上或急漲紅盤）立刻果斷出清降倉。",
-      "time": "12/31 23:35",
+      "time": "01/01 04:33",
       "symbol": "LITX"
     },
     {
-      "id": "2026-12-31:price_above:LITX:7.4",
+      "id": "2027-01-01:price_above:LITX:7.4",
       "dedupKey": "price_above:LITX:7.4",
       "cooldownDays": 7,
       "severity": "high",
       "category": "price_trigger",
       "categoryLabel": "關鍵價位觸發",
-      "title": "LITX LITE 2 倍做多 ETF 觸及上檔觸發價 7.4（現 7.75）",
+      "title": "LITX LITE 2 倍做多 ETF 觸及上檔觸發價 7.4（現 7.73）",
       "detail": "急彈站上 $7.4！把握反彈窗口立刻降倉止血！",
-      "time": "12/31 23:35",
+      "time": "01/01 04:33",
       "symbol": "LITX"
     },
     {
@@ -2346,35 +2313,58 @@
       "severity": "high",
       "category": "signal_flip",
       "categoryLabel": "強烈訊號警戒",
-      "title": "NOK 諾基亞 Nokia 處於「強烈建議賣出」（8.15｜日 -1.27%）",
+      "title": "NOK 諾基亞 Nokia 處於「強烈建議賣出」（8.14｜日 -1.45%）",
       "detail": "趁反彈紅盤優先出清，簡化帳戶並優先回補現金或轉進核心指數。",
-      "time": "12/31 23:35",
+      "time": "01/01 04:33",
       "symbol": "NOK"
     },
     {
-      "id": "2026-12-31:price_above:NOK:7.9",
+      "id": "2027-01-01:price_above:NOK:7.9",
       "dedupKey": "price_above:NOK:7.9",
       "cooldownDays": 7,
       "severity": "high",
       "category": "price_trigger",
       "categoryLabel": "關鍵價位觸發",
-      "title": "NOK 諾基亞 Nokia 觸及上檔觸發價 7.9（現 8.15）",
+      "title": "NOK 諾基亞 Nokia 觸及上檔觸發價 7.9（現 8.14）",
       "detail": "反彈站上 $7.9 月線之上，優先出清簡化倉位！",
-      "time": "12/31 23:35",
+      "time": "01/01 04:33",
       "symbol": "NOK"
+    },
+    {
+      "id": "2026-12-31:macro_tnx:jump",
+      "dedupKey": "macro_tnx_jump:2026-12-31",
+      "cooldownDays": 0,
+      "severity": "high",
+      "category": "macro_alert",
+      "categoryLabel": "總經利率警示",
+      "title": "美債 10Y 殖利率異動：5.20%（日 +14 bps｜距半年線 +28 bps）",
+      "detail": "殖利率相對半年線急升或單日劇烈跳升，實質壓抑成長股估值、長債報價與壽險／營建族群。",
+      "time": "01/01 04:33"
+    },
+    {
+      "id": "news:0de83372bb",
+      "dedupKey": "news:0de83372bb",
+      "cooldownDays": 0,
+      "severity": "high",
+      "category": "breaking_news",
+      "categoryLabel": "總經重大消息",
+      "title": "升息1碼還不夠？Fed會議紀要曝兩官員曾考慮升2碼 四大重點一次看",
+      "detail": "鉅亨網 ・ 12/31 03:25（催化詞：升息）",
+      "time": "01/01 04:33",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFB5ckxLbC02Mm1tZmpGdmJRcURmWVcxSEF0eVpQSjYwTVZRaThiMVhaeEhzekV1djJLWFhKOXdwenpVcHBQQnpETDJIcmFIR3c?oc=5"
     }
   ],
   "dataHealth": {
     "status": "healthy",
     "label": "資料正常（台／美假日校正）",
-    "checkedAtTaipei": "2026/12/31 23:35 台北時間",
+    "checkedAtTaipei": "2027/01/01 04:33 台北時間",
     "holidayAware": true,
     "signalsFrozen": false,
     "tw": {
       "lastDate": "2026-12-31",
       "expectedDate": "2026-12-31",
       "missedTradingDays": 0,
-      "isTodayHoliday": false
+      "isTodayHoliday": true
     },
     "us": {
       "lastDate": "2026-12-31",
