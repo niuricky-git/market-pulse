@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "lastRunAt": "2027-01-01T23:57:15+08:00",
+  "lastRunAt": "2027-01-02T04:53:21+08:00",
   "lastMarketSignal": "trim_bounce",
   "lastConfirmedMarketSignal": "trim_bounce",
   "lastUsMarketSignal": "hold_wait",
@@ -56,7 +56,6 @@
     "NOK": 8.16
   },
   "sentKeys": [
-    "news:2a92d427e3",
     "news:9c7a7d4b67",
     "sharp_move:6274.TWO:2026-12-08:down",
     "news:986f073cc5",
@@ -255,7 +254,8 @@
     "news:e4d04be204",
     "news:969dad83a2",
     "news:f678e5ddfa",
-    "news:0cba1e29dc"
+    "news:0cba1e29dc",
+    "news:4fecdd8ad7"
   ],
   "alertCooldowns": {
     "sig_flip:2454.TW:hold_bull->buy": "2026-12-29",
